@@ -1,17 +1,20 @@
 ---
 import Brand from './Brand.astro';
+import FlagBand from './FlagBand.astro';
 import Icon from './Icon.astro';
 import { site } from '../lib/content';
 import { navigation } from '../lib/nav';
 
 const year = new Date().getFullYear();
 const primaryNavigation = navigation.filter(
-  (item) => item.label !== 'Actualités' && item.label !== 'Communiqués',
+  (item) =>
+    item.label !== 'Actualités' && item.label !== 'Communiqués' && item.label !== 'Rapports',
 );
 ---
 
 <footer class="bg-forest-900 text-[#e5eddf]">
-  <div class="container-page grid gap-10 py-12 md:grid-cols-[1.5fr_1fr_1fr] lg:py-14">
+  <FlagBand />
+  <div class="container-page grid gap-10 py-12 md:grid-cols-[1.5fr_1fr_1fr] lg:py-16">
     <div>
       <a href="/" class="inline-flex focus-visible:ring-2" aria-label={`${site.name} — Accueil`}>
         <Brand light />
@@ -49,6 +52,7 @@ const primaryNavigation = navigation.filter(
       <div class="flex flex-col gap-1">
         <a href="/actualites/" class="flex min-h-10 items-center text-sm text-[#d2ddcb] transition-colors hover:text-white hover:underline">Actualités</a>
         <a href="/communiques/" class="flex min-h-10 items-center text-sm text-[#d2ddcb] transition-colors hover:text-white hover:underline">Communiqués</a>
+        <a href="/rapports/" class="flex min-h-10 items-center text-sm text-[#d2ddcb] transition-colors hover:text-white hover:underline">Rapports</a>
       </div>
       <p class="mt-4 text-xs leading-5 text-[#d2ddcb]">
         {site.address}

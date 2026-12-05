@@ -1,0 +1,44 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Icon from './Icon.astro';
+import { formatDate } from '../lib/format';
+import { formatPages, type ReportFileInfo } from '../lib/reports';
+
+interface Props {
+  report: CollectionEntry<'rapports'>;
+  fileInfo: ReportFileInfo | null;
+}
+
+const { report, fileInfo } = Astro.props;
+const href = `/rapports/${report.id}/`;
+const meta = ['PDF', fileInfo?.size, formatPages(report.data.pages)]
+  .filter(Boolean)
+  .join(' · ');
+---
+
+<article data-report-card class="group flex h-full flex-col rounded-xl border border-line bg-white p-6 transition-colors hover:border-forest-200">
+  <div class="flex items-start justify-between gap-4">
+    <span class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-forest-50 text-forest-600">
+      <Icon name="file-text" size={21} />
+    </span>
+    <span class="rounded-full bg-sage-100 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-forest-700">
+      {report.data.category}
+    </span>
+  </div>
+
+  <p class="mt-5 text-xs font-medium tracking-wider text-forest-600">
+    {formatDate(report.data.date)}
+  </p>
+  <h2 class="mt-2 font-serif text-2xl leading-snug">
+    <a href={href} class="transition-colors group-hover:text-forest-700">{report.data.title}</a>
+  </h2>
+  <p class="mt-3 text-sm leading-6 text-muted">{report.data.description}</p>
+
+  <div class="mt-auto flex items-center justify-between gap-4 border-t border-line pt-5">
+    <span class="text-xs text-muted">{meta}</span>
+    <a href={href} class="link-arrow" aria-label={`Consulter ${report.data.title}`}>
+      Consulter
+      <Icon name="arrow-right" size={16} />
+    </a>
+  </div>
+</article>

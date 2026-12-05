@@ -7,6 +7,7 @@ import governmentJson from '../data/pages/government.json';
 import contactJson from '../data/pages/contact.json';
 import actualitesPageJson from '../data/pages/actualites.json';
 import communiquesPageJson from '../data/pages/communiques.json';
+import reportsPageJson from '../data/pages/reports.json';
 
 const iconValues = [
   'landmark',
@@ -71,7 +72,6 @@ const siteSchema = z.object({
   shortName: z.string(),
   officialLabel: z.string(),
   country: z.string(),
-  utilityText: z.string(),
   tagline: z.string(),
   description: z.string(),
   logo: z.string().optional(),
@@ -95,26 +95,32 @@ const homeSchema = z.object({
   seo: seoSchema,
   hero: z.object({
     eyebrow: z.string(),
-    titleLine1: z.string().min(1),
-    titleLine2: z.string().min(1),
-    titleHighlight: z.string().min(1),
-    text: z.string(),
-    image: z.string().min(1),
-    imageAlt: z.string().min(1),
-    primaryCta: ctaSchema,
-    secondaryCta: ctaSchema,
-    values: z.array(z.string()),
-    cardTitle: z.string(),
-    cardText: z.string(),
+    officialLabel: z.string().min(1),
+    ctaLabel: z.string().min(1),
   }),
-  featured: z.object({
-    eyebrow: z.string(),
-    title: z.string().min(1),
+  ticker: z.object({
+    label: z.string().min(1),
     linkLabel: z.string(),
     linkHref: hrefSchema,
   }),
-  releases: z.object({
+  governor: z.object({
+    eyebrow: z.string(),
     title: z.string().min(1),
+    text: z.string(),
+    linkLabel: z.string(),
+    linkHref: hrefSchema,
+  }),
+  communiques: z.object({
+    eyebrow: z.string(),
+    title: z.string().min(1),
+    text: z.string(),
+    linkLabel: z.string(),
+    linkHref: hrefSchema,
+  }),
+  actualites: z.object({
+    eyebrow: z.string(),
+    title: z.string().min(1),
+    text: z.string(),
     linkLabel: z.string(),
     linkHref: hrefSchema,
   }),
@@ -169,6 +175,38 @@ const governmentSchema = z.object({
     imageAlt: z.string().optional(),
     badgeTitle: z.string(),
     badgeText: z.string(),
+  }),
+  authorities: z.object({
+    eyebrow: z.string(),
+    title: z.string().min(1),
+    text: z.string(),
+    items: z.array(
+      z.object({
+        id: z.string().optional(),
+        role: z.string().min(1),
+        name: z.string().default(''),
+        bio: z.string(),
+        biography: z.array(z.string()).default([]),
+        mandate: z
+          .object({
+            period: z.string().default(''),
+            description: z.string().default(''),
+          })
+          .default({ period: '', description: '' }),
+        speech: z
+          .object({
+            quote: z.string().min(1),
+            date: z.string().default(''),
+            context: z.string().default(''),
+            isPlaceholder: z.boolean().default(false),
+          })
+          .optional(),
+        responsibilities: z.array(z.string()).default([]),
+        image: z.string().min(1),
+        imageAlt: z.string().min(1),
+        hours: z.string().default(''),
+      }),
+    ),
   }),
   values: z.object({
     eyebrow: z.string(),
@@ -233,6 +271,18 @@ const listingPageSchema = z.object({
   intro: introSchema,
 });
 
+const reportsPageSchema = z.object({
+  seo: seoSchema,
+  intro: introSchema,
+  notice: z.string(),
+  empty: z.object({
+    title: z.string().min(1),
+    text: z.string(),
+    buttonLabel: z.string().min(1),
+    buttonHref: hrefSchema,
+  }),
+});
+
 export const site = siteSchema.parse(siteJson);
 export const home = homeSchema.parse(homeJson);
 export const missions = missionsSchema.parse(missionsJson);
@@ -240,7 +290,9 @@ export const government = governmentSchema.parse(governmentJson);
 export const contact = contactSchema.parse(contactJson);
 export const actualitesPage = listingPageSchema.parse(actualitesPageJson);
 export const communiquesPage = listingPageSchema.parse(communiquesPageJson);
+export const reportsPage = reportsPageSchema.parse(reportsPageJson);
 
 export type Site = z.infer<typeof siteSchema>;
 export type IconName = z.infer<typeof iconSchema>;
 export type Cta = z.infer<typeof ctaSchema>;
+export type GovernmentAuthority = z.infer<typeof governmentSchema>['authorities']['items'][number];

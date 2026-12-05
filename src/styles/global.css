@@ -26,6 +26,10 @@
   --color-muted: #5b6857;
   --color-line: #e2e7de;
 
+  --color-rdc-blue: #009fe3;
+  --color-rdc-yellow: #fcd116;
+  --color-rdc-red: #ce1126;
+
   --shadow-card: 0 8px 30px rgba(37, 55, 45, 0.05);
   --shadow-lift: 0 18px 45px -20px rgba(37, 55, 45, 0.18);
 }
@@ -230,6 +234,36 @@
   .animate-rise {
     animation: rise 650ms cubic-bezier(0.22, 1, 0.36, 1) both;
   }
+
+  .hero-slide {
+    grid-area: 1 / 1;
+    transition:
+      opacity 450ms ease,
+      visibility 450ms ease;
+  }
+
+  .hero-slide[data-active="false"] {
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .ticker-track {
+    animation: ticker 45s linear infinite;
+  }
+
+  .ticker:hover .ticker-track,
+  .ticker:focus-within .ticker-track {
+    animation-play-state: paused;
+  }
+
+  .nav-panel-card {
+    transform-origin: left center;
+  }
+
+  [data-nav-panel].is-open .nav-panel-card {
+    animation: nav-panel-reveal 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
 }
 
 @keyframes rise {
@@ -240,6 +274,26 @@
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+@keyframes ticker {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes nav-panel-reveal {
+  from {
+    clip-path: inset(0 100% 0 0);
+    opacity: 0;
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+    opacity: 1;
   }
 }
 
@@ -255,5 +309,18 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+
+  .ticker-track {
+    animation: none !important;
+    transform: none !important;
+  }
+
+  .ticker {
+    overflow-x: auto;
+  }
+
+  [data-nav-panel].is-open .nav-panel-card {
+    animation: none;
   }
 }

@@ -21,6 +21,107 @@
     "badgeTitle": "Notre boussole",
     "badgeText": "L'intérêt général"
   },
+  "authorities": {
+    "eyebrow": "Les autorités provinciales",
+    "title": "Les visages du Gouvernement",
+    "text": "Le Gouverneur, le Vice-Gouverneur, les ministres provinciaux et le Cabinet conduisent l'action du Gouvernement provincial au service du Maniema.",
+    "items": [
+      {
+        "id": "gouverneur",
+        "role": "Gouverneur provincial",
+        "name": "Mussa Kabwankubi Moise",
+        "bio": "Porte la vision du Gouvernement provincial et coordonne l'action de l'exécutif au service des communautés.",
+        "biography": [
+          "Mussa Kabwankubi Moise assure la direction de l'exécutif provincial du Maniema. Il porte la vision du Gouvernement et veille à la cohérence de l'action publique sur l'ensemble du territoire.",
+          "Son action s'inscrit dans une démarche de proximité, de transparence et de service aux communautés. Il travaille avec les ministères, les administrations territoriales et les partenaires pour répondre aux besoins essentiels de la population."
+        ],
+        "mandate": {
+          "period": "Mandat en cours",
+          "description": "Le Gouverneur conduit le programme provincial et coordonne la mise en œuvre des priorités du Gouvernement au service du Maniema."
+        },
+        "speech": {
+          "quote": "« Le développement du Maniema repose sur l'écoute, la proximité et la dignité de chaque communauté. »",
+          "date": "2026",
+          "context": "Message du Gouverneur provincial",
+          "isPlaceholder": true
+        },
+        "responsibilities": [
+          "Diriger l'exécutif provincial et veiller à la mise en œuvre du programme du Gouvernement.",
+          "Coordonner l'action des ministères et des administrations provinciales.",
+          "Représenter la province et conduire les relations avec les institutions et les partenaires."
+        ],
+        "image": "/images/gouverneur-provincial.jpg",
+        "imageAlt": "Portrait de Mussa Kabwankubi Moise, Gouverneur provincial du Maniema.",
+        "hours": ""
+      },
+      {
+        "id": "vice-gouverneur",
+        "role": "Vice-Gouverneur provincial",
+        "name": "Katisamba Makubuli Corneille",
+        "bio": "Accompagne le Gouverneur dans la coordination de l'action gouvernementale et les missions confiées par l'exécutif provincial.",
+        "biography": [
+          "Katisamba Makubuli Corneille accompagne le Gouverneur dans la coordination de l'action gouvernementale. Il contribue au suivi des missions confiées par l'exécutif provincial.",
+          "Sa fonction vise à renforcer la continuité du service public et la cohérence des interventions provinciales sur l'ensemble du territoire."
+        ],
+        "mandate": {
+          "period": "Mandat en cours",
+          "description": "Le Vice-Gouverneur assiste le Gouverneur et assure la continuité de l'action gouvernementale."
+        },
+        "responsibilities": [
+          "Assister le Gouverneur dans la coordination de l'action gouvernementale.",
+          "Suppléer le Gouverneur en cas d'absence ou d'empêchement.",
+          "Suivre les missions et les dossiers confiés par l'exécutif provincial."
+        ],
+        "image": "/images/vice-gouverneur-provincial.jpg",
+        "imageAlt": "Portrait de Katisamba Makubuli Corneille, Vice-Gouverneur provincial du Maniema.",
+        "hours": ""
+      },
+      {
+        "id": "ministre",
+        "role": "Ministre provincial",
+        "name": "Ali Kyamasa Willy",
+        "bio": "Met en œuvre les politiques publiques provinciales dans les domaines relevant de son portefeuille.",
+        "biography": [
+          "Ali Kyamasa Willy met en œuvre les politiques publiques provinciales dans les domaines relevant de son portefeuille.",
+          "Il coordonne les services placés sous sa responsabilité et rend compte de l'action de son ministère au Gouverneur."
+        ],
+        "mandate": {
+          "period": "Mandat en cours",
+          "description": "Le Ministre provincial conduit les politiques publiques de son portefeuille et en assure le suivi."
+        },
+        "responsibilities": [
+          "Mettre en œuvre la politique provinciale dans les domaines relevant de son portefeuille.",
+          "Coordonner les services et les programmes placés sous sa responsabilité.",
+          "Rendre compte de l'action de son ministère au Gouverneur."
+        ],
+        "image": "/images/ministre-provincial.jpg",
+        "imageAlt": "Portrait d'Ali Kyamasa Willy, ministre provincial du Maniema.",
+        "hours": ""
+      },
+      {
+        "id": "cabinet",
+        "role": "Cabinet du Gouvernement du Maniema",
+        "name": "AMISI MUTUMOKO Stanislas",
+        "bio": "Assure la coordination du Cabinet et l'organisation du service auprès du Gouvernorat.",
+        "biography": [
+          "AMISI MUTUMOKO Stanislas assure la coordination du Cabinet du Gouvernement et l'organisation du service auprès du Gouvernorat.",
+          "Le Cabinet prépare et suit les dossiers du Gouvernement, en appui aux autorités provinciales et aux services rattachés."
+        ],
+        "mandate": {
+          "period": "Mandat en cours",
+          "description": "Le Cabinet accompagne le Gouverneur dans la préparation, la coordination et le suivi des dossiers gouvernementaux."
+        },
+        "responsibilities": [
+          "Assurer la coordination administrative du Cabinet du Gouvernement.",
+          "Préparer et suivre les dossiers soumis au Gouvernorat.",
+          "Organiser le service et faciliter le travail des conseillers et des services rattachés."
+        ],
+        "image": "/images/cabinet-placeholder.svg",
+        "imageAlt": "Portrait à venir du Cabinet du Gouvernement du Maniema.",
+        "hours": "Lundi au vendredi, de 8h00 à 17h00"
+      }
+    ]
+  },
   "values": {
     "eyebrow": "Nos valeurs",
     "title": "Les principes qui guident notre action",

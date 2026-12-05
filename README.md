@@ -2,8 +2,10 @@
 
 Site vitrine statique du Gouvernement provincial du Maniema, construit avec **Astro**, **Tailwind CSS** et déployable sur **Cloudflare Workers** avec assets statiques. Une compatibilité Cloudflare Pages est conservée via le dossier `functions/`.
 
-- Accueil éditorial, Le Gouvernement, Nos missions, Actualités, Communiqués, Contact
-- Pages de détail pour les actualités et communiqués
+- Accueil éditorial avec carrousel « À la une », actualités défilantes, section Gouverneur et sections Communiqués / Actualités / Missions
+- Mega-menu « Le Gouvernement » avec accès direct aux responsables et aux sections institutionnelles
+- Pages de détail pour les actualités, communiqués et responsables
+- Espace Rapports avec pages dédiées, lecteur PDF, partage et téléchargement
 - Contenu éditable sans code via **Pages CMS** (`.pages.yml`)
 - Formulaire de contact fonctionnel via **Cloudflare Worker + Resend**
 - Design institutionnel vert et blanc, responsive et accessible
@@ -180,16 +182,17 @@ Un guide pas à pas destiné au client est disponible dans [`GUIDE_ADMIN.md`](./
 4. Ouvrir le dépôt dans Pages CMS : la configuration `.pages.yml` est lue automatiquement.
 5. Le client peut modifier :
    - **Réglages du site** : nom, logo, email, téléphone, adresse, horaires, réseaux sociaux.
-   - **Accueil** : hero, section À la une, missions, bandeau de contact.
-   - **Le Gouvernement** : mission, valeurs, institutions, territoires, citation.
+   - **Accueil** : bandeau principal (carrousel), actualités défilantes, section Gouverneur, sections Communiqués et Actualités, missions, bandeau de contact.
+   - **Le Gouvernement** : mission, valeurs, institutions, autorités provinciales, biographies, mandats, citation, territoires.
    - **Nos missions** : missions, domaines d'intervention.
-   - **Page Actualités / Page Communiqués** : titres et introductions.
+   - **Page Actualités / Page Communiqués / Page Rapports** : titres, introductions et état vide des rapports.
    - **Contact** : formulaire, coordonnées, demandes officielles.
    - **Actualités** : collection d'articles avec titre, date, catégorie, image, contenu riche, mise à la une.
    - **Communiqués** : collection de communiqués avec titre, date, type, image, contenu.
+   - **Rapports** : collection de documents PDF avec titre, date, catégorie, résumé et fichier.
 6. Chaque sauvegarde crée un commit. Le déploiement du Worker doit être déclenché par votre CI ou par `npm run deploy`.
 
-Les images uploadées sont enregistrées dans `public/images/` et utilisées avec le chemin `/images/...`.
+Les images uploadées sont enregistrées dans `public/images/` et utilisées avec le chemin `/images/...`. Les PDF des rapports sont enregistrés dans `public/rapports/` et utilisés avec le chemin `/rapports/...`.
 
 > Le site est volontairement structuré en sections prédéfinies : le client peut modifier les contenus, les listes et les articles, mais ne peut pas casser la mise en page globale. Les articles utilisent l'éditeur rich-text de Pages CMS.
 
@@ -202,12 +205,14 @@ Les images uploadées sont enregistrées dans `public/images/` et utilisées ave
 ├── public/
 │   ├── _headers                # Sécurité et cache
 │   ├── _redirects              # Redirections des anciennes routes
-│   └── images/                 # Illustrations et images du CMS
+│   ├── images/                 # Illustrations et images du CMS
+│   └── rapports/               # PDF des rapports
 ├── src/
 │   ├── components/             # Header, Footer, cartes, article, formulaire…
 │   ├── content/
 │   │   ├── actualites/         # Articles Markdown
-│   │   └── communiques/        # Communiqués Markdown
+│   │   ├── communiques/        # Communiqués Markdown
+│   │   └── rapports/           # Rapports Markdown
 │   ├── content.config.ts       # Schémas des collections
 │   ├── data/                   # Contenus des pages éditables
 │   ├── layouts/BaseLayout.astro
@@ -225,11 +230,14 @@ Les images uploadées sont enregistrées dans `public/images/` et utilisées ave
 ```txt
 /                         Accueil
 /gouvernement/            Le Gouvernement
+/gouvernement/[slug]/     Fiche d'un responsable
 /missions/                Nos missions
 /actualites/              Liste des actualités
 /actualites/[slug]/       Détail d'une actualité
 /communiques/             Liste des communiqués
 /communiques/[slug]/      Détail d'un communiqué
+/rapports/                Liste des rapports
+/rapports/[slug]/         Détail et lecteur d'un rapport
 /contact/                 Contact
 ```
 
@@ -259,6 +267,36 @@ curl -X POST http://localhost:8787/api/contact \
   -H 'Content-Type: application/json' \
   -d '{"name":"Test Citoyen","email":"test@example.com","message":"Ceci est un message de test."}'
 ```
+
+## Autorités provinciales
+
+La page `/gouvernement/` contient une section **Les visages du Gouvernement** (`#autorites`) qui présente :
+
+- le Gouverneur provincial ;
+- le Vice-Gouverneur provincial ;
+- les ministres provinciaux ;
+- le Cabinet du Gouvernement.
+
+Chaque fiche comprend une fonction, un nom, une courte présentation, une biographie, un mandat, un portrait, des missions et attributions, et éventuellement des heures de service. La liste est éditable dans Pages CMS et peut être étendue pour ajouter d'autres ministres ou membres du Cabinet.
+
+Le Gouverneur dispose en plus d'une section **Discours / citation** sur sa fiche et d'une section dédiée sur l'accueil, avec sa photo et sa citation. La citation actuelle est provisoire et signalée comme telle ; elle doit être remplacée dans Pages CMS dès que le texte officiel est disponible. Les périodes de mandat utilisent « Mandat en cours » tant que les dates exactes ne sont pas fournies.
+
+L'identifiant (`id`) de chaque fiche sert à la fois d'ancre sur la page et d'adresse de sa page dédiée : `/gouvernement/gouverneur/`, `/gouvernement/vice-gouverneur/`, `/gouvernement/ministre/` et `/gouvernement/cabinet/`. Le mega-menu « Le Gouvernement » et les cartes de la page `/gouvernement/` pointent vers ces pages.
+
+Le portrait du Cabinet utilise actuellement un visuel de remplacement (`cabinet-placeholder.svg`) tant qu'aucune photo officielle n'est fournie. Les portraits du Gouverneur, du Vice-Gouverneur et du Ministre sont les photos fournies dans `public/images/`.
+
+## Rapports
+
+La page `/rapports/` liste les rapports officiels publiés par le Gouvernorat. Chaque rapport dispose d'une page dédiée `/rapports/[slug]/` avec :
+
+- un lecteur PDF intégré ;
+- un bouton de téléchargement ;
+- un bouton de partage (Web Share API, puis copie du lien en secours) ;
+- un lien direct pour ouvrir le PDF dans un nouvel onglet.
+
+Les rapports sont des fichiers Markdown dans `src/content/rapports/` et les PDF dans `public/rapports/`. Le champ `file` doit pointer vers `/rapports/nom-du-fichier.pdf`. La taille du fichier est calculée automatiquement au build lorsqu'il est présent.
+
+Tant qu'aucun rapport n'est publié, la page affiche un état vide explicite. Aucun faux document de démonstration n'est inclus.
 
 ## Recherche et filtres
 
@@ -291,8 +329,10 @@ Les contenus de démonstration sont fonctionnels, mais ces valeurs doivent être
 - adresse email et numéro de téléphone ;
 - adresse postale et horaires ;
 - logo officiel (via Pages CMS ou `public/images/emblem.svg`) ;
-- textes, actualités, communiqués, chiffres et citations ;
-- photos officielles (les illustrations SVG sont des visuels de démonstration) ;
+- textes, actualités, communiqués, rapports, chiffres et citations ;
+- photos officielles, notamment les portraits des autorités (le Cabinet utilise un visuel de remplacement en attendant sa photo) ;
+- dates exactes des mandats et citation définitive du Gouverneur (la citation actuelle est provisoire) ;
+- PDF et métadonnées des rapports officiels.
 - domaine `SITE_URL` et domaine d'envoi Resend.
 
 ## Dépannage

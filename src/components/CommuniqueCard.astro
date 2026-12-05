@@ -1,0 +1,61 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Icon from './Icon.astro';
+import { site } from '../lib/content';
+import { formatDateUpper } from '../lib/format';
+
+interface Props {
+  release: CollectionEntry<'communiques'>;
+}
+
+const { release } = Astro.props;
+const nameParts = site.officialName.split(' du ');
+const nameLineOne = nameParts[0] ?? site.officialName;
+const nameLineTwo = nameParts.length > 1 ? `du ${nameParts.slice(1).join(' du ')}` : '';
+---
+
+<article data-communique-card class="flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-white shadow-[var(--shadow-card)] transition duration-300 hover:-translate-y-0.5 hover:border-forest-200 hover:shadow-[var(--shadow-lift)]">
+  <div class="p-3 pb-0">
+    <div class="flex min-h-[230px] flex-col justify-between rounded-xl bg-forest-800 p-5 text-white sm:p-6">
+      <div class="flex items-center gap-3">
+        <span class="flex h-11 w-9 shrink-0 items-center justify-center rounded-t-full rounded-b-xl border border-white/40">
+          <Icon name="shield" size={22} strokeWidth={1.5} />
+        </span>
+        <span class="h-10 w-px shrink-0 bg-[var(--color-rdc-red)]" aria-hidden="true"></span>
+        <span class="text-[10px] font-semibold uppercase leading-4 tracking-[0.14em] text-white/80">
+          <span class="block">{nameLineOne}</span>
+          {nameLineTwo && <span class="block">{nameLineTwo}</span>}
+        </span>
+      </div>
+
+      <div class="mt-8">
+        <p class="text-2xl font-bold uppercase leading-tight tracking-[-0.01em]">
+          {release.data.category} officiel
+        </p>
+        <p class="mt-2 text-sm font-medium text-white/75">{site.officialName}</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="flex flex-1 flex-col p-5 pt-4 sm:p-6 sm:pt-4">
+    <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-forest-600">
+      {formatDateUpper(release.data.date)}
+    </p>
+    <h3 class="mt-2 text-xl leading-snug text-ink">
+      <a href={`/communiques/${release.id}/`} class="transition-colors hover:text-forest-700">
+        {release.data.title}
+      </a>
+    </h3>
+    <p class="mt-2 line-clamp-3 text-sm leading-6 text-muted">{release.data.description}</p>
+
+    <div class="mt-auto pt-6">
+      <a
+        href={`/communiques/${release.id}/`}
+        class="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-forest-100 px-4 py-3 text-sm font-semibold text-forest-800 transition-colors hover:border-forest-200 hover:bg-sage-100 focus-visible:ring-2"
+      >
+        Voir le détail
+        <Icon name="arrow-right" size={16} />
+      </a>
+    </div>
+  </div>
+</article>

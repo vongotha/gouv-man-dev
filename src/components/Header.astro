@@ -7,32 +7,48 @@ import { navigation, isCurrentPath } from '../lib/nav';
 const currentPath = Astro.url.pathname;
 ---
 
-<header class="relative z-30 bg-white">
-  <div class="border-b border-line bg-sage-100">
-    <div class="container-page flex items-center justify-between gap-4 py-2.5 text-[11px] text-muted sm:text-xs">
-      <span class="truncate">{site.utilityText}</span>
-      <span class="hidden shrink-0 items-center gap-2 sm:flex">
-        <span class="h-2 w-2 rounded-full bg-forest-300"></span>
-        {site.country}
-      </span>
-    </div>
-  </div>
-
-  <div class="border-b border-line">
-    <div class="container-page flex items-center justify-between gap-4 py-4 lg:gap-7">
+<header class="relative z-30 bg-white" data-site-header>
+  <div class="relative border-b border-line">
+    <div class="container-page flex items-center justify-between gap-2 py-4 sm:gap-4 lg:gap-7">
       <a href="/" class="shrink-0 focus-visible:ring-2" aria-label={`${site.name} — Accueil`}>
         <Brand />
       </a>
 
-      <nav class="hidden items-center gap-4 lg:flex xl:gap-7" aria-label="Navigation principale">
-        {navigation.map((item) => {
+      <nav class="hidden items-center gap-1 xl:flex xl:gap-2" aria-label="Navigation principale">
+        {navigation.map((item, index) => {
           const active = isCurrentPath(currentPath, item.href);
+
+          if (item.columns) {
+            const panelId = `nav-panel-${index}`;
+            return (
+              <div class="relative" data-nav-dropdown>
+                <button
+                  type="button"
+                  class:list={[
+                    'inline-flex min-h-11 items-center gap-1.5 border-b-2 px-3 py-2 text-sm font-medium transition-colors focus-visible:ring-2 xl:px-4',
+                    active
+                      ? 'border-forest-600 text-forest-800'
+                      : 'border-transparent text-muted hover:text-forest-800',
+                  ]}
+                  aria-expanded="false"
+                  aria-controls={panelId}
+                  data-nav-trigger
+                >
+                  {item.label}
+                  <span class="inline-flex transition-transform duration-200" data-nav-chevron>
+                    <Icon name="chevron-down" size={15} />
+                  </span>
+                </button>
+              </div>
+            );
+          }
+
           return (
             <a
               href={item.href}
               aria-current={active ? 'page' : undefined}
               class:list={[
-                'border-b-2 py-2 text-sm font-medium transition-colors',
+                'border-b-2 px-3 py-2 text-sm font-medium transition-colors xl:px-4',
                 active
                   ? 'border-forest-600 text-forest-800'
                   : 'border-transparent text-muted hover:text-forest-800',
@@ -44,7 +60,7 @@ const currentPath = Astro.url.pathname;
         })}
       </nav>
 
-      <div class="flex shrink-0 items-center gap-2">
+      <div class="flex shrink-0 items-center gap-1 sm:gap-2">
         <button
           type="button"
           class="inline-flex h-11 w-11 items-center justify-center rounded-full text-ink transition-colors hover:bg-sage-100"
@@ -64,7 +80,7 @@ const currentPath = Astro.url.pathname;
         </a>
         <button
           type="button"
-          class="inline-flex h-11 w-11 items-center justify-center rounded-full text-ink transition-colors hover:bg-sage-100 lg:hidden"
+          class="inline-flex h-11 w-11 items-center justify-center rounded-full text-ink transition-colors hover:bg-sage-100 xl:hidden"
           aria-label="Ouvrir le menu"
           aria-controls="mobile-navigation"
           aria-expanded="false"
@@ -76,7 +92,68 @@ const currentPath = Astro.url.pathname;
       </div>
     </div>
 
-    <div id="site-search" class="hidden border-t border-line bg-white" data-search-panel>
+    {navigation.map((item, index) => {
+      if (!item.columns) return null;
+      const active = isCurrentPath(currentPath, item.href);
+
+      return (
+        <div
+          id={`nav-panel-${index}`}
+          class="absolute left-1/2 top-full z-40 hidden w-[min(960px,calc(100vw-2rem))] -translate-x-1/2 pt-3"
+          data-nav-panel
+          aria-hidden="true"
+        >
+          <div class="nav-panel-card overflow-hidden rounded-xl border border-line bg-white shadow-[var(--shadow-lift)]">
+            <div class="grid gap-x-6 gap-y-4 p-5 md:grid-cols-3 md:p-6">
+              {item.columns.map((column) => (
+                <div>
+                  <p class="px-3 text-[10px] font-semibold uppercase tracking-[0.16em] text-forest-500">
+                    {column.title}
+                  </p>
+                  <ul class="mt-2 space-y-1">
+                    {column.items.map((link) => (
+                      <li>
+                        <a
+                          href={link.href}
+                          class="group flex gap-3 rounded-lg p-3 transition-colors hover:bg-sage-100 focus-visible:ring-2"
+                        >
+                          <span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-forest-50 text-forest-500 transition-colors group-hover:bg-white">
+                            {link.icon && <Icon name={link.icon} size={18} />}
+                          </span>
+                          <span class="min-w-0">
+                            <span class="block text-sm font-semibold leading-5 text-ink transition-colors group-hover:text-forest-800">
+                              {link.label}
+                            </span>
+                            {link.description && (
+                              <span class="mt-0.5 block text-xs leading-5 text-muted">{link.description}</span>
+                            )}
+                          </span>
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-3 border-t border-line bg-sage-100 px-6 py-3 text-xs">
+              <span class="text-muted">Gouvernement provincial du Maniema</span>
+              <a
+                href={item.href}
+                class:list={[
+                  'inline-flex items-center gap-1.5 font-semibold transition-colors',
+                  active ? 'text-forest-800' : 'text-forest-600 hover:text-forest-800',
+                ]}
+              >
+                Voir tout le Gouvernement
+                <Icon name="arrow-right" size={14} />
+              </a>
+            </div>
+          </div>
+        </div>
+      );
+    })}
+
+    <div id="site-search" class="relative z-40 hidden border-t border-line bg-white" data-search-panel>
       <form action="/actualites/" method="get" class="container-page flex flex-col gap-3 py-5 sm:flex-row">
         <label class="sr-only" for="site-search-input">Rechercher une actualité</label>
         <input
@@ -100,15 +177,60 @@ const currentPath = Astro.url.pathname;
 
   <nav
     id="mobile-navigation"
-    class="hidden border-b border-line bg-white lg:hidden"
+    class="hidden border-b border-line bg-white xl:hidden"
     aria-label="Navigation mobile"
     data-nav-menu
     aria-hidden="true"
   >
     <div class="container-page py-4">
       <div class="flex flex-col">
-        {navigation.map((item) => {
+        {navigation.map((item, index) => {
           const active = isCurrentPath(currentPath, item.href);
+
+          if (item.columns) {
+            const panelId = `mobile-submenu-${index}`;
+            const links = item.columns.flatMap((column) => column.items);
+
+            return (
+              <div class="border-b border-line/70">
+                <button
+                  type="button"
+                  class="flex w-full items-center justify-between gap-3 py-3.5 text-left text-base font-medium text-ink transition-colors hover:text-forest-800"
+                  aria-expanded="false"
+                  aria-controls={panelId}
+                  data-mobile-subnav-toggle
+                >
+                  {item.label}
+                  <span class="inline-flex shrink-0 text-forest-500 transition-transform duration-200" data-mobile-chevron>
+                    <Icon name="chevron-down" size={18} />
+                  </span>
+                </button>
+                <div id={panelId} class="hidden pb-3">
+                  <div class="space-y-1">
+                    {links.map((link) => (
+                      <a
+                        href={link.href}
+                        class="flex flex-col gap-0.5 rounded-md px-3 py-2.5 transition-colors hover:bg-sage-100 focus-visible:ring-2"
+                      >
+                        <span class="text-sm font-semibold text-ink">{link.label}</span>
+                        {link.description && (
+                          <span class="text-xs leading-5 text-muted">{link.description}</span>
+                        )}
+                      </a>
+                    ))}
+                  </div>
+                  <a
+                    href={item.href}
+                    class="mt-2 inline-flex items-center gap-2 px-3 text-xs font-semibold text-forest-600"
+                  >
+                    Voir tout le Gouvernement
+                    <Icon name="arrow-right" size={14} />
+                  </a>
+                </div>
+              </div>
+            );
+          }
+
           return (
             <a
               href={item.href}
@@ -140,6 +262,97 @@ const currentPath = Astro.url.pathname;
   const iconOpen = document.querySelector<HTMLElement>('[data-nav-icon-open]');
   const iconClose = document.querySelector<HTMLElement>('[data-nav-icon-close]');
 
+  const dropdownTriggers = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-nav-trigger]'));
+  const dropdownPanels = Array.from(document.querySelectorAll<HTMLElement>('[data-nav-panel]'));
+  const dropdownWrappers = Array.from(document.querySelectorAll<HTMLElement>('[data-nav-dropdown]'));
+  let closeTimer: number | undefined;
+
+  const getPanel = (trigger: HTMLButtonElement) => {
+    const panelId = trigger.getAttribute('aria-controls');
+    return panelId ? document.getElementById(panelId) : null;
+  };
+
+  const setDropdownOpen = (trigger: HTMLButtonElement, open: boolean) => {
+    const panel = getPanel(trigger);
+    const chevron = trigger.querySelector<HTMLElement>('[data-nav-chevron]');
+
+    trigger.setAttribute('aria-expanded', String(open));
+    panel?.classList.toggle('hidden', !open);
+    panel?.classList.toggle('is-open', open);
+    panel?.setAttribute('aria-hidden', String(!open));
+    chevron?.classList.toggle('rotate-180', open);
+  };
+
+  const closeDropdowns = (except?: HTMLButtonElement) => {
+    dropdownTriggers.forEach((trigger) => {
+      if (trigger !== except) setDropdownOpen(trigger, false);
+    });
+  };
+
+  const cancelScheduledClose = () => {
+    if (closeTimer) {
+      window.clearTimeout(closeTimer);
+      closeTimer = undefined;
+    }
+  };
+
+  const scheduleClose = () => {
+    cancelScheduledClose();
+    closeTimer = window.setTimeout(() => closeDropdowns(), 150);
+  };
+
+  dropdownTriggers.forEach((trigger) => {
+    trigger.addEventListener('click', (event) => {
+      const isKeyboard = event.detail === 0;
+      const open = isKeyboard ? trigger.getAttribute('aria-expanded') !== 'true' : true;
+      cancelScheduledClose();
+      closeDropdowns(trigger);
+      setDropdownOpen(trigger, open);
+      setSearchOpen(false);
+      setNavOpen(false);
+    });
+
+    trigger.addEventListener('mouseenter', () => {
+      cancelScheduledClose();
+      closeDropdowns(trigger);
+      setDropdownOpen(trigger, true);
+      setSearchOpen(false);
+      setNavOpen(false);
+    });
+  });
+
+  dropdownWrappers.forEach((wrapper) => {
+    wrapper.addEventListener('mouseenter', cancelScheduledClose);
+    wrapper.addEventListener('mouseleave', scheduleClose);
+  });
+
+  dropdownPanels.forEach((panel) => {
+    panel.addEventListener('mouseenter', cancelScheduledClose);
+    panel.addEventListener('mouseleave', scheduleClose);
+    panel.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => closeDropdowns());
+    });
+  });
+
+  document.addEventListener('pointerdown', (event) => {
+    const target = event.target as Node;
+    const insideDropdown = dropdownWrappers.some((wrapper) => wrapper.contains(target));
+    const insidePanel = dropdownPanels.some((panel) => panel.contains(target));
+    if (!insideDropdown && !insidePanel) {
+      cancelScheduledClose();
+      closeDropdowns();
+    }
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') {
+      const openTrigger = dropdownTriggers.find((trigger) => trigger.getAttribute('aria-expanded') === 'true');
+      cancelScheduledClose();
+      closeDropdowns();
+      openTrigger?.focus();
+    }
+  });
+
   const setSearchOpen = (open: boolean) => {
     if (!searchToggle || !searchPanel) return;
     searchPanel.classList.toggle('hidden', !open);
@@ -155,26 +368,54 @@ const currentPath = Astro.url.pathname;
     navToggle.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
     iconOpen?.classList.toggle('hidden', open);
     iconClose?.classList.toggle('hidden', !open);
+
+    if (!open) {
+      document.querySelectorAll<HTMLButtonElement>('[data-mobile-subnav-toggle]').forEach((toggle) => {
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.querySelector<HTMLElement>('[data-mobile-chevron]')?.classList.remove('rotate-180');
+        const panelId = toggle.getAttribute('aria-controls');
+        if (panelId) document.getElementById(panelId)?.classList.add('hidden');
+      });
+    }
   };
 
   searchToggle?.addEventListener('click', () => {
     setSearchOpen(searchPanel?.classList.contains('hidden') ?? false);
     setNavOpen(false);
+    closeDropdowns();
   });
 
   navToggle?.addEventListener('click', () => {
     setNavOpen(navMenu?.classList.contains('hidden') ?? false);
     setSearchOpen(false);
+    closeDropdowns();
   });
 
   navMenu?.querySelectorAll('a').forEach((link) => {
     link.addEventListener('click', () => setNavOpen(false));
   });
 
+  document.querySelectorAll<HTMLButtonElement>('[data-mobile-subnav-toggle]').forEach((toggle) => {
+    toggle.addEventListener('click', () => {
+      const panelId = toggle.getAttribute('aria-controls');
+      const panel = panelId ? document.getElementById(panelId) : null;
+      if (!panel) return;
+
+      const open = panel.classList.contains('hidden');
+      panel.classList.toggle('hidden', !open);
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.querySelector<HTMLElement>('[data-mobile-chevron]')?.classList.toggle('rotate-180', open);
+    });
+  });
+
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape') {
+      const navWasOpen = navMenu ? !navMenu.classList.contains('hidden') : false;
+      const searchWasOpen = searchPanel ? !searchPanel.classList.contains('hidden') : false;
       setSearchOpen(false);
       setNavOpen(false);
+      if (navWasOpen) navToggle?.focus();
+      else if (searchWasOpen) searchToggle?.focus();
     }
   });
 

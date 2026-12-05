@@ -1,0 +1,69 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Icon from './Icon.astro';
+import { formatDateUpper } from '../lib/format';
+
+interface Props {
+  posts: CollectionEntry<'actualites'>[];
+  label: string;
+  linkLabel: string;
+  linkHref: string;
+}
+
+const { posts, label, linkLabel, linkHref } = Astro.props;
+const groups = [posts, posts];
+---
+
+{posts.length > 0 && (
+  <section class="border-y border-line bg-white" aria-label={label}>
+    <div class="flex items-stretch">
+      <div class="hidden shrink-0 items-center gap-2.5 border-r border-line bg-sage-100 px-5 py-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-forest-700 sm:flex">
+        <span class="h-2 w-2 rounded-full bg-forest-500" aria-hidden="true"></span>
+        {label}
+      </div>
+
+      <div class="ticker relative flex-1 overflow-hidden py-3">
+        <div class="ticker-track flex w-max">
+          {groups.map((group, groupIndex) => (
+            <ul
+              class="flex items-center"
+              aria-hidden={groupIndex === 1 ? 'true' : undefined}
+              inert={groupIndex === 1}
+            >
+              {group.map((post) => (
+                <li class="flex items-center">
+                  <a
+                    href={`/actualites/${post.id}/`}
+                    tabindex={groupIndex === 1 ? -1 : undefined}
+                    class="group flex items-center gap-3 whitespace-nowrap px-6 text-sm focus-visible:ring-2"
+                  >
+                    <span class="text-[10px] font-semibold uppercase tracking-[0.14em] text-forest-500">
+                      {formatDateUpper(post.data.date)}
+                    </span>
+                    <span class="max-w-[32rem] truncate font-medium text-ink transition-colors group-hover:text-forest-700">
+                      {post.data.title}
+                    </span>
+                    <Icon
+                      name="arrow-up-right"
+                      size={13}
+                      class="shrink-0 text-forest-300 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                    />
+                  </a>
+                  <span class="h-1 w-1 shrink-0 rounded-full bg-forest-200" aria-hidden="true"></span>
+                </li>
+              ))}
+            </ul>
+          ))}
+        </div>
+      </div>
+
+      <a
+        href={linkHref}
+        class="hidden shrink-0 items-center gap-2 border-l border-line px-5 text-xs font-semibold text-forest-700 transition-colors hover:bg-sage-100 focus-visible:ring-2 lg:flex"
+      >
+        {linkLabel}
+        <Icon name="arrow-right" size={14} />
+      </a>
+    </div>
+  </section>
+)}

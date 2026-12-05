@@ -1,0 +1,201 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Button from './Button.astro';
+import Icon from './Icon.astro';
+import { formatDate } from '../lib/format';
+
+interface Props {
+  posts: CollectionEntry<'actualites'>[];
+  eyebrow?: string;
+  officialLabel?: string;
+  ctaLabel?: string;
+}
+
+const {
+  posts,
+  eyebrow = 'À la une',
+  officialLabel = 'Site officiel du Gouvernement provincial du Maniema',
+  ctaLabel = "Lire l'article",
+} = Astro.props;
+---
+
+<section class="relative overflow-hidden bg-white" aria-label="À la une">
+  <h1 class="sr-only">Gouvernement provincial du Maniema — Site officiel</h1>
+  <div class="container-page py-10 lg:py-16">
+    <div class="mb-8 flex flex-wrap items-center justify-between gap-4 border-b border-line pb-5">
+      <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted">
+        {officialLabel}
+      </p>
+      <a href="/actualites/" class="link-arrow text-xs">
+        Toutes les actualités
+        <Icon name="arrow-right" size={15} />
+      </a>
+    </div>
+
+    <div class="relative" data-hero-carousel>
+      <div class="grid" data-hero-slides>
+        {posts.map((post, index) => (
+          <article
+            class="hero-slide"
+            data-hero-slide
+            data-active={index === 0 ? 'true' : 'false'}
+            aria-hidden={index === 0 ? 'false' : 'true'}
+            inert={index !== 0}
+          >
+            <div class="grid items-center gap-8 lg:grid-cols-[1.02fr_1fr] lg:gap-14">
+              <div class="order-2 flex flex-col py-2 lg:order-1 lg:py-6">
+                <p class="eyebrow text-forest-600">{eyebrow}</p>
+                <div class="mt-5 flex flex-wrap items-center gap-3 text-xs font-medium text-muted">
+                  <span class="rounded-full bg-forest-50 px-2.5 py-1 text-forest-700">
+                    {post.data.category}
+                  </span>
+                  <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
+                  <span class="hidden h-1 w-1 rounded-full bg-forest-200 sm:block" aria-hidden="true"></span>
+                  <span class="hidden sm:block">{post.data.readingTime}</span>
+                </div>
+                <h2 class="mt-4 max-w-xl text-balance text-[clamp(2rem,4.2vw,3.5rem)] font-medium leading-[1.08] tracking-[-0.03em] text-ink">
+                  <a href={`/actualites/${post.id}/`} class="transition-colors hover:text-forest-700">
+                    {post.data.title}
+                  </a>
+                </h2>
+                <p class="mt-5 max-w-lg text-sm leading-7 text-muted sm:text-base">
+                  {post.data.description}
+                </p>
+                <div class="mt-7">
+                  <Button href={`/actualites/${post.id}/`} variant="primary">{ctaLabel}</Button>
+                </div>
+              </div>
+
+              <div class="order-1 lg:order-2">
+                <a
+                  href={`/actualites/${post.id}/`}
+                  class="group relative block overflow-hidden rounded-xl border border-line bg-sage-100 focus-visible:ring-2"
+                >
+                  <img
+                    src={post.data.image}
+                    alt={post.data.imageAlt}
+                    width="1200"
+                    height="900"
+                    class="aspect-[4/3] w-full object-cover transition-transform duration-700 group-hover:scale-[1.02]"
+                    loading={index === 0 ? 'eager' : 'lazy'}
+                    decoding="async"
+                    fetchpriority={index === 0 ? 'high' : undefined}
+                  />
+                </a>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      {posts.length > 1 && (
+        <div class="mt-8 flex items-center justify-between gap-4 border-t border-line pt-5" data-hero-controls>
+          <div class="flex items-center gap-2" role="group" aria-label="Choisir une actualité">
+            {posts.map((post, index) => (
+              <button
+                type="button"
+                data-hero-dot={index}
+                aria-label={`Afficher l'actualité ${index + 1} sur ${posts.length} : ${post.data.title}`}
+                aria-pressed={index === 0 ? 'true' : 'false'}
+                class="h-2 w-2 rounded-full bg-forest-200 transition-all duration-300 hover:bg-forest-400 aria-pressed:w-7 aria-pressed:bg-forest-700 focus-visible:ring-2"
+              />
+            ))}
+          </div>
+          <div class="flex items-center gap-2">
+            <button
+              type="button"
+              data-hero-prev
+              aria-label="Actualité précédente"
+              class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-line text-ink transition-colors hover:border-forest-200 hover:bg-sage-100 focus-visible:ring-2"
+            >
+              <Icon name="arrow-right" size={18} class="rotate-180" />
+            </button>
+            <button
+              type="button"
+              data-hero-next
+              aria-label="Actualité suivante"
+              class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-line text-ink transition-colors hover:border-forest-200 hover:bg-sage-100 focus-visible:ring-2"
+            >
+              <Icon name="arrow-right" size={18} />
+            </button>
+          </div>
+        </div>
+      )}
+    </div>
+  </div>
+</section>
+
+<script>
+  const carousel = document.querySelector<HTMLElement>('[data-hero-carousel]');
+
+  if (carousel) {
+    const slides = Array.from(carousel.querySelectorAll<HTMLElement>('[data-hero-slide]'));
+    const dots = Array.from(carousel.querySelectorAll<HTMLButtonElement>('[data-hero-dot]'));
+    const prev = carousel.querySelector<HTMLButtonElement>('[data-hero-prev]');
+    const next = carousel.querySelector<HTMLButtonElement>('[data-hero-next]');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    let index = 0;
+    let timer: number | undefined;
+
+    const show = (nextIndex: number, userInitiated = false) => {
+      index = (nextIndex + slides.length) % slides.length;
+
+      slides.forEach((slide, slideIndex) => {
+        const active = slideIndex === index;
+        slide.dataset.active = String(active);
+        slide.setAttribute('aria-hidden', String(!active));
+        if (active) {
+          slide.removeAttribute('inert');
+        } else {
+          slide.setAttribute('inert', '');
+        }
+      });
+
+      dots.forEach((dot, dotIndex) => {
+        dot.setAttribute('aria-pressed', String(dotIndex === index));
+      });
+
+      if (userInitiated) restart();
+    };
+
+    const stop = () => {
+      if (timer) {
+        window.clearInterval(timer);
+        timer = undefined;
+      }
+    };
+
+    const restart = () => {
+      stop();
+      if (!reducedMotion && slides.length > 1) {
+        timer = window.setInterval(() => show(index + 1), 7000);
+      }
+    };
+
+    prev?.addEventListener('click', () => show(index - 1, true));
+    next?.addEventListener('click', () => show(index + 1, true));
+    dots.forEach((dot, dotIndex) => {
+      dot.addEventListener('click', () => show(dotIndex, true));
+    });
+
+    carousel.addEventListener('pointerenter', stop);
+    carousel.addEventListener('pointerleave', restart);
+    carousel.addEventListener('focusin', stop);
+    carousel.addEventListener('focusout', (event) => {
+      const nextTarget = event.relatedTarget as Node | null;
+      if (!nextTarget || !carousel.contains(nextTarget)) restart();
+    });
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        stop();
+      } else {
+        restart();
+      }
+    });
+
+    show(0);
+    restart();
+  }
+</script>

@@ -15,6 +15,19 @@ const publicationSchema = z.object({
   seoDescription: z.string().optional(),
 });
 
+const reportSchema = z.object({
+  title: z.string().min(1),
+  date: z.coerce.date(),
+  category: z.string().min(1),
+  description: z.string().min(1),
+  file: z
+    .string()
+    .regex(/^\/rapports\/[^/]+\.pdf$/i, 'Le fichier doit être un PDF placé dans /rapports.'),
+  pages: z.number().int().positive().optional(),
+  seoTitle: z.string().optional(),
+  seoDescription: z.string().optional(),
+});
+
 export const collections = {
   actualites: defineCollection({
     loader: glob({ pattern: '**/*.md', base: './src/content/actualites' }),
@@ -23,5 +36,9 @@ export const collections = {
   communiques: defineCollection({
     loader: glob({ pattern: '**/*.md', base: './src/content/communiques' }),
     schema: publicationSchema,
+  }),
+  rapports: defineCollection({
+    loader: glob({ pattern: '**/*.md', base: './src/content/rapports' }),
+    schema: reportSchema,
   }),
 };

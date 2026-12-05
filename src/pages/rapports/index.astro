@@ -1,0 +1,58 @@
+---
+import { getCollection } from 'astro:content';
+import Icon from '../../components/Icon.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import ReportCard from '../../components/ReportCard.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { reportsPage } from '../../lib/content';
+import { getReportFileInfo } from '../../lib/reports';
+
+const reports = (await getCollection('rapports')).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+);
+const reportCards = await Promise.all(
+  reports.map(async (report) => ({
+    report,
+    fileInfo: await getReportFileInfo(report.data.file),
+  })),
+);
+---
+
+<BaseLayout
+  title={reportsPage.seo.title}
+  description={reportsPage.seo.description}
+  image={reportsPage.seo.ogImage}
+>
+  <PageIntro
+    eyebrow={reportsPage.intro.eyebrow}
+    title={reportsPage.intro.title}
+    text={reportsPage.intro.text}
+    current="Rapports"
+  >
+    <p class="mt-5 max-w-3xl text-sm leading-6 text-muted">{reportsPage.notice}</p>
+  </PageIntro>
+
+  <section class="container-page py-12 lg:py-16">
+    {reportCards.length > 0 ? (
+      <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-7">
+        {reportCards.map(({ report, fileInfo }) => (
+          <ReportCard report={report} fileInfo={fileInfo} />
+        ))}
+      </div>
+    ) : (
+      <div class="mx-auto max-w-2xl rounded-xl border border-line bg-sage-100 p-8 text-center sm:p-10">
+        <span class="inline-flex h-14 w-14 items-center justify-center rounded-full bg-white text-forest-600">
+          <Icon name="file-text" size={28} />
+        </span>
+        <p class="mt-5 font-serif text-2xl leading-snug">{reportsPage.empty.title}</p>
+        <p class="mt-3 text-sm leading-6 text-muted">{reportsPage.empty.text}</p>
+        <a
+          href={reportsPage.empty.buttonHref}
+          class="mt-6 inline-flex min-h-11 items-center justify-center rounded-md bg-forest-800 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-forest-950 focus-visible:ring-2 focus-visible:ring-forest-500"
+        >
+          {reportsPage.empty.buttonLabel}
+        </a>
+      </div>
+    )}
+  </section>
+</BaseLayout>

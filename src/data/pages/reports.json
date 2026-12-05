@@ -1,0 +1,19 @@
+{
+  "seo": {
+    "title": "Rapports — Gouvernement du Maniema",
+    "description": "Consultez, partagez et téléchargez les rapports officiels du Gouvernement provincial du Maniema.",
+    "ogImage": "/images/og-default.png"
+  },
+  "intro": {
+    "eyebrow": "Publications officielles",
+    "title": "Rapports",
+    "text": "Retrouvez les rapports et documents de référence du Gouvernement provincial du Maniema."
+  },
+  "notice": "Les rapports officiels sont publiés au format PDF. Chaque document peut être consulté, partagé et téléchargé.",
+  "empty": {
+    "title": "Les premiers rapports arrivent bientôt.",
+    "text": "Les documents officiels seront publiés dans cet espace dès leur mise à disposition par le Gouvernorat.",
+    "buttonLabel": "Nous contacter",
+    "buttonHref": "/contact/"
+  }
+}

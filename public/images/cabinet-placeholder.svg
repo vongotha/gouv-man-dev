@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" role="img" aria-labelledby="title">
+  <title id="title">Portrait à venir — Cabinet du Gouvernement du Maniema</title>
+  <rect width="800" height="1000" fill="#f1f5eb"/>
+  <circle cx="660" cy="180" r="190" fill="#edf3e7"/>
+  <circle cx="660" cy="180" r="230" fill="none" stroke="#ccd7c4" stroke-width="2"/>
+  <path d="M400 260c-96 0-174 78-174 174 0 68 38 126 94 155v74h160v-74c56-29 94-87 94-155 0-96-78-174-174-174Z" fill="#dfe9d9"/>
+  <circle cx="400" cy="420" r="96" fill="#a0b68c"/>
+  <path d="M246 742c22-104 92-160 154-160s132 56 154 160v78H246Z" fill="#a0b68c"/>
+  <path d="M400 334c-48 0-86 38-86 86 0 46 34 84 78 87v35h16v-35c44-3 78-41 78-87 0-48-38-86-86-86Z" fill="#f8f5ea" opacity=".55"/>
+  <text x="400" y="880" text-anchor="middle" fill="#285b3d" font-family="Georgia, serif" font-size="64" font-weight="600" letter-spacing="4">AM</text>
+  <text x="400" y="926" text-anchor="middle" fill="#5b6857" font-family="Arial, Helvetica, sans-serif" font-size="18" letter-spacing="2">CABINET DU GOUVERNEMENT</text>
+  <path d="M330 952h140" stroke="#c8a24a" stroke-width="3" stroke-linecap="round"/>
+</svg>

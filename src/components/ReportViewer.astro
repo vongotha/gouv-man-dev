@@ -1,0 +1,105 @@
+---
+import Icon from './Icon.astro';
+import { formatPages, type ReportFileInfo } from '../lib/reports';
+
+interface Props {
+  file: string;
+  title: string;
+  fileInfo: ReportFileInfo | null;
+  pages?: number;
+}
+
+const { file, title, fileInfo, pages } = Astro.props;
+const meta = ['PDF', fileInfo?.size, formatPages(pages)].filter(Boolean).join(' · ');
+---
+
+<div data-report-viewer>
+  <div class="flex flex-wrap items-center gap-3">
+    <a
+      href={file}
+      download
+      class="inline-flex min-h-11 items-center justify-center gap-2 rounded-md bg-forest-800 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-forest-950 focus-visible:ring-2 focus-visible:ring-forest-500"
+    >
+      <Icon name="download" size={18} />
+      Télécharger le PDF
+    </a>
+    <button
+      type="button"
+      data-report-share
+      data-report-title={title}
+      class="inline-flex min-h-11 items-center justify-center gap-2 rounded-md border border-forest-100 px-5 py-3 text-sm font-semibold text-ink transition-colors hover:border-forest-200 hover:bg-white focus-visible:ring-2 focus-visible:ring-forest-500"
+    >
+      <Icon name="share" size={18} />
+      Partager
+    </button>
+    <a
+      href={file}
+      target="_blank"
+      rel="noreferrer"
+      class="inline-flex min-h-11 items-center justify-center gap-2 rounded-md px-4 py-3 text-sm font-semibold text-forest-700 transition-colors hover:bg-forest-50 focus-visible:ring-2 focus-visible:ring-forest-500"
+    >
+      <Icon name="arrow-up-right" size={18} />
+      Ouvrir dans un nouvel onglet
+    </a>
+  </div>
+
+  <p data-report-share-status role="status" aria-live="polite" class="mt-3 min-h-5 text-sm font-medium text-forest-700"></p>
+
+  <div class="mt-4 overflow-hidden rounded-xl border border-line bg-sage-100">
+    <iframe
+      src={`${file}#view=FitH`}
+      title={`Aperçu du rapport : ${title}`}
+      class="h-[70vh] min-h-[480px] w-full bg-white"
+      loading="lazy"
+    ></iframe>
+  </div>
+
+  <div class="mt-3 flex flex-wrap items-center justify-between gap-2 text-sm text-muted">
+    <p>
+      Le document ne s'affiche pas ?
+      <a
+        href={file}
+        target="_blank"
+        rel="noreferrer"
+        class="font-semibold text-forest-700 underline decoration-forest-200 underline-offset-4 transition-colors hover:text-forest-900"
+      >
+        Ouvrez-le dans un nouvel onglet
+      </a>.
+    </p>
+    <p class="text-xs">{meta}</p>
+  </div>
+</div>
+
+<script>
+  const shareButton = document.querySelector<HTMLButtonElement>('[data-report-share]');
+  const shareStatus = document.querySelector<HTMLElement>('[data-report-share-status]');
+
+  const showStatus = (message: string) => {
+    if (shareStatus) shareStatus.textContent = message;
+  };
+
+  shareButton?.addEventListener('click', async () => {
+    const title = shareButton.dataset.reportTitle || document.title;
+    const url = window.location.href;
+
+    try {
+      if (navigator.share) {
+        await navigator.share({ title, url });
+        showStatus('Lien partagé.');
+        return;
+      }
+
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(url);
+        showStatus('Lien copié dans le presse-papiers.');
+        return;
+      }
+
+      window.prompt('Copiez ce lien pour partager le rapport :', url);
+    } catch (error) {
+      if (error instanceof DOMException && error.name === 'AbortError') return;
+
+      window.prompt('Copiez ce lien pour partager le rapport :', url);
+    }
+  });
+</script>

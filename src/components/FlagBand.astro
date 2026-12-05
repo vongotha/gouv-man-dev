@@ -1,0 +1,13 @@
+---
+interface Props {
+  class?: string;
+}
+
+const { class: className = '' } = Astro.props;
+---
+
+<div class:list={['flex h-1 w-full overflow-hidden', className]} aria-hidden="true">
+  <span class="flex-1 bg-[var(--color-rdc-blue)]"></span>
+  <span class="flex-1 bg-[var(--color-rdc-yellow)]"></span>
+  <span class="flex-1 bg-[var(--color-rdc-red)]"></span>
+</div>

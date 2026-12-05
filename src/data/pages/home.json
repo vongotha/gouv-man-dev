@@ -5,35 +5,35 @@
     "ogImage": "/images/og-default.png"
   },
   "hero": {
-    "eyebrow": "Servir les citoyens. Bâtir l'avenir.",
-    "titleLine1": "Ensemble, bâtissons",
-    "titleLine2": "l'avenir du",
-    "titleHighlight": "Maniema.",
-    "text": "Le Gouvernement provincial du Maniema œuvre pour le développement, la dignité et le bien-être de toutes et de tous, dans chaque territoire de la province.",
-    "image": "/images/hero-maniema.svg",
-    "imageAlt": "Illustration du paysage du Maniema, entre collines, fleuve et végétation.",
-    "primaryCta": {
-      "label": "Découvrir le Gouvernement",
-      "href": "/gouvernement/"
-    },
-    "secondaryCta": {
-      "label": "Nos missions",
-      "href": "/missions/"
-    },
-    "values": ["Proximité", "Engagement", "Développement"],
-    "cardTitle": "Une administration, une conviction.",
-    "cardText": "Le développement du Maniema au cœur de notre action."
+    "eyebrow": "À la une",
+    "officialLabel": "Site officiel du Gouvernement provincial du Maniema",
+    "ctaLabel": "Lire l'article"
   },
-  "featured": {
-    "eyebrow": "S'informer pour mieux agir",
-    "title": "À la une",
+  "ticker": {
+    "label": "Dernières actualités",
     "linkLabel": "Toutes les actualités",
     "linkHref": "/actualites/"
   },
-  "releases": {
-    "title": "Derniers communiqués",
+  "governor": {
+    "eyebrow": "La parole du Gouverneur",
+    "title": "Un engagement au service du Maniema",
+    "text": "Le Gouverneur provincial partage sa vision pour une administration proche des communautés et attentive aux besoins essentiels de la population.",
+    "linkLabel": "Découvrir le Gouverneur",
+    "linkHref": "/gouvernement/gouverneur/"
+  },
+  "communiques": {
+    "eyebrow": "Communiqués officiels",
+    "title": "Communiqués",
+    "text": "Les prises de position, avis et déclarations officielles du Gouvernement provincial du Maniema.",
     "linkLabel": "Tous les communiqués",
     "linkHref": "/communiques/"
+  },
+  "actualites": {
+    "eyebrow": "Le Gouvernement en action",
+    "title": "Dernières actualités",
+    "text": "Suivez les actions et les engagements du Gouvernement provincial au service des communautés du Maniema.",
+    "linkLabel": "Toutes les actualités",
+    "linkHref": "/actualites/"
   },
   "newsletter": {
     "eyebrow": "Restons en lien",

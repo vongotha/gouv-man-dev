@@ -1,9 +1,18 @@
 media:
-  input: public/images
-  output: /images
-  rename: safe
-  categories: [image]
-  extensions: [jpg, jpeg, png, webp, avif, svg]
+  - name: images
+    label: Images
+    input: public/images
+    output: /images
+    rename: safe
+    categories: [image]
+    extensions: [jpg, jpeg, png, webp, avif, svg]
+  - name: documents
+    label: Documents
+    input: public/rapports
+    output: /rapports
+    rename: safe
+    categories: [document]
+    extensions: [pdf]
 
 components:
   seo:
@@ -22,6 +31,7 @@ components:
         label: Image de partage
         type: image
         options:
+          media: images
           categories: [image]
 
   cta:
@@ -115,10 +125,6 @@ content:
       - name: country
         label: Pays
         type: string
-      - name: utilityText
-        label: Texte de la barre supérieure
-        type: string
-        required: true
       - name: tagline
         label: Accroche
         type: string
@@ -128,6 +134,8 @@ content:
       - name: logo
         label: Logo
         type: image
+        options:
+          media: images
       - name: email
         label: Email de contact
         type: string
@@ -177,56 +185,20 @@ content:
           - name: eyebrow
             label: Surtitre
             type: string
-          - name: titleLine1
-            label: Titre — ligne 1
+          - name: officialLabel
+            label: Mention officielle
             type: string
             required: true
-          - name: titleLine2
-            label: Titre — ligne 2
+          - name: ctaLabel
+            label: Libellé du bouton des actualités
             type: string
             required: true
-          - name: titleHighlight
-            label: Mot mis en avant
-            type: string
-            required: true
-          - name: text
-            label: Texte
-            type: text
-          - name: image
-            label: Image
-            type: image
-            required: true
-          - name: imageAlt
-            label: Texte alternatif de l'image
-            type: string
-            required: true
-          - name: primaryCta
-            label: Bouton principal
-            component: cta
-            required: true
-          - name: secondaryCta
-            label: Bouton secondaire
-            component: cta
-            required: true
-          - name: values
-            label: Valeurs affichées
-            type: string
-            list: true
-          - name: cardTitle
-            label: Titre de la carte sur l'image
-            type: string
-          - name: cardText
-            label: Texte de la carte sur l'image
-            type: text
-      - name: featured
-        label: Section À la une
+      - name: ticker
+        label: Bandeau d'actualités défilantes
         type: object
         fields:
-          - name: eyebrow
-            label: Surtitre
-            type: string
-          - name: title
-            label: Titre
+          - name: label
+            label: Libellé
             type: string
             required: true
           - name: linkLabel
@@ -236,14 +208,62 @@ content:
             label: Lien
             type: string
             required: true
-      - name: releases
-        label: Derniers communiqués
+      - name: governor
+        label: Section Gouverneur
         type: object
         fields:
+          - name: eyebrow
+            label: Surtitre
+            type: string
           - name: title
             label: Titre
             type: string
             required: true
+          - name: text
+            label: Texte
+            type: text
+          - name: linkLabel
+            label: Libellé du lien
+            type: string
+          - name: linkHref
+            label: Lien
+            type: string
+            required: true
+      - name: communiques
+        label: Section Communiqués
+        type: object
+        fields:
+          - name: eyebrow
+            label: Surtitre
+            type: string
+          - name: title
+            label: Titre
+            type: string
+            required: true
+          - name: text
+            label: Texte
+            type: text
+          - name: linkLabel
+            label: Libellé du lien
+            type: string
+          - name: linkHref
+            label: Lien
+            type: string
+            required: true
+      - name: actualites
+        label: Section Actualités
+        type: object
+        fields:
+          - name: eyebrow
+            label: Surtitre
+            type: string
+          - name: title
+            label: Titre
+            type: string
+            required: true
+          - name: text
+            label: Texte
+            type: text
           - name: linkLabel
             label: Libellé du lien
             type: string
@@ -299,6 +319,8 @@ content:
           - name: image
             label: Image
             type: image
+            options:
+              media: images
           - name: imageAlt
             label: Texte alternatif de l'image
             type: string
@@ -308,6 +330,91 @@ content:
           - name: badgeText
             label: Texte du badge
             type: string
+      - name: authorities
+        label: Les autorités provinciales
+        type: object
+        fields:
+          - name: eyebrow
+            label: Surtitre
+            type: string
+          - name: title
+            label: Titre
+            type: string
+            required: true
+          - name: text
+            label: Texte
+            type: text
+          - name: items
+            label: Autorités
+            type: object
+            list: true
+            fields:
+              - name: id
+                label: Ancre et adresse de la fiche
+                type: string
+                required: true
+                description: "Identifiant utilisé dans l'URL de la fiche et les liens du menu (ex. gouverneur, vice-gouverneur, ministre, cabinet)."
+              - name: role
+                label: Fonction
+                type: string
+                required: true
+              - name: name
+                label: Nom complet
+                type: string
+              - name: bio
+                label: Présentation courte
+                type: text
+              - name: biography
+                label: Biographie
+                type: text
+                list: true
+                description: "Paragraphes affichés dans la section Biographie de la fiche."
+              - name: mandate
+                label: Mandat
+                type: object
+                fields:
+                  - name: period
+                    label: Période
+                    type: string
+                  - name: description
+                    label: Description
+                    type: text
+              - name: speech
+                label: Discours / citation (Gouverneur)
+                type: object
+                fields:
+                  - name: quote
+                    label: Citation
+                    type: text
+                    required: true
+                  - name: date
+                    label: Date ou année
+                    type: string
+                  - name: context
+                    label: Contexte
+                    type: string
+                  - name: isPlaceholder
+                    label: Citation provisoire
+                    type: boolean
+                    description: "Cochez tant que la citation définitive n'a pas été fournie."
+              - name: responsibilities
+                label: Missions et attributions
+                type: string
+                list: true
+              - name: image
+                label: Portrait
+                type: image
+                required: true
+                options:
+                  media: images
+              - name: imageAlt
+                label: Texte alternatif du portrait
+                type: string
+                required: true
+              - name: hours
+                label: Heures de service
+                type: string
+                description: "Laisser vide si non applicable. Ex. Lundi au vendredi, de 8h00 à 17h00."
       - name: values
         label: Valeurs
         type: object
@@ -525,6 +632,39 @@ content:
       - name: intro
         component: intro
 
+  - name: reports-page
+    label: Page Rapports
+    type: file
+    path: src/data/pages/reports.json
+    format: json
+    fields:
+      - name: seo
+        component: seo
+      - name: intro
+        component: intro
+      - name: notice
+        label: Note sur le format
+        type: text
+      - name: empty
+        label: État vide
+        type: object
+        fields:
+          - name: title
+            label: Titre
+            type: string
+            required: true
+          - name: text
+            label: Texte
+            type: text
+          - name: buttonLabel
+            label: Libellé du bouton
+            type: string
+            required: true
+          - name: buttonHref
+            label: Lien du bouton
+            type: string
+            required: true
+
   - name: contact
     label: Contact
     type: file
@@ -615,6 +755,8 @@ content:
         label: Image
         type: image
         required: true
+        options:
+          media: images
       - name: imageAlt
         label: Texte alternatif de l'image
         type: string
@@ -675,6 +817,8 @@ content:
         label: Image
         type: image
         required: true
+        options:
+          media: images
       - name: imageAlt
         label: Texte alternatif de l'image
         type: string
@@ -695,3 +839,56 @@ content:
       - name: body
         label: Contenu du communiqué
         type: rich-text
+
+  - name: rapports
+    label: Rapports
+    type: collection
+    path: src/content/rapports
+    format: yaml-frontmatter
+    filename: "{primary}.md"
+    view:
+      fields: [title, date, category]
+      primary: title
+      sort: [date, title]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: Titre
+        type: string
+        required: true
+      - name: date
+        label: Date
+        type: date
+        required: true
+      - name: category
+        label: Catégorie
+        type: select
+        required: true
+        options:
+          values:
+            - Rapport annuel
+            - Rapport sectoriel
+            - Étude
+            - Autre
+      - name: description
+        label: Résumé
+        type: text
+        required: true
+      - name: file
+        label: Fichier PDF
+        type: file
+        required: true
+        options:
+          media: documents
+          extensions: [pdf]
+      - name: pages
+        label: Nombre de pages
+        type: number
+      - name: seoTitle
+        label: Titre SEO
+        type: string
+      - name: seoDescription
+        label: Description SEO
+        type: text
