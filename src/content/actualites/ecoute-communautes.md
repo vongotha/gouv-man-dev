@@ -3,7 +3,7 @@ title: "À l'écoute des communautés, au plus près de leurs besoins"
 date: 2026-06-16
 category: "Sur le terrain"
 description: "Les équipes du Gouvernement provincial vont à la rencontre des citoyens pour écouter, informer et accompagner les communautés."
-image: "/images/territoire.svg"
+image: "/images/communaute.jpeg"
 imageAlt: "Illustration du territoire du Maniema, entre fleuve, collines et communautés."
 readingTime: "4 min de lecture"
 featured: false
