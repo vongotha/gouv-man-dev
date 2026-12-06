@@ -2,9 +2,25 @@
 import ContactBanner from '../components/ContactBanner.astro';
 import AuthorityCard from '../components/AuthorityCard.astro';
 import Icon from '../components/Icon.astro';
+import ManiemaMap from '../components/ManiemaMap.astro';
 import PageIntro from '../components/PageIntro.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { government } from '../lib/content';
+
+const authorityItems = government.authorities.items;
+const executive = authorityItems.filter(
+  (authority) => authority.id === 'gouverneur' || authority.id === 'vice-gouverneur',
+);
+const ministers = authorityItems.filter((authority) =>
+  authority.role.toLowerCase().startsWith('ministre'),
+);
+const cabinet = authorityItems.filter((authority) => authority.id === 'cabinet');
+const otherAuthorities = authorityItems.filter(
+  (authority) =>
+    !executive.includes(authority) &&
+    !ministers.includes(authority) &&
+    !cabinet.includes(authority),
+);
 ---
 
 <BaseLayout
@@ -101,29 +117,79 @@ import { government } from '../lib/content';
       </h2>
       <p class="mt-4 max-w-2xl text-base leading-7 text-muted">{government.authorities.text}</p>
 
-      <div class="mt-9 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-        {government.authorities.items.map((authority) => (
-          <AuthorityCard authority={authority} />
-        ))}
+      <div class="mt-10 space-y-12">
+        {executive.length > 0 && (
+          <div>
+            <h3 class="text-2xl leading-snug text-ink">Le Gouverneur et le Vice-Gouverneur</h3>
+            <div class="mt-5 grid gap-6 sm:grid-cols-2">
+              {executive.map((authority) => (
+                <AuthorityCard authority={authority} />
+              ))}
+            </div>
+          </div>
+        )}
+
+        {ministers.length > 0 && (
+          <div>
+            <h3 class="text-2xl leading-snug text-ink">Les ministres provinciaux</h3>
+            <div class="mt-5 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {ministers.map((authority) => (
+                <AuthorityCard authority={authority} />
+              ))}
+            </div>
+          </div>
+        )}
+
+        {cabinet.length > 0 && (
+          <div>
+            <h3 class="text-2xl leading-snug text-ink">Le Cabinet</h3>
+            <div class="mt-5 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {cabinet.map((authority) => (
+                <AuthorityCard authority={authority} />
+              ))}
+            </div>
+          </div>
+        )}
+
+        {otherAuthorities.length > 0 && (
+          <div>
+            <h3 class="text-2xl leading-snug text-ink">Autres responsables</h3>
+            <div class="mt-5 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {otherAuthorities.map((authority) => (
+                <AuthorityCard authority={authority} />
+              ))}
+            </div>
+          </div>
+        )}
       </div>
     </div>
   </section>
 
   <section id="territoires" class="border-y border-line bg-sage-200">
-    <div class="container-page grid gap-10 py-16 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:py-24">
-      <div>
-        <p class="eyebrow text-forest-600">{government.territories.eyebrow}</p>
-        <h2 class="mt-3 text-balance text-3xl leading-tight sm:text-4xl">
-          {government.territories.title}
-        </h2>
-        <p class="mt-5 max-w-xl text-base leading-7 text-muted">{government.territories.text}</p>
-        <p class="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-forest-700">
-          <Icon name="map-pin" size={17} class="text-forest-500" />
-          Chef-lieu : Kindu
-        </p>
+    <div class="container-page py-16 lg:py-24">
+      <div class="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
+        <div>
+          <p class="eyebrow text-forest-600">{government.territories.eyebrow}</p>
+          <h2 class="mt-3 text-balance text-3xl leading-tight sm:text-4xl">
+            {government.territories.title}
+          </h2>
+          <p class="mt-5 max-w-xl text-base leading-7 text-muted">{government.territories.text}</p>
+          <p class="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-forest-700">
+            <Icon name="map-pin" size={17} class="text-forest-500" />
+            Chef-lieu : Kindu
+          </p>
+        </div>
+
+        <figure class="overflow-hidden rounded-2xl border border-forest-200 bg-white/80 p-3 shadow-sm">
+          <ManiemaMap class="mx-auto max-w-md" />
+          <figcaption class="mt-3 px-2 pb-2 text-[11px] leading-relaxed text-muted">
+            Les sept territoires de la province et son chef-lieu, Kindu. Fond cartographique :
+            geoBoundaries (CC BY 4.0).
+          </figcaption>
+        </figure>
       </div>
 
-      <div class="grid grid-cols-2 gap-3 sm:grid-cols-4">
+      <div class="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4 xl:grid-cols-8">
         {government.territories.items.map((territory, index) => (
           <div
             class:list={[

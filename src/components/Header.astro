@@ -2,30 +2,35 @@
 import Brand from './Brand.astro';
 import Icon from './Icon.astro';
 import { site } from '../lib/content';
-import { navigation, isCurrentPath } from '../lib/nav';
+import { navigation, isNavItemActive } from '../lib/nav';
 
 const currentPath = Astro.url.pathname;
 ---
 
 <header class="relative z-30 bg-white" data-site-header>
   <div class="relative border-b border-line">
-    <div class="container-page flex items-center justify-between gap-2 py-4 sm:gap-4 lg:gap-7">
-      <a href="/" class="shrink-0 focus-visible:ring-2" aria-label={`${site.name} — Accueil`}>
-        <Brand />
+    <div class="container-page grid grid-cols-[1fr_auto_1fr] items-center gap-2 py-3 sm:gap-4 lg:gap-6">
+      <a
+        href="/"
+        class="justify-self-start shrink-0 rounded-xl focus-visible:ring-2"
+        aria-label={`${site.name} — Accueil`}
+      >
+        <Brand showName={false} />
       </a>
 
-      <nav class="hidden items-center gap-1 xl:flex xl:gap-2" aria-label="Navigation principale">
+      <nav class="hidden items-center justify-center gap-1 lg:flex" aria-label="Navigation principale">
         {navigation.map((item, index) => {
-          const active = isCurrentPath(currentPath, item.href);
+          const active = isNavItemActive(currentPath, item);
 
           if (item.columns) {
             const panelId = `nav-panel-${index}`;
+
             return (
               <div class="relative" data-nav-dropdown>
                 <button
                   type="button"
                   class:list={[
-                    'inline-flex min-h-11 items-center gap-1.5 border-b-2 px-3 py-2 text-sm font-medium transition-colors focus-visible:ring-2 xl:px-4',
+                    'inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap border-b-2 px-3 py-2 text-sm font-medium transition-colors focus-visible:ring-2',
                     active
                       ? 'border-forest-600 text-forest-800'
                       : 'border-transparent text-muted hover:text-forest-800',
@@ -39,6 +44,33 @@ const currentPath = Astro.url.pathname;
                     <Icon name="chevron-down" size={15} />
                   </span>
                 </button>
+
+                <div
+                  id={panelId}
+                  class="absolute left-1/2 top-full z-40 hidden w-80 -translate-x-1/2 pt-3"
+                  data-nav-panel
+                  aria-hidden="true"
+                >
+                  <div class="nav-panel-card rounded-xl border border-line bg-white p-2 shadow-[var(--shadow-lift)]">
+                    <ul class="space-y-0.5">
+                      {item.columns.flatMap((column) => column.items).map((link) => (
+                        <li>
+                          <a
+                            href={link.href}
+                            class="group flex items-start gap-3 rounded-lg px-3 py-2.5 transition-colors hover:bg-sage-100 focus-visible:ring-2"
+                          >
+                            <span class="mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-forest-50 text-forest-500 transition-colors group-hover:bg-white">
+                              {link.icon && <Icon name={link.icon} size={16} />}
+                            </span>
+                            <span class="min-w-0 text-sm font-semibold leading-5 text-ink transition-colors group-hover:text-forest-800">
+                              {link.label}
+                            </span>
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
               </div>
             );
           }
@@ -48,7 +80,7 @@ const currentPath = Astro.url.pathname;
               href={item.href}
               aria-current={active ? 'page' : undefined}
               class:list={[
-                'border-b-2 px-3 py-2 text-sm font-medium transition-colors xl:px-4',
+                'whitespace-nowrap border-b-2 px-3 py-2 text-sm font-medium transition-colors',
                 active
                   ? 'border-forest-600 text-forest-800'
                   : 'border-transparent text-muted hover:text-forest-800',
@@ -60,10 +92,10 @@ const currentPath = Astro.url.pathname;
         })}
       </nav>
 
-      <div class="flex shrink-0 items-center gap-1 sm:gap-2">
+      <div class="flex items-center justify-self-end gap-1 sm:gap-2">
         <button
           type="button"
-          class="inline-flex h-11 w-11 items-center justify-center rounded-full text-ink transition-colors hover:bg-sage-100"
+          class="inline-flex h-11 w-11 items-center justify-center rounded-full text-ink transition-colors hover:bg-sage-100 focus-visible:ring-2"
           aria-label="Rechercher"
           aria-controls="site-search"
           aria-expanded="false"
@@ -73,85 +105,23 @@ const currentPath = Astro.url.pathname;
         </button>
         <a
           href="/contact/"
-          class="hidden min-h-11 items-center gap-3 rounded-md border border-forest-100 px-5 py-3 text-sm font-semibold text-ink transition-colors hover:border-forest-200 hover:bg-sage-100 sm:inline-flex"
+          class="hidden min-h-11 items-center gap-3 whitespace-nowrap rounded-md border border-forest-100 px-5 py-3 text-sm font-semibold text-ink transition-colors hover:border-forest-200 hover:bg-sage-100 sm:inline-flex"
         >
           Nous contacter
           <Icon name="arrow-right" size={16} />
         </a>
         <button
           type="button"
-          class="inline-flex h-11 w-11 items-center justify-center rounded-full text-ink transition-colors hover:bg-sage-100 xl:hidden"
+          class="inline-flex h-11 w-11 items-center justify-center rounded-full text-ink transition-colors hover:bg-sage-100 lg:hidden"
           aria-label="Ouvrir le menu"
           aria-controls="mobile-navigation"
           aria-expanded="false"
           data-nav-toggle
         >
-          <span data-nav-icon-open><Icon name="menu" size={22} /></span>
-          <span class="hidden" data-nav-icon-close><Icon name="close" size={22} /></span>
+          <Icon name="menu" size={22} />
         </button>
       </div>
     </div>
-
-    {navigation.map((item, index) => {
-      if (!item.columns) return null;
-      const active = isCurrentPath(currentPath, item.href);
-
-      return (
-        <div
-          id={`nav-panel-${index}`}
-          class="absolute left-1/2 top-full z-40 hidden w-[min(960px,calc(100vw-2rem))] -translate-x-1/2 pt-3"
-          data-nav-panel
-          aria-hidden="true"
-        >
-          <div class="nav-panel-card overflow-hidden rounded-xl border border-line bg-white shadow-[var(--shadow-lift)]">
-            <div class="grid gap-x-6 gap-y-4 p-5 md:grid-cols-3 md:p-6">
-              {item.columns.map((column) => (
-                <div>
-                  <p class="px-3 text-[10px] font-semibold uppercase tracking-[0.16em] text-forest-500">
-                    {column.title}
-                  </p>
-                  <ul class="mt-2 space-y-1">
-                    {column.items.map((link) => (
-                      <li>
-                        <a
-                          href={link.href}
-                          class="group flex gap-3 rounded-lg p-3 transition-colors hover:bg-sage-100 focus-visible:ring-2"
-                        >
-                          <span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-forest-50 text-forest-500 transition-colors group-hover:bg-white">
-                            {link.icon && <Icon name={link.icon} size={18} />}
-                          </span>
-                          <span class="min-w-0">
-                            <span class="block text-sm font-semibold leading-5 text-ink transition-colors group-hover:text-forest-800">
-                              {link.label}
-                            </span>
-                            {link.description && (
-                              <span class="mt-0.5 block text-xs leading-5 text-muted">{link.description}</span>
-                            )}
-                          </span>
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
-            <div class="flex flex-wrap items-center justify-between gap-3 border-t border-line bg-sage-100 px-6 py-3 text-xs">
-              <span class="text-muted">Gouvernement provincial du Maniema</span>
-              <a
-                href={item.href}
-                class:list={[
-                  'inline-flex items-center gap-1.5 font-semibold transition-colors',
-                  active ? 'text-forest-800' : 'text-forest-600 hover:text-forest-800',
-                ]}
-              >
-                Voir tout le Gouvernement
-                <Icon name="arrow-right" size={14} />
-              </a>
-            </div>
-          </div>
-        </div>
-      );
-    })}
 
     <div id="site-search" class="relative z-40 hidden border-t border-line bg-white" data-search-panel>
       <form action="/actualites/" method="get" class="container-page flex flex-col gap-3 py-5 sm:flex-row">
@@ -175,27 +145,49 @@ const currentPath = Astro.url.pathname;
     </div>
   </div>
 
-  <nav
+  <div
+    class="pointer-events-none fixed inset-0 z-40 bg-forest-950/55 opacity-0 backdrop-blur-[2px] transition-opacity duration-300 lg:hidden"
+    data-nav-overlay
+    aria-hidden="true"
+  ></div>
+
+  <aside
     id="mobile-navigation"
-    class="hidden border-b border-line bg-white xl:hidden"
-    aria-label="Navigation mobile"
+    class="pointer-events-none fixed inset-y-0 left-0 z-50 flex w-[min(22rem,88vw)] -translate-x-full flex-col bg-white shadow-2xl transition-transform duration-300 ease-out lg:hidden"
     data-nav-menu
     aria-hidden="true"
+    aria-label="Navigation mobile"
+    role="dialog"
+    aria-modal="true"
+    inert
   >
-    <div class="container-page py-4">
+    <div class="flex items-center justify-between gap-3 border-b border-line px-5 py-4">
+      <a href="/" class="rounded-xl focus-visible:ring-2" aria-label={`${site.name} — Accueil`}>
+        <Brand />
+      </a>
+      <button
+        type="button"
+        class="inline-flex h-11 w-11 items-center justify-center rounded-full text-ink transition-colors hover:bg-sage-100 focus-visible:ring-2"
+        aria-label="Fermer le menu"
+        data-nav-close
+      >
+        <Icon name="close" size={22} />
+      </button>
+    </div>
+
+    <nav class="flex-1 overflow-y-auto px-4 py-4" aria-label="Navigation mobile">
       <div class="flex flex-col">
         {navigation.map((item, index) => {
-          const active = isCurrentPath(currentPath, item.href);
+          const active = isNavItemActive(currentPath, item);
 
           if (item.columns) {
             const panelId = `mobile-submenu-${index}`;
-            const links = item.columns.flatMap((column) => column.items);
 
             return (
               <div class="border-b border-line/70">
                 <button
                   type="button"
-                  class="flex w-full items-center justify-between gap-3 py-3.5 text-left text-base font-medium text-ink transition-colors hover:text-forest-800"
+                  class="flex w-full items-center justify-between gap-3 px-1 py-3.5 text-left text-base font-medium text-ink transition-colors hover:text-forest-800 focus-visible:ring-2"
                   aria-expanded="false"
                   aria-controls={panelId}
                   data-mobile-subnav-toggle
@@ -205,27 +197,21 @@ const currentPath = Astro.url.pathname;
                     <Icon name="chevron-down" size={18} />
                   </span>
                 </button>
+
                 <div id={panelId} class="hidden pb-3">
-                  <div class="space-y-1">
-                    {links.map((link) => (
+                  <div class="space-y-0.5">
+                    {item.columns.flatMap((column) => column.items).map((link) => (
                       <a
                         href={link.href}
-                        class="flex flex-col gap-0.5 rounded-md px-3 py-2.5 transition-colors hover:bg-sage-100 focus-visible:ring-2"
+                        class="flex items-center gap-3 rounded-lg px-3 py-2.5 transition-colors hover:bg-sage-100 focus-visible:ring-2"
                       >
-                        <span class="text-sm font-semibold text-ink">{link.label}</span>
-                        {link.description && (
-                          <span class="text-xs leading-5 text-muted">{link.description}</span>
-                        )}
+                        <span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-forest-50 text-forest-500">
+                          {link.icon && <Icon name={link.icon} size={16} />}
+                        </span>
+                        <span class="text-sm font-semibold leading-5 text-ink">{link.label}</span>
                       </a>
                     ))}
                   </div>
-                  <a
-                    href={item.href}
-                    class="mt-2 inline-flex items-center gap-2 px-3 text-xs font-semibold text-forest-600"
-                  >
-                    Voir tout le Gouvernement
-                    <Icon name="arrow-right" size={14} />
-                  </a>
                 </div>
               </div>
             );
@@ -236,7 +222,7 @@ const currentPath = Astro.url.pathname;
               href={item.href}
               aria-current={active ? 'page' : undefined}
               class:list={[
-                'border-b border-line/70 py-3.5 text-base font-medium transition-colors',
+                'border-b border-line/70 px-1 py-3.5 text-base font-medium transition-colors',
                 active ? 'text-forest-800' : 'text-ink hover:text-forest-800',
               ]}
             >
@@ -244,13 +230,17 @@ const currentPath = Astro.url.pathname;
             </a>
           );
         })}
-        <a href="/contact/" class="mt-4 inline-flex min-h-11 items-center justify-center gap-3 rounded-md bg-forest-800 px-5 py-3 text-sm font-semibold text-white">
+
+        <a
+          href="/contact/"
+          class="mt-4 inline-flex min-h-11 items-center justify-center gap-3 rounded-md bg-forest-800 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-forest-950"
+        >
           Nous contacter
           <Icon name="arrow-right" size={16} />
         </a>
       </div>
-    </div>
-  </nav>
+    </nav>
+  </aside>
 </header>
 
 <script>
@@ -259,8 +249,8 @@ const currentPath = Astro.url.pathname;
   const searchInput = document.querySelector<HTMLInputElement>('[data-search-input]');
   const navToggle = document.querySelector<HTMLButtonElement>('[data-nav-toggle]');
   const navMenu = document.querySelector<HTMLElement>('[data-nav-menu]');
-  const iconOpen = document.querySelector<HTMLElement>('[data-nav-icon-open]');
-  const iconClose = document.querySelector<HTMLElement>('[data-nav-icon-close]');
+  const navOverlay = document.querySelector<HTMLElement>('[data-nav-overlay]');
+  const navClose = document.querySelector<HTMLButtonElement>('[data-nav-close]');
 
   const dropdownTriggers = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-nav-trigger]'));
   const dropdownPanels = Array.from(document.querySelectorAll<HTMLElement>('[data-nav-panel]'));
@@ -301,6 +291,52 @@ const currentPath = Astro.url.pathname;
     closeTimer = window.setTimeout(() => closeDropdowns(), 150);
   };
 
+  const setSearchOpen = (open: boolean) => {
+    if (!searchToggle || !searchPanel) return;
+    searchPanel.classList.toggle('hidden', !open);
+    searchToggle.setAttribute('aria-expanded', String(open));
+    if (open) searchInput?.focus();
+  };
+
+  const setNavOpen = (open: boolean) => {
+    if (!navToggle || !navMenu) return;
+
+    navMenu.classList.toggle('-translate-x-full', !open);
+    navMenu.classList.toggle('translate-x-0', open);
+    navMenu.classList.toggle('pointer-events-none', !open);
+    navMenu.setAttribute('aria-hidden', String(!open));
+    navMenu.toggleAttribute('inert', !open);
+
+    navOverlay?.classList.toggle('opacity-0', !open);
+    navOverlay?.classList.toggle('opacity-100', open);
+    navOverlay?.classList.toggle('pointer-events-none', !open);
+    navOverlay?.classList.toggle('pointer-events-auto', open);
+    navOverlay?.setAttribute('aria-hidden', String(!open));
+
+    navToggle.setAttribute('aria-expanded', String(open));
+    navToggle.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
+    document.documentElement.classList.toggle('nav-scroll-lock', open);
+
+    if (open) {
+      closeDropdowns();
+      setSearchOpen(false);
+      window.setTimeout(() => navClose?.focus(), 60);
+      return;
+    }
+
+    navMenu.querySelectorAll<HTMLButtonElement>('[data-mobile-subnav-toggle]').forEach((toggle) => {
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.querySelector<HTMLElement>('[data-mobile-chevron]')?.classList.remove('rotate-180');
+      const panelId = toggle.getAttribute('aria-controls');
+      if (panelId) document.getElementById(panelId)?.classList.add('hidden');
+    });
+  };
+
+  const closeNav = () => {
+    setNavOpen(false);
+    navToggle?.focus();
+  };
+
   dropdownTriggers.forEach((trigger) => {
     trigger.addEventListener('click', (event) => {
       const isKeyboard = event.detail === 0;
@@ -317,7 +353,6 @@ const currentPath = Astro.url.pathname;
       closeDropdowns(trigger);
       setDropdownOpen(trigger, true);
       setSearchOpen(false);
-      setNavOpen(false);
     });
   });
 
@@ -345,39 +380,26 @@ const currentPath = Astro.url.pathname;
   });
 
   document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape') {
-      const openTrigger = dropdownTriggers.find((trigger) => trigger.getAttribute('aria-expanded') === 'true');
-      cancelScheduledClose();
-      closeDropdowns();
-      openTrigger?.focus();
+    if (event.key !== 'Escape') return;
+
+    const navWasOpen = navMenu?.getAttribute('aria-hidden') === 'false';
+    const searchWasOpen = searchPanel ? !searchPanel.classList.contains('hidden') : false;
+    const openTrigger = dropdownTriggers.find(
+      (trigger) => trigger.getAttribute('aria-expanded') === 'true',
+    );
+
+    cancelScheduledClose();
+    closeDropdowns();
+    setSearchOpen(false);
+
+    if (navWasOpen) {
+      closeNav();
+    } else if (searchWasOpen) {
+      searchToggle?.focus();
+    } else if (openTrigger) {
+      openTrigger.focus();
     }
   });
-
-  const setSearchOpen = (open: boolean) => {
-    if (!searchToggle || !searchPanel) return;
-    searchPanel.classList.toggle('hidden', !open);
-    searchToggle.setAttribute('aria-expanded', String(open));
-    if (open) searchInput?.focus();
-  };
-
-  const setNavOpen = (open: boolean) => {
-    if (!navToggle || !navMenu) return;
-    navMenu.classList.toggle('hidden', !open);
-    navMenu.setAttribute('aria-hidden', String(!open));
-    navToggle.setAttribute('aria-expanded', String(open));
-    navToggle.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
-    iconOpen?.classList.toggle('hidden', open);
-    iconClose?.classList.toggle('hidden', !open);
-
-    if (!open) {
-      document.querySelectorAll<HTMLButtonElement>('[data-mobile-subnav-toggle]').forEach((toggle) => {
-        toggle.setAttribute('aria-expanded', 'false');
-        toggle.querySelector<HTMLElement>('[data-mobile-chevron]')?.classList.remove('rotate-180');
-        const panelId = toggle.getAttribute('aria-controls');
-        if (panelId) document.getElementById(panelId)?.classList.add('hidden');
-      });
-    }
-  };
 
   searchToggle?.addEventListener('click', () => {
     setSearchOpen(searchPanel?.classList.contains('hidden') ?? false);
@@ -386,12 +408,15 @@ const currentPath = Astro.url.pathname;
   });
 
   navToggle?.addEventListener('click', () => {
-    setNavOpen(navMenu?.classList.contains('hidden') ?? false);
-    setSearchOpen(false);
-    closeDropdowns();
+    const isOpen = navMenu?.getAttribute('aria-hidden') === 'false';
+    if (isOpen) closeNav();
+    else setNavOpen(true);
   });
 
-  navMenu?.querySelectorAll('a').forEach((link) => {
+  navClose?.addEventListener('click', closeNav);
+  navOverlay?.addEventListener('click', closeNav);
+
+  navMenu?.querySelectorAll<HTMLAnchorElement>('a').forEach((link) => {
     link.addEventListener('click', () => setNavOpen(false));
   });
 
@@ -409,14 +434,28 @@ const currentPath = Astro.url.pathname;
   });
 
   document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape') {
-      const navWasOpen = navMenu ? !navMenu.classList.contains('hidden') : false;
-      const searchWasOpen = searchPanel ? !searchPanel.classList.contains('hidden') : false;
-      setSearchOpen(false);
-      setNavOpen(false);
-      if (navWasOpen) navToggle?.focus();
-      else if (searchWasOpen) searchToggle?.focus();
+    if (event.key !== 'Tab' || !navMenu || navMenu.getAttribute('aria-hidden') !== 'false') return;
+
+    const focusable = Array.from(
+      navMenu.querySelectorAll<HTMLElement>('a[href], button:not([disabled])'),
+    ).filter((element) => element.offsetParent !== null);
+
+    if (focusable.length === 0) return;
+
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
     }
+  });
+
+  window.matchMedia('(min-width: 64rem)').addEventListener('change', (event) => {
+    if (event.matches) setNavOpen(false);
   });
 
   const query = new URLSearchParams(window.location.search).get('q');

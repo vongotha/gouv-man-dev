@@ -1,13 +1,13 @@
 {
   "seo": {
     "title": "Nos missions — Gouvernement du Maniema",
-    "description": "Découvrez les missions et les domaines d'intervention du Gouvernement provincial du Maniema.",
+    "description": "Découvrez les missions et les domaines d'intervention du Gouvernement de la province du Maniema.",
     "ogImage": "/images/services.svg"
   },
   "intro": {
     "eyebrow": "Nos missions",
     "title": "Quatre engagements, une même ambition pour le Maniema.",
-    "text": "Le Gouvernement provincial agit au quotidien pour rapprocher l'administration des citoyens et construire un développement durable dans tous les territoires."
+    "text": "Le Gouvernement de la province du Maniema agit au quotidien pour rapprocher l'administration des citoyens et construire un développement durable dans tous les territoires."
   },
   "items": [
     {
@@ -90,9 +90,9 @@
   },
   "cta": {
     "eyebrow": "Une demande, une question ?",
-    "title": "Le Gouvernorat vous oriente vers le service compétent.",
+    "title": "Le Cabinet du Gouverneur vous oriente vers le service compétent.",
     "text": "Écrivez-nous pour connaître le service compétent ou présenter votre demande.",
-    "buttonLabel": "Contacter le Gouvernorat",
+    "buttonLabel": "Contacter le Cabinet du Gouverneur",
     "buttonHref": "/contact/"
   }
 }

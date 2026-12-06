@@ -9,10 +9,10 @@ imageAlt: Illustration de jeunes réunis autour d'un projet commun.
 readingTime: 3 min de lecture
 featured: true
 seoTitle: "Jeunesse et droits humains : une priorité pour le Gouvernement du Maniema"
-seoDescription: Le Gouvernement provincial soutient la sensibilisation des
+seoDescription: Le Gouvernement de la province du Maniema soutient la sensibilisation des
   jeunes aux droits fondamentaux et à la citoyenneté.
 ---
-La jeunesse du Maniema constitue une force vive pour la province. Le Gouvernement provincial souhaite accompagner les jeunes dans la compréhension de leurs droits et de leurs responsabilités, pour qu'ils deviennent des acteurs du changement dans leurs communautés.
+La jeunesse du Maniema constitue une force vive pour la province. Le Gouvernement de la province du Maniema souhaite accompagner les jeunes dans la compréhension de leurs droits et de leurs responsabilités, pour qu'ils deviennent des acteurs du changement dans leurs communautés.
 
 ## Informer et responsabiliser
 

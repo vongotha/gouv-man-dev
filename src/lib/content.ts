@@ -198,7 +198,6 @@ const governmentSchema = z.object({
             quote: z.string().min(1),
             date: z.string().default(''),
             context: z.string().default(''),
-            isPlaceholder: z.boolean().default(false),
           })
           .optional(),
         responsibilities: z.array(z.string()).default([]),

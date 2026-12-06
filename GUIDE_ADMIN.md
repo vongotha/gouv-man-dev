@@ -62,24 +62,24 @@ Le communiqué apparaît sur `/communiques/` et dans la section « Communiqués 
 1. Ouvrir **Le Gouvernement**.
 2. Descendre jusqu'à la section **Les autorités provinciales**.
 3. Pour chaque fiche, modifier :
-   - l'**identifiant** (il sert d'ancre et d'adresse de la page dédiée : `/gouvernement/gouverneur/`, `/gouvernement/vice-gouverneur/`, `/gouvernement/ministre/`, `/gouvernement/cabinet/`) ;
+   - l'**identifiant** (il sert d'ancre et d'adresse de la page dédiée : `/gouvernement/gouverneur/`, `/gouvernement/vice-gouverneur/`, `/gouvernement/ali-kyamasa-willy/`, `/gouvernement/kingombe-tchomba-alexis/`, `/gouvernement/damien-bin-djuma/`, `/gouvernement/asani-somwe-bin-chom/`, `/gouvernement/kimbayu-mulangwa-mandiandi-james/`, `/gouvernement/mutoro-tambwe-josue/`, `/gouvernement/oleko-lungundu-selemani/`, `/gouvernement/cabinet/`) ;
    - la **fonction** ;
    - le **nom complet** ;
    - la **présentation courte** ;
    - la **biographie** (un paragraphe par ligne) ;
    - le **mandat** : période et description ;
-   - la **citation** et son contexte pour le Gouverneur uniquement ;
+   - le **discours officiel** et son contexte pour le Gouverneur uniquement ;
    - les **missions et attributions** (une ligne par mission) ;
    - le **portrait** et son texte alternatif ;
    - les **heures de service** si nécessaire.
 4. Utiliser **Add** pour ajouter un autre ministre ou un membre du Cabinet.
 5. Enregistrer.
 
-Chaque fiche dispose d'une page dédiée générée automatiquement à partir de son identifiant. Les fiches existantes sont reliées au mega-menu et aux cartes de la page Gouvernement. Pour ajouter une nouvelle personne au menu, il faut demander à l'équipe technique de compléter la navigation. Ne pas modifier l'identifiant d'une fiche existante sans prévenir l'équipe technique, car l'adresse de sa page change.
+Chaque fiche dispose d'une page dédiée générée automatiquement à partir de son identifiant. Les fiches existantes sont accessibles depuis les cartes de la page Gouvernement. Ne pas modifier l'identifiant d'une fiche existante sans prévenir l'équipe technique, car l'adresse de sa page change.
 
-Le portrait du Cabinet est un visuel de remplacement en attendant une photo officielle. Il suffit de le remplacer dans la fiche correspondante.
+Le portrait du Cabinet est un visuel de remplacement en attendant une photo officielle. Il suffit de le remplacer dans la fiche correspondante. Les portraits des membres du Gouvernement sont disponibles dans `public/images/gouvernement/`.
 
-La citation du Gouverneur est affichée sur sa fiche et sur l'accueil, sous sa photo. Tant que le texte officiel n'est pas fourni, la case **Citation provisoire** doit rester cochée : le site affiche alors un avertissement visible. Décocher cette case uniquement après validation du texte définitif. Les périodes de mandat restent sur « Mandat en cours » jusqu'à réception des dates exactes.
+Le discours officiel du Gouverneur est affiché sur sa fiche et sur l'accueil, sous sa photo. Il se modifie dans le champ **Discours officiel** de sa fiche. La page Contact affiche aussi le nom et la fonction du responsable de la fiche **Cabinet** : mettez-les à jour dans la section Gouvernement. Les périodes de mandat restent sur « Mandat en cours » jusqu'à réception des dates exactes.
 
 ## 6. Ajouter un rapport
 

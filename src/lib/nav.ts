@@ -5,7 +5,13 @@ export type NavIcon =
   | 'building'
   | 'scale'
   | 'map-pin'
-  | 'mail';
+  | 'mail'
+  | 'heart'
+  | 'sprout'
+  | 'road'
+  | 'leaf'
+  | 'compass'
+  | 'book';
 
 export interface NavLink {
   label: string;
@@ -32,83 +38,72 @@ export const navigation: NavItem[] = [
     href: '/gouvernement/',
     columns: [
       {
-        title: 'Les responsables',
+        title: 'Le Gouvernement',
         items: [
           {
             label: 'Le Gouverneur',
             href: '/gouvernement/gouverneur/',
-            description: 'Vision et coordination de l’exécutif provincial.',
             icon: 'landmark',
           },
           {
-            label: 'Le Vice-Gouverneur',
-            href: '/gouvernement/vice-gouverneur/',
-            description: 'Appui à la coordination de l’action gouvernementale.',
+            label: 'Le Gouvernement (tous les membres)',
+            href: '/gouvernement/#autorites',
             icon: 'users',
           },
           {
-            label: 'Le Ministre provincial',
-            href: '/gouvernement/ministre/',
-            description: 'Mise en œuvre des politiques provinciales.',
-            icon: 'briefcase',
-          },
-          {
-            label: 'Le Cabinet',
-            href: '/gouvernement/cabinet/',
-            description: 'Organisation du service auprès du Gouvernorat.',
-            icon: 'building',
-          },
-        ],
-      },
-      {
-        title: 'Le Gouvernement',
-        items: [
-          {
             label: 'Les institutions',
             href: '/gouvernement/#institutions',
-            description: 'Gouvernorat, Assemblée provinciale et administrations.',
-            icon: 'landmark',
-          },
-          {
-            label: 'Les valeurs',
-            href: '/gouvernement/#valeurs',
-            description: 'Les principes qui guident l’action publique.',
-            icon: 'scale',
+            icon: 'building',
           },
           {
             label: 'Les territoires',
             href: '/gouvernement/#territoires',
-            description: 'Une province, sept territoires et une ville.',
             icon: 'map-pin',
-          },
-        ],
-      },
-      {
-        title: 'En savoir plus',
-        items: [
-          {
-            label: 'Tous les collaborateurs',
-            href: '/gouvernement/#autorites',
-            description: 'Les visages du Gouvernement provincial du Maniema.',
-            icon: 'users',
-          },
-          {
-            label: 'Nous contacter',
-            href: '/contact/',
-            description: 'Une question, une demande ou une suggestion ?',
-            icon: 'mail',
           },
         ],
       },
     ],
   },
-  { label: 'Nos missions', href: '/missions/' },
-  { label: 'Actualités', href: '/actualites/' },
-  { label: 'Communiqués', href: '/communiques/' },
-  { label: 'Rapports', href: '/rapports/' },
+  {
+    label: 'Publications',
+    href: '/actualites/',
+    columns: [
+      {
+        title: 'Publications',
+        items: [
+          {
+            label: 'Actualités',
+            href: '/actualites/',
+            icon: 'book',
+          },
+          {
+            label: 'Communiqués',
+            href: '/communiques/',
+            icon: 'mail',
+          },
+          {
+            label: 'Rapports',
+            href: '/rapports/',
+            icon: 'briefcase',
+          },
+        ],
+      },
+    ],
+  },
 ];
 
 export function isCurrentPath(currentPath: string, href: string): boolean {
-  if (href === '/') return currentPath === '/';
-  return currentPath.startsWith(href);
+  const path = href.split('#')[0];
+  if (path === '/') return currentPath === '/';
+  return currentPath.startsWith(path);
+}
+
+export function isNavItemActive(currentPath: string, item: NavItem): boolean {
+  if (isCurrentPath(currentPath, item.href)) return true;
+
+  return (
+    item.columns?.some((column) =>
+      column.items.some((link) => isCurrentPath(currentPath, link.href.split('#')[0])),
+    ) ?? false
+  );
 }

@@ -8,10 +8,10 @@ imageAlt: "Illustration de partenaires réunis autour d'une même table de trava
 readingTime: "4 min de lecture"
 featured: false
 seoTitle: "Le Gouvernement du Maniema renforce le dialogue avec ses partenaires"
-seoDescription: "Le Gouvernement provincial renforce la coopération avec ses partenaires pour une action publique plus efficace sur le territoire."
+seoDescription: "Le Gouvernement de la province du Maniema renforce la coopération avec ses partenaires pour une action publique plus efficace sur le territoire."
 ---
 
-Le Gouvernement provincial du Maniema a engagé un cycle de rencontres avec ses partenaires institutionnels, techniques et financiers. Ces échanges visent à renforcer la coordination des interventions et à améliorer leur impact auprès des communautés.
+Le Gouvernement de la province du Maniema a engagé un cycle de rencontres avec ses partenaires institutionnels, techniques et financiers. Ces échanges visent à renforcer la coordination des interventions et à améliorer leur impact auprès des communautés.
 
 ## Mieux coordonner pour mieux agir
 
@@ -23,4 +23,4 @@ La multiplicité des acteurs intervenant dans la province rend nécessaire une m
 
 Les discussions portent notamment sur l'accès aux services de base, le développement rural, l'éducation, la santé et la protection de l'environnement. Des mécanismes de suivi seront mis en place pour rendre compte des avancées.
 
-Le Gouvernement provincial réaffirme sa volonté de travailler dans la transparence et l'écoute des partenaires, au service exclusif de la population du Maniema.
+Le Gouvernement de la province du Maniema réaffirme sa volonté de travailler dans la transparence et l'écoute des partenaires, au service exclusif de la population du Maniema.

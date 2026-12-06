@@ -1,14 +1,15 @@
 # Gouvernement du Maniema — site officiel
 
-Site vitrine statique du Gouvernement provincial du Maniema, construit avec **Astro**, **Tailwind CSS** et déployable sur **Cloudflare Workers** avec assets statiques. Une compatibilité Cloudflare Pages est conservée via le dossier `functions/`.
+Site vitrine statique du Gouvernement de la province du Maniema, construit avec **Astro**, **Tailwind CSS** et déployable sur **Cloudflare Workers** avec assets statiques. Une compatibilité Cloudflare Pages est conservée via le dossier `functions/`.
 
 - Accueil éditorial avec carrousel « À la une », actualités défilantes, section Gouverneur et sections Communiqués / Actualités / Missions
-- Mega-menu « Le Gouvernement » avec accès direct aux responsables et aux sections institutionnelles
+- Navigation simplifiée (Accueil, Gouvernement, Publications) avec dropdowns compacts et tiroir mobile accessible
 - Pages de détail pour les actualités, communiqués et responsables
 - Espace Rapports avec pages dédiées, lecteur PDF, partage et téléchargement
 - Contenu éditable sans code via **Pages CMS** (`.pages.yml`)
 - Formulaire de contact fonctionnel via **Cloudflare Worker + Resend**
 - Design institutionnel vert et blanc, responsive et accessible
+- Logo officiel, favicons, manifeste et image de partage générés depuis `public/Logo.jpg`
 - Polices **DM Sans** et **Lora** auto-hébergées
 - Aucun framework client lourd, aucun serveur à maintenir
 
@@ -205,7 +206,14 @@ Les images uploadées sont enregistrées dans `public/images/` et utilisées ave
 ├── public/
 │   ├── _headers                # Sécurité et cache
 │   ├── _redirects              # Redirections des anciennes routes
-│   ├── images/                 # Illustrations et images du CMS
+│   ├── Logo.jpg                # Logo officiel (navbar, favicons, partage)
+│   ├── favicon.ico
+│   ├── favicon-32.png
+│   ├── favicon-192.png
+│   ├── favicon-512.png
+│   ├── apple-touch-icon.png
+│   ├── site.webmanifest
+│   ├── images/                 # Illustrations, carte, visuels du CMS
 │   └── rapports/               # PDF des rapports
 ├── src/
 │   ├── components/             # Header, Footer, cartes, article, formulaire…
@@ -270,20 +278,26 @@ curl -X POST http://localhost:8787/api/contact \
 
 ## Autorités provinciales
 
-La page `/gouvernement/` contient une section **Les visages du Gouvernement** (`#autorites`) qui présente :
+La page `/gouvernement/` contient une section **La composition du Gouvernement** (`#autorites`) qui présente :
 
-- le Gouverneur provincial ;
-- le Vice-Gouverneur provincial ;
-- les ministres provinciaux ;
+- le Gouverneur de la province du Maniema ;
+- le Vice-Gouverneur de la province du Maniema ;
+- les sept ministres provinciaux ;
 - le Cabinet du Gouvernement.
 
 Chaque fiche comprend une fonction, un nom, une courte présentation, une biographie, un mandat, un portrait, des missions et attributions, et éventuellement des heures de service. La liste est éditable dans Pages CMS et peut être étendue pour ajouter d'autres ministres ou membres du Cabinet.
 
-Le Gouverneur dispose en plus d'une section **Discours / citation** sur sa fiche et d'une section dédiée sur l'accueil, avec sa photo et sa citation. La citation actuelle est provisoire et signalée comme telle ; elle doit être remplacée dans Pages CMS dès que le texte officiel est disponible. Les périodes de mandat utilisent « Mandat en cours » tant que les dates exactes ne sont pas fournies.
+Le Gouverneur dispose en plus d'une section **Discours officiel** sur sa fiche et d'une section dédiée sur l'accueil, avec sa photo et son discours. Le texte se modifie dans Pages CMS. Les périodes de mandat utilisent « Mandat en cours » tant que les dates exactes ne sont pas fournies.
 
-L'identifiant (`id`) de chaque fiche sert à la fois d'ancre sur la page et d'adresse de sa page dédiée : `/gouvernement/gouverneur/`, `/gouvernement/vice-gouverneur/`, `/gouvernement/ministre/` et `/gouvernement/cabinet/`. Le mega-menu « Le Gouvernement » et les cartes de la page `/gouvernement/` pointent vers ces pages.
+L'identifiant (`id`) de chaque fiche sert à la fois d'ancre sur la page et d'adresse de sa page dédiée : `/gouvernement/gouverneur/`, `/gouvernement/vice-gouverneur/`, `/gouvernement/ali-kyamasa-willy/`, `/gouvernement/kingombe-tchomba-alexis/`, `/gouvernement/damien-bin-djuma/`, `/gouvernement/asani-somwe-bin-chom/`, `/gouvernement/kimbayu-mulangwa-mandiandi-james/`, `/gouvernement/mutoro-tambwe-josue/`, `/gouvernement/oleko-lungundu-selemani/` et `/gouvernement/cabinet/`. Les cartes de la page `/gouvernement/` pointent vers ces pages ; le menu renvoie vers les sections principales. L'ancienne adresse `/gouvernement/ministre/` redirige vers la fiche du Professeur Ali Kyamasa Willy.
 
-Le portrait du Cabinet utilise actuellement un visuel de remplacement (`cabinet-placeholder.svg`) tant qu'aucune photo officielle n'est fournie. Les portraits du Gouverneur, du Vice-Gouverneur et du Ministre sont les photos fournies dans `public/images/`.
+Le portrait du Cabinet utilise actuellement un visuel de remplacement (`cabinet-placeholder.svg`) tant qu'aucune photo officielle n'est fournie. Les portraits du Gouverneur, du Vice-Gouverneur et des ministres sont les photos fournies dans `public/images/gouvernement/`.
+
+## Identité visuelle et carte
+
+Le logo officiel est `public/Logo.jpg`. Il alimente la navbar (`Brand.astro`), les métadonnées et favicons (`BaseLayout.astro`, `Seo.astro`, `site.webmanifest`) ainsi que l'image de partage par défaut (`og-default.svg`). Pour changer le logo, remplacer le fichier puis régénérer les favicons et `public/images/og-default.png`.
+
+La carte `src/assets/maniema-carte.svg`, inlinée par `src/components/ManiemaMap.astro` dans la section `#territoires` de la page Gouvernement, représente les sept territoires et le chef-lieu Kindu. Les territoires sont survolables et sélectionnables au clic ou au clavier ; Kindu reste le repère du chef-lieu. La carte est générée à partir des limites administratives de geoBoundaries (licence CC BY 4.0) ; le crédit affiché sous la carte doit être conservé.
 
 ## Rapports
 
@@ -326,12 +340,11 @@ La maquette initiale utilisait un formulaire de newsletter stocké en `localStor
 Les contenus de démonstration sont fonctionnels, mais ces valeurs doivent être remplacées par les informations officielles :
 
 - nom exact de l'institution et mentions officielles ;
-- adresse email et numéro de téléphone ;
-- adresse postale et horaires ;
-- logo officiel (via Pages CMS ou `public/images/emblem.svg`) ;
-- textes, actualités, communiqués, rapports, chiffres et citations ;
+- coordonnées du Cabinet du Gouverneur (email, téléphone, adresse, horaires) à vérifier avant publication ;
+- logo officiel (via Pages CMS ou `public/Logo.jpg`) ;
+- textes, actualités, communiqués, rapports, chiffres et discours officiels ;
 - photos officielles, notamment les portraits des autorités (le Cabinet utilise un visuel de remplacement en attendant sa photo) ;
-- dates exactes des mandats et citation définitive du Gouverneur (la citation actuelle est provisoire) ;
+- dates exactes des mandats et validation du discours officiel du Gouverneur ;
 - PDF et métadonnées des rapports officiels.
 - domaine `SITE_URL` et domaine d'envoi Resend.
 
@@ -350,4 +363,4 @@ Les contenus de démonstration sont fonctionnels, mais ces valeurs doivent être
 
 ## Crédits
 
-Site institutionnel du Gouvernement provincial du Maniema. Les illustrations SVG fournies sont des visuels de démonstration, remplaçables par des photographies officielles.
+Site institutionnel du Gouvernement de la province du Maniema. Les illustrations SVG fournies sont des visuels de démonstration, remplaçables par des photographies officielles.

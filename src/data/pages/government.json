@@ -1,18 +1,18 @@
 {
   "seo": {
     "title": "Le Gouvernement — Gouvernement du Maniema",
-    "description": "Découvrez la mission, les valeurs, l'organisation et les territoires du Gouvernement provincial du Maniema.",
+    "description": "Découvrez la mission, les valeurs, l'organisation et les territoires du Gouvernement de la province du Maniema.",
     "ogImage": "/images/og-default.png"
   },
   "intro": {
-    "eyebrow": "Le Gouvernement provincial",
+    "eyebrow": "Le Gouvernement de la province du Maniema",
     "title": "Une administration au service de la dignité humaine.",
-    "text": "Le Gouvernement provincial du Maniema agit pour le développement, la dignité et le bien-être de toutes et de tous, dans chaque territoire de la province."
+    "text": "Le Gouvernement de la province du Maniema agit pour le développement, la dignité et le bien-être de toutes et de tous, dans chaque territoire de la province."
   },
   "story": {
     "title": "Servir les communautés, partout dans la province.",
     "paragraphs": [
-      "Le Gouvernement provincial du Maniema exerce les compétences qui lui sont confiées dans le cadre de la décentralisation. Son action vise à rapprocher l'administration des citoyens et à répondre aux besoins essentiels des communautés.",
+      "Le Gouvernement de la province du Maniema exerce les compétences qui lui sont confiées dans le cadre de la décentralisation. Son action vise à rapprocher l'administration des citoyens et à répondre aux besoins essentiels des communautés.",
       "De Kindu aux territoires, le Gouvernorat coordonne les politiques provinciales et travaille avec les administrations locales, les partenaires et les acteurs de la société civile.",
       "Cette plateforme officielle a pour vocation de rendre l'information publique plus accessible, de faciliter les démarches et de renforcer le dialogue entre l'administration et la population."
     ],
@@ -23,16 +23,16 @@
   },
   "authorities": {
     "eyebrow": "Les autorités provinciales",
-    "title": "Les visages du Gouvernement",
-    "text": "Le Gouverneur, le Vice-Gouverneur, les ministres provinciaux et le Cabinet conduisent l'action du Gouvernement provincial au service du Maniema.",
+    "title": "La composition du Gouvernement",
+    "text": "Le Gouverneur, le Vice-Gouverneur, les sept ministres provinciaux et le Cabinet conduisent l'action du Gouvernement de la province du Maniema au service du Maniema.",
     "items": [
       {
         "id": "gouverneur",
-        "role": "Gouverneur provincial",
-        "name": "Mussa Kabwankubi Moise",
-        "bio": "Porte la vision du Gouvernement provincial et coordonne l'action de l'exécutif au service des communautés.",
+        "role": "Gouverneur de la province du Maniema",
+        "name": "Mussa Kabwankubi Moïse",
+        "bio": "Porte la vision du Gouvernement de la province du Maniema et coordonne l'action de l'exécutif au service des communautés.",
         "biography": [
-          "Mussa Kabwankubi Moise assure la direction de l'exécutif provincial du Maniema. Il porte la vision du Gouvernement et veille à la cohérence de l'action publique sur l'ensemble du territoire.",
+          "Mussa Kabwankubi Moïse assure la direction de l'exécutif provincial du Maniema. Il porte la vision du Gouvernement et veille à la cohérence de l'action publique sur l'ensemble du territoire.",
           "Son action s'inscrit dans une démarche de proximité, de transparence et de service aux communautés. Il travaille avec les ministères, les administrations territoriales et les partenaires pour répondre aux besoins essentiels de la population."
         ],
         "mandate": {
@@ -42,21 +42,20 @@
         "speech": {
           "quote": "« Le développement du Maniema repose sur l'écoute, la proximité et la dignité de chaque communauté. »",
           "date": "2026",
-          "context": "Message du Gouverneur provincial",
-          "isPlaceholder": true
+          "context": "Message du Gouverneur de la province du Maniema"
         },
         "responsibilities": [
           "Diriger l'exécutif provincial et veiller à la mise en œuvre du programme du Gouvernement.",
           "Coordonner l'action des ministères et des administrations provinciales.",
           "Représenter la province et conduire les relations avec les institutions et les partenaires."
         ],
-        "image": "/images/gouverneur-provincial.jpg",
-        "imageAlt": "Portrait de Mussa Kabwankubi Moise, Gouverneur provincial du Maniema.",
+        "image": "/images/gouvernement/mussa-kabwankubi-moise.jpg",
+        "imageAlt": "Portrait de Mussa Kabwankubi Moïse, Gouverneur de la province du Maniema.",
         "hours": ""
       },
       {
         "id": "vice-gouverneur",
-        "role": "Vice-Gouverneur provincial",
+        "role": "Vice-Gouverneur de la province du Maniema",
         "name": "Katisamba Makubuli Corneille",
         "bio": "Accompagne le Gouverneur dans la coordination de l'action gouvernementale et les missions confiées par l'exécutif provincial.",
         "biography": [
@@ -72,39 +71,171 @@
           "Suppléer le Gouverneur en cas d'absence ou d'empêchement.",
           "Suivre les missions et les dossiers confiés par l'exécutif provincial."
         ],
-        "image": "/images/vice-gouverneur-provincial.jpg",
-        "imageAlt": "Portrait de Katisamba Makubuli Corneille, Vice-Gouverneur provincial du Maniema.",
+        "image": "/images/gouvernement/katisamba-makubuli-corneille.jpg",
+        "imageAlt": "Portrait de Katisamba Makubuli Corneille, Vice-Gouverneur de la province du Maniema.",
         "hours": ""
       },
       {
-        "id": "ministre",
-        "role": "Ministre provincial",
-        "name": "Ali Kyamasa Willy",
-        "bio": "Met en œuvre les politiques publiques provinciales dans les domaines relevant de son portefeuille.",
+        "id": "ali-kyamasa-willy",
+        "role": "Ministre provincial des Finances, Hydrocarbures, Numérique, Coopération décentralisée, Relations avec l'Assemblée provinciale, Communication, Médias et Porte-parole du Gouvernement",
+        "name": "Professeur Ali Kyamasa Willy",
+        "bio": "Porte-parole du Gouvernement de la province du Maniema, il coordonne les finances, le numérique, la coopération décentralisée et la communication. Il assure les relations avec l'Assemblée provinciale.",
         "biography": [
-          "Ali Kyamasa Willy met en œuvre les politiques publiques provinciales dans les domaines relevant de son portefeuille.",
-          "Il coordonne les services placés sous sa responsabilité et rend compte de l'action de son ministère au Gouverneur."
+          "Le Professeur Ali Kyamasa Willy conduit le ministère provincial des Finances, des Hydrocarbures, du Numérique, de la Coopération décentralisée, des Relations avec l'Assemblée provinciale et de la Communication.",
+          "Il assure également le rôle de porte-parole du Gouvernement de la province du Maniema et travaille à la coordination des politiques budgétaires, numériques et de communication avec les autres ministères et partenaires."
         ],
         "mandate": {
           "period": "Mandat en cours",
-          "description": "Le Ministre provincial conduit les politiques publiques de son portefeuille et en assure le suivi."
+          "description": "Le ministre conduit les politiques publiques de son portefeuille et en assure le suivi."
         },
         "responsibilities": [
-          "Mettre en œuvre la politique provinciale dans les domaines relevant de son portefeuille.",
-          "Coordonner les services et les programmes placés sous sa responsabilité.",
-          "Rendre compte de l'action de son ministère au Gouverneur."
+          "Piloter la politique provinciale en matière de finances, d'hydrocarbures, de numérique et de communication.",
+          "Coordonner la coopération décentralisée et les relations avec l'Assemblée provinciale.",
+          "Porter la parole du Gouvernement et rendre compte de l'action de son ministère au Gouverneur."
         ],
-        "image": "/images/ministre-provincial.jpg",
-        "imageAlt": "Portrait d'Ali Kyamasa Willy, ministre provincial du Maniema.",
+        "image": "/images/gouvernement/ali-kyamasa-willy.jpg",
+        "imageAlt": "Portrait du Professeur Ali Kyamasa Willy, ministre provincial et porte-parole du Gouvernement du Maniema.",
+        "hours": ""
+      },
+      {
+        "id": "kingombe-tchomba-alexis",
+        "role": "Ministre provincial de la Santé publique, Affaires sociales et Actions humanitaires, Jeunesse, Sports, Loisirs, Culture et Arts, Genre et Famille",
+        "name": "Dr. Kingombe Tchomba Alexis",
+        "bio": "Conduit les politiques de santé publique, d'action sociale et d'épanouissement de la jeunesse. Il veille à l'inclusion, à la protection sociale et à la promotion du genre et de la famille.",
+        "biography": [
+          "Le Dr. Kingombe Tchomba Alexis est ministre provincial de la Santé publique, des Affaires sociales et Actions humanitaires, de la Jeunesse, des Sports, des Loisirs, de la Culture et des Arts, du Genre et de la Famille.",
+          "Il coordonne les services de santé, les programmes d'action sociale et les initiatives en faveur de la jeunesse, de la culture et de l'égalité entre les femmes et les hommes."
+        ],
+        "mandate": {
+          "period": "Mandat en cours",
+          "description": "Le ministre conduit les politiques publiques de son portefeuille et en assure le suivi."
+        },
+        "responsibilities": [
+          "Piloter les politiques provinciales de santé publique et d'action sociale.",
+          "Coordonner les programmes en faveur de la jeunesse, des sports, des loisirs, de la culture et des arts.",
+          "Promouvoir le genre, la famille et la protection des personnes vulnérables."
+        ],
+        "image": "/images/gouvernement/kingombe-tchomba-alexis.jpg",
+        "imageAlt": "Portrait du Dr. Kingombe Tchomba Alexis, ministre provincial du Maniema.",
+        "hours": ""
+      },
+      {
+        "id": "damien-bin-djuma",
+        "role": "Ministre provincial des Mines, Énergie et Industrie",
+        "name": "Damien Bin Djuma",
+        "bio": "Supervise l'exploitation responsable des ressources minières et énergétiques et accompagne le développement industriel de la province.",
+        "biography": [
+          "Damien Bin Djuma est ministre provincial des Mines, de l'Énergie et de l'Industrie. Il veille à la valorisation des ressources naturelles dans le respect des normes et des communautés.",
+          "Il accompagne le développement industriel, la fourniture d'énergie et la structuration des filières minières au service de l'économie provinciale."
+        ],
+        "mandate": {
+          "period": "Mandat en cours",
+          "description": "Le ministre conduit les politiques publiques de son portefeuille et en assure le suivi."
+        },
+        "responsibilities": [
+          "Piloter la politique provinciale en matière de mines, d'énergie et d'industrie.",
+          "Promouvoir une exploitation responsable et transparente des ressources naturelles.",
+          "Coordonner les services et programmes relevant de son portefeuille."
+        ],
+        "image": "/images/gouvernement/damien-bin-djuma.jpg",
+        "imageAlt": "Portrait de Damien Bin Djuma, ministre provincial des Mines, Énergie et Industrie du Maniema.",
+        "hours": ""
+      },
+      {
+        "id": "asani-somwe-bin-chom",
+        "role": "Ministre provincial de l'Agriculture, Développement rural, Pêche, Élevage et Entrepreneuriat",
+        "name": "Asani Somwe Bin Chom",
+        "bio": "Soutient la production agricole, la sécurité alimentaire et l'entrepreneuriat rural. Il coordonne les programmes de développement des filières agricoles et halieutiques.",
+        "biography": [
+          "Asani Somwe Bin Chom est ministre provincial de l'Agriculture, du Développement rural, de la Pêche, de l'Élevage et de l'Entrepreneuriat.",
+          "Il travaille à la modernisation des filières agricoles et halieutiques, à la sécurité alimentaire et à l'accompagnement des initiatives entrepreneuriales en milieu rural."
+        ],
+        "mandate": {
+          "period": "Mandat en cours",
+          "description": "Le ministre conduit les politiques publiques de son portefeuille et en assure le suivi."
+        },
+        "responsibilities": [
+          "Piloter les politiques provinciales d'agriculture, de pêche et d'élevage.",
+          "Promouvoir le développement rural, la sécurité alimentaire et l'entrepreneuriat.",
+          "Coordonner les services et programmes relevant de son portefeuille."
+        ],
+        "image": "/images/gouvernement/asani-somwe-bin-chom.jpg",
+        "imageAlt": "Portrait d'Asani Somwe Bin Chom, ministre provincial de l'Agriculture et du Développement rural du Maniema.",
+        "hours": ""
+      },
+      {
+        "id": "kimbayu-mulangwa-mandiandi-james",
+        "role": "Ministre provincial des Travaux publics, Infrastructures, du Territoire, Urbanisme et Habitat",
+        "name": "Kimbayu Mulangwa Mandiandi James",
+        "bio": "Conduit les politiques d'infrastructures, d'aménagement du territoire et d'habitat. Il veille à la qualité des ouvrages publics et à l'organisation de l'espace provincial.",
+        "biography": [
+          "Kimbayu Mulangwa Mandiandi James est ministre provincial des Travaux publics, des Infrastructures, du Territoire, de l'Urbanisme et de l'Habitat.",
+          "Il coordonne les programmes de construction et de réhabilitation des infrastructures, l'aménagement du territoire et l'amélioration des conditions d'habitat."
+        ],
+        "mandate": {
+          "period": "Mandat en cours",
+          "description": "Le ministre conduit les politiques publiques de son portefeuille et en assure le suivi."
+        },
+        "responsibilities": [
+          "Piloter les politiques provinciales de travaux publics et d'infrastructures.",
+          "Coordonner l'aménagement du territoire, l'urbanisme et l'habitat.",
+          "Veiller à la qualité et à la durabilité des ouvrages publics."
+        ],
+        "image": "/images/gouvernement/kimbayu-mulangwa-mandiandi-james.jpg",
+        "imageAlt": "Portrait de Kimbayu Mulangwa Mandiandi James, ministre provincial des Travaux publics et Infrastructures du Maniema.",
+        "hours": ""
+      },
+      {
+        "id": "mutoro-tambwe-josue",
+        "role": "Ministre provincial des Affaires foncières, Environnement et Tourisme",
+        "name": "Mutoro Tambwe Josué",
+        "bio": "Est chargé de la gestion foncière, de la protection de l'environnement et de la valorisation touristique. Il concilie développement, préservation des ressources et attractivité du territoire.",
+        "biography": [
+          "Mutoro Tambwe Josué est ministre provincial des Affaires foncières, de l'Environnement et du Tourisme.",
+          "Il veille à une gestion foncière transparente, à la protection des écosystèmes et à la promotion du potentiel touristique du Maniema."
+        ],
+        "mandate": {
+          "period": "Mandat en cours",
+          "description": "Le ministre conduit les politiques publiques de son portefeuille et en assure le suivi."
+        },
+        "responsibilities": [
+          "Piloter la politique provinciale en matière d'affaires foncières.",
+          "Protéger l'environnement et promouvoir une gestion durable des ressources naturelles.",
+          "Valoriser le potentiel touristique de la province."
+        ],
+        "image": "/images/gouvernement/mutoro-tambwe-josue.jpg",
+        "imageAlt": "Portrait de Mutoro Tambwe Josué, ministre provincial des Affaires foncières, Environnement et Tourisme du Maniema.",
+        "hours": ""
+      },
+      {
+        "id": "oleko-lungundu-selemani",
+        "role": "Ministre provincial du Budget, Transports et Voies de communication, Plan et Portefeuille",
+        "name": "Oleko Lungundu Selemani (Kamanyola)",
+        "bio": "Coordonne la programmation budgétaire, la planification et les transports. Il veille à la cohérence des investissements et à la mobilité dans la province.",
+        "biography": [
+          "Oleko Lungundu Selemani, également connu sous le nom de Kamanyola, est ministre provincial du Budget, des Transports et Voies de communication, du Plan et du Portefeuille.",
+          "Il assure la cohérence entre la planification, le budget et les investissements, tout en travaillant à l'amélioration des transports et des voies de communication."
+        ],
+        "mandate": {
+          "period": "Mandat en cours",
+          "description": "Le ministre conduit les politiques publiques de son portefeuille et en assure le suivi."
+        },
+        "responsibilities": [
+          "Piloter la programmation budgétaire et la planification provinciale.",
+          "Coordonner les politiques de transports et de voies de communication.",
+          "Veiller à la cohérence des investissements et à la gestion du portefeuille provincial."
+        ],
+        "image": "/images/gouvernement/oleko-lungundu-selemani.jpg",
+        "imageAlt": "Portrait d'Oleko Lungundu Selemani, ministre provincial du Budget, Transports et Plan du Maniema.",
         "hours": ""
       },
       {
         "id": "cabinet",
-        "role": "Cabinet du Gouvernement du Maniema",
-        "name": "AMISI MUTUMOKO Stanislas",
-        "bio": "Assure la coordination du Cabinet et l'organisation du service auprès du Gouvernorat.",
+        "role": "Cabinet du Gouverneur",
+        "name": "AMISI MUTUMOKO Stanilas",
+        "bio": "Assure la coordination du Cabinet et l'organisation du service auprès du Gouverneur.",
         "biography": [
-          "AMISI MUTUMOKO Stanislas assure la coordination du Cabinet du Gouvernement et l'organisation du service auprès du Gouvernorat.",
+          "AMISI MUTUMOKO Stanilas assure la coordination du Cabinet du Gouverneur et l'organisation du service.",
           "Le Cabinet prépare et suit les dossiers du Gouvernement, en appui aux autorités provinciales et aux services rattachés."
         ],
         "mandate": {
@@ -113,11 +244,11 @@
         },
         "responsibilities": [
           "Assurer la coordination administrative du Cabinet du Gouvernement.",
-          "Préparer et suivre les dossiers soumis au Gouvernorat.",
+          "Préparer et suivre les dossiers soumis au Gouverneur.",
           "Organiser le service et faciliter le travail des conseillers et des services rattachés."
         ],
         "image": "/images/cabinet-placeholder.svg",
-        "imageAlt": "Portrait à venir du Cabinet du Gouvernement du Maniema.",
+        "imageAlt": "Portrait à venir du responsable du Cabinet du Gouverneur.",
         "hours": "Lundi au vendredi, de 8h00 à 17h00"
       }
     ]
@@ -139,7 +270,7 @@
       },
       {
         "title": "Transparence",
-        "text": "Informer, expliquer et rendre compte des actions menées par le Gouvernement provincial.",
+        "text": "Informer, expliquer et rendre compte des actions menées par le Gouvernement de la province du Maniema.",
         "icon": "scale"
       },
       {
@@ -152,7 +283,7 @@
   "institutions": {
     "eyebrow": "Organisation",
     "title": "Les institutions provinciales",
-    "text": "Le Gouvernement provincial s'appuie sur une organisation structurée pour assurer la continuité du service public.",
+    "text": "Le Gouvernement de la province du Maniema s'appuie sur une organisation structurée pour assurer la continuité du service public.",
     "items": [
       {
         "title": "Le Gouvernorat",
@@ -184,13 +315,13 @@
   },
   "quote": {
     "text": "Un Gouvernement à l'écoute, des services accessibles et une action publique tournée vers les résultats : c'est l'engagement que nous portons pour le Maniema.",
-    "author": "Le Gouvernement provincial du Maniema",
+    "author": "Le Gouvernement de la province du Maniema",
     "role": "Kindu, chef-lieu de la province"
   },
   "cta": {
     "eyebrow": "Travaillons ensemble",
     "title": "Une question sur l'organisation du Gouvernement ?",
-    "text": "Le Gouvernorat vous oriente vers l'institution ou le service compétent.",
+    "text": "Le Cabinet du Gouverneur vous oriente vers l'institution ou le service compétent.",
     "buttonLabel": "Nous contacter",
     "buttonHref": "/contact/"
   }

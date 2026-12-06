@@ -33,7 +33,7 @@ const structuredData = {
   alternateName: site.shortName,
   description: site.description,
   url: base.origin,
-  logo: new URL(site.logo || '/images/emblem.svg', base).toString(),
+  logo: new URL(site.logo || '/Logo.jpg', base).toString(),
   areaServed: 'Maniema, République démocratique du Congo',
   address: {
     '@type': 'PostalAddress',
@@ -71,7 +71,7 @@ const articleData =
           name: site.officialName,
           logo: {
             '@type': 'ImageObject',
-            url: new URL(site.logo || '/images/emblem.svg', base).toString(),
+            url: new URL(site.logo || '/Logo.jpg', base).toString(),
           },
         },
         mainEntityOfPage: {

@@ -1,0 +1,100 @@
+---
+import mapSvg from '../assets/maniema-carte.svg?raw';
+
+interface Props {
+  class?: string;
+}
+
+const { class: className = '' } = Astro.props;
+---
+
+<div class:list={['maniema-map', className]} data-maniema-map>
+  <div set:html={mapSvg}></div>
+  <p class="mt-3 text-center text-xs leading-5 text-muted">
+    Survolez ou cliquez un territoire pour le mettre en évidence. Au clavier, utilisez Tab puis
+    Entrée ou Espace.
+  </p>
+  <p class="sr-only" role="status" aria-live="polite" data-map-status></p>
+</div>
+
+<script>
+  const maps = document.querySelectorAll<HTMLElement>('[data-maniema-map]');
+
+  maps.forEach((map) => {
+    const territories = Array.from(map.querySelectorAll<SVGGElement>('[data-map-territory]'));
+    const status = map.querySelector<HTMLElement>('[data-map-status]');
+    let selected: SVGGElement | null = null;
+
+    const setSelected = (next: SVGGElement | null) => {
+      selected = next;
+
+      territories.forEach((territory) => {
+        territory.setAttribute('aria-pressed', String(territory === next));
+      });
+
+      if (status) {
+        const name = next?.getAttribute('data-name');
+        status.textContent = name
+          ? `Territoire sélectionné : ${name}.`
+          : 'Aucun territoire sélectionné.';
+      }
+    };
+
+    territories.forEach((territory) => {
+      const toggle = () => setSelected(selected === territory ? null : territory);
+
+      territory.addEventListener('click', toggle);
+      territory.addEventListener('keydown', (event) => {
+        if (event.key !== 'Enter' && event.key !== ' ') return;
+        event.preventDefault();
+        toggle();
+      });
+    });
+  });
+</script>
+
+<style is:global>
+  .maniema-map-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .maniema-map .map-territory {
+    cursor: pointer;
+    outline: none;
+  }
+
+  .maniema-map .map-territory path {
+    fill: var(--territory-fill);
+    transition:
+      fill 180ms ease,
+      stroke 180ms ease,
+      stroke-width 180ms ease;
+  }
+
+  .maniema-map .map-territory text {
+    fill: #173222;
+    pointer-events: none;
+    user-select: none;
+    transition: fill 180ms ease;
+  }
+
+  .maniema-map .map-territory:hover path,
+  .maniema-map .map-territory:focus-visible path,
+  .maniema-map .map-territory[aria-pressed='true'] path {
+    fill: #173222;
+  }
+
+  .maniema-map .map-territory:hover text,
+  .maniema-map .map-territory:focus-visible text,
+  .maniema-map .map-territory[aria-pressed='true'] text {
+    fill: #ffffff;
+  }
+
+  .maniema-map .map-territory:focus-visible path,
+  .maniema-map .map-territory[aria-pressed='true'] path {
+    stroke: #c8a24a;
+    stroke-width: 3;
+  }
+</style>

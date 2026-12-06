@@ -39,18 +39,16 @@ const speechMeta = speech ? [speech.context, speech.date].filter(Boolean).join('
         height="683"
         loading="lazy"
         decoding="async"
-        class="max-h-[720px] w-full bg-sage-100 object-contain"
+        class="aspect-[16/9] w-full bg-sage-100 object-cover object-[center_35%]"
       />
       <figcaption class="bg-forest-900 p-7 text-white sm:p-9 lg:p-10">
         {speech ? (
           <>
             <div class="flex flex-wrap items-center gap-3">
               <Icon name="quote" size={30} class="text-forest-300" />
-              {speech.isPlaceholder && (
-                <span class="rounded-full border border-white/25 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-forest-200">
-                  Citation provisoire
-                </span>
-              )}
+              <span class="rounded-full border border-white/25 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-forest-200">
+                Discours officiel
+              </span>
             </div>
             <blockquote class="mt-5 max-w-4xl font-serif text-2xl leading-snug text-white sm:text-3xl lg:text-4xl">
               {speech.quote}
@@ -58,8 +56,8 @@ const speechMeta = speech ? [speech.context, speech.date].filter(Boolean).join('
             <div class="mt-7 flex flex-wrap items-end justify-between gap-5 border-t border-white/20 pt-5">
               <div>
                 <p class="text-sm font-semibold text-white">{name}</p>
-                <p class="mt-1 text-xs text-[#d2ddcb]">{governor.role}</p>
-                {speechMeta && <p class="mt-2 text-xs text-[#d2ddcb]/80">{speechMeta}</p>}
+                <p class="mt-1 text-xs text-forest-100">{governor.role}</p>
+                {speechMeta && <p class="mt-2 text-xs text-forest-100/80">{speechMeta}</p>}
               </div>
               <a
                 href={linkHref}
@@ -74,7 +72,7 @@ const speechMeta = speech ? [speech.context, speech.date].filter(Boolean).join('
           <div class="flex flex-wrap items-end justify-between gap-5">
             <div>
               <p class="text-sm font-semibold text-white">{name}</p>
-              <p class="mt-1 text-xs text-[#d2ddcb]">{governor.role}</p>
+              <p class="mt-1 text-xs text-forest-100">{governor.role}</p>
             </div>
             <a
               href={linkHref}

@@ -2,13 +2,13 @@
 title: "Ensemble, renforçons la protection des droits humains en RDC"
 date: 2026-06-18
 category: "Vie institutionnelle"
-description: "Le Gouvernement provincial du Maniema réaffirme son engagement pour une société plus juste, où les droits et la dignité de chaque citoyen sont respectés."
+description: "Le Gouvernement de la province du Maniema réaffirme son engagement pour une société plus juste, où les droits et la dignité de chaque citoyen sont respectés."
 image: "/images/banner.jpg"
-imageAlt: "Façade de l'Hôtel du Gouvernement provincial du Maniema, à Kindu."
+imageAlt: "Façade de l'Hôtel du Gouvernement de la province du Maniema, à Kindu."
 readingTime: "5 min de lecture"
 featured: true
 seoTitle: "Protection des droits humains : l'engagement du Gouvernement du Maniema"
-seoDescription: "Le Gouvernement provincial du Maniema réaffirme son engagement pour la protection des droits et la dignité de chaque citoyen."
+seoDescription: "Le Gouvernement de la province du Maniema réaffirme son engagement pour la protection des droits et la dignité de chaque citoyen."
 ---
 
 ## Une action publique fondée sur la dignité
@@ -21,7 +21,7 @@ Le Gouvernorat travaille avec les administrations territoriales, les partenaires
 
 ## Un engagement partagé
 
-La construction d'une culture des droits humains repose sur la participation de chacun : institutions, autorités locales, organisations de la société civile et citoyens. Le Gouvernement provincial entend soutenir ces synergies et rendre l'action publique plus lisible.
+La construction d'une culture des droits humains repose sur la participation de chacun : institutions, autorités locales, organisations de la société civile et citoyens. Le Gouvernement de la province du Maniema entend soutenir ces synergies et rendre l'action publique plus lisible.
 
 Les prochaines étapes porteront sur la sensibilisation des communautés, la formation des agents publics et le renforcement du dialogue entre l'administration et la population.
 

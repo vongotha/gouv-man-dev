@@ -3,7 +3,9 @@ import ContactForm from '../components/ContactForm.astro';
 import Icon from '../components/Icon.astro';
 import PageIntro from '../components/PageIntro.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { contact, site } from '../lib/content';
+import { contact, government, site } from '../lib/content';
+
+const cabinet = government.authorities.items.find((item) => item.id === 'cabinet');
 ---
 
 <BaseLayout
@@ -79,6 +81,18 @@ import { contact, site } from '../lib/content';
               <p class="mt-1 leading-6 text-muted">{site.hours}</p>
             </div>
           </li>
+          {cabinet && (
+            <li class="flex gap-3">
+              <span class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white text-forest-500">
+                <Icon name="users" size={19} />
+              </span>
+              <div>
+                <p class="text-[10px] font-semibold uppercase tracking-[0.16em] text-forest-600">Responsable</p>
+                <p class="mt-1 leading-6 text-muted">{cabinet.name}</p>
+                <p class="mt-0.5 text-xs text-muted">{cabinet.role}</p>
+              </div>
+            </li>
+          )}
         </ul>
 
         <p class="mt-6 rounded-md border border-forest-100 bg-white/70 px-4 py-3 text-xs leading-5 text-muted">

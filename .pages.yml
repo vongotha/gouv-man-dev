@@ -353,7 +353,7 @@ content:
                 label: Ancre et adresse de la fiche
                 type: string
                 required: true
-                description: "Identifiant utilisé dans l'URL de la fiche et les liens du menu (ex. gouverneur, vice-gouverneur, ministre, cabinet)."
+                description: "Identifiant utilisé dans l'URL de la fiche et les liens internes (ex. gouverneur, vice-gouverneur, ali-kyamasa-willy, cabinet)."
               - name: role
                 label: Fonction
                 type: string
@@ -380,11 +380,11 @@ content:
                     label: Description
                     type: text
               - name: speech
-                label: Discours / citation (Gouverneur)
+                label: Discours officiel (Gouverneur)
                 type: object
                 fields:
                   - name: quote
-                    label: Citation
+                    label: Texte du discours
                     type: text
                     required: true
                   - name: date
@@ -393,10 +393,6 @@ content:
                   - name: context
                     label: Contexte
                     type: string
-                  - name: isPlaceholder
-                    label: Citation provisoire
-                    type: boolean
-                    description: "Cochez tant que la citation définitive n'a pas été fournie."
               - name: responsibilities
                 label: Missions et attributions
                 type: string

@@ -40,6 +40,10 @@
     -webkit-text-size-adjust: 100%;
   }
 
+  html.nav-scroll-lock {
+    overflow: hidden;
+  }
+
   body {
     min-width: 320px;
     background-color: #ffffff;
@@ -133,7 +137,7 @@
   }
 
   .form-input {
-    @apply min-h-12 w-full rounded-md border border-[#cad8c3] bg-white px-4 py-3 text-base text-ink outline-none transition placeholder:text-muted/60 focus:border-forest-500 focus:ring-2 focus:ring-forest-500/20;
+    @apply min-h-12 w-full rounded-md border border-forest-100 bg-white px-4 py-3 text-base text-ink outline-none transition placeholder:text-muted/60 focus:border-forest-500 focus:ring-2 focus:ring-forest-500/20;
   }
 
   .form-input[aria-invalid="true"] {
@@ -257,12 +261,8 @@
     animation-play-state: paused;
   }
 
-  .nav-panel-card {
-    transform-origin: left center;
-  }
-
   [data-nav-panel].is-open .nav-panel-card {
-    animation: nav-panel-reveal 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation: nav-dropdown-reveal 180ms cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 }
 
@@ -286,14 +286,14 @@
   }
 }
 
-@keyframes nav-panel-reveal {
+@keyframes nav-dropdown-reveal {
   from {
-    clip-path: inset(0 100% 0 0);
     opacity: 0;
+    transform: translateY(-6px);
   }
   to {
-    clip-path: inset(0 0 0 0);
     opacity: 1;
+    transform: translateY(0);
   }
 }
 

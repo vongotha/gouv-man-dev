@@ -1,12 +1,12 @@
 {
   "seo": {
     "title": "Gouvernement du Maniema — Ensemble, bâtissons l'avenir du Maniema",
-    "description": "Site officiel du Gouvernement provincial du Maniema : actualités, communiqués, missions et contacts du Gouvernorat.",
+    "description": "Site officiel du Gouvernement de la province du Maniema : actualités, communiqués, missions et contacts du Cabinet du Gouverneur.",
     "ogImage": "/images/og-default.png"
   },
   "hero": {
     "eyebrow": "À la une",
-    "officialLabel": "Site officiel du Gouvernement provincial du Maniema",
+    "officialLabel": "Site officiel du Gouvernement de la province du Maniema",
     "ctaLabel": "Lire l'article"
   },
   "ticker": {
@@ -17,28 +17,28 @@
   "governor": {
     "eyebrow": "La parole du Gouverneur",
     "title": "Un engagement au service du Maniema",
-    "text": "Le Gouverneur provincial partage sa vision pour une administration proche des communautés et attentive aux besoins essentiels de la population.",
+    "text": "Le Gouverneur de la province du Maniema partage sa vision pour une administration proche des communautés et attentive aux besoins essentiels de la population.",
     "linkLabel": "Découvrir le Gouverneur",
     "linkHref": "/gouvernement/gouverneur/"
   },
   "communiques": {
     "eyebrow": "Communiqués officiels",
     "title": "Communiqués",
-    "text": "Les prises de position, avis et déclarations officielles du Gouvernement provincial du Maniema.",
+    "text": "Les prises de position, avis et déclarations officielles du Gouvernement de la province du Maniema.",
     "linkLabel": "Tous les communiqués",
     "linkHref": "/communiques/"
   },
   "actualites": {
     "eyebrow": "Le Gouvernement en action",
     "title": "Dernières actualités",
-    "text": "Suivez les actions et les engagements du Gouvernement provincial au service des communautés du Maniema.",
+    "text": "Suivez les actions et les engagements du Gouvernement de la province du Maniema au service des communautés du Maniema.",
     "linkLabel": "Toutes les actualités",
     "linkHref": "/actualites/"
   },
   "newsletter": {
     "eyebrow": "Restons en lien",
     "title": "L'essentiel de nos actions, directement auprès de vous.",
-    "text": "Une question, une demande d'information ou une suggestion ? Le Gouvernorat vous répond.",
+    "text": "Une question, une demande d'information ou une suggestion ? Le Cabinet du Gouverneur vous répond.",
     "buttonLabel": "Nous contacter",
     "buttonHref": "/contact/"
   }
