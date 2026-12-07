@@ -184,12 +184,12 @@ Un guide pas à pas destiné au client est disponible dans [`GUIDE_ADMIN.md`](./
 5. Le client peut modifier :
    - **Réglages du site** : nom, logo, email, téléphone, adresse, horaires, réseaux sociaux.
    - **Accueil** : bandeau principal (carrousel), actualités défilantes, section Gouverneur, sections Communiqués et Actualités, missions, bandeau de contact.
-   - **Le Gouvernement** : mission, valeurs, institutions, autorités provinciales, biographies, mandats, citation, territoires.
+   - **Le Gouvernement** : mission, valeurs, institutions, autorités provinciales, biographies, mandats, discours officiel, territoires et arrêté de composition.
    - **Nos missions** : missions, domaines d'intervention.
    - **Page Actualités / Page Communiqués / Page Rapports** : titres, introductions et état vide des rapports.
    - **Contact** : formulaire, coordonnées, demandes officielles.
-   - **Actualités** : collection d'articles avec titre, date, catégorie, image, contenu riche, mise à la une.
-   - **Communiqués** : collection de communiqués avec titre, date, type, image, contenu.
+   - **Actualités** : collection d'articles avec titre, date, catégorie, image, galerie photos, contenu riche, mise à la une.
+   - **Communiqués** : collection de communiqués avec titre, date, date officielle optionnelle, type, image, galerie photos, contenu.
    - **Rapports** : collection de documents PDF avec titre, date, catégorie, résumé et fichier.
 6. Chaque sauvegarde crée un commit. Le déploiement du Worker doit être déclenché par votre CI ou par `npm run deploy`.
 
@@ -282,14 +282,16 @@ La page `/gouvernement/` contient une section **La composition du Gouvernement**
 
 - le Gouverneur de la province du Maniema ;
 - le Vice-Gouverneur de la province du Maniema ;
-- les sept ministres provinciaux ;
+- les dix ministres provinciaux ;
 - le Cabinet du Gouvernement.
+
+Le Gouvernement compte ainsi **douze membres** (le Gouverneur, le Vice-Gouverneur et dix ministres). Le Cabinet accompagne l'exécutif mais n'est pas compté parmi ces douze membres. L'ordre de préséance est défini par le champ `precedence` de chaque fiche et repris dans l'arrêté de composition publié dans les communiqués.
 
 Chaque fiche comprend une fonction, un nom, une courte présentation, une biographie, un mandat, un portrait, des missions et attributions, et éventuellement des heures de service. La liste est éditable dans Pages CMS et peut être étendue pour ajouter d'autres ministres ou membres du Cabinet.
 
 Le Gouverneur dispose en plus d'une section **Discours officiel** sur sa fiche et d'une section dédiée sur l'accueil, avec sa photo et son discours. Le texte se modifie dans Pages CMS. Les périodes de mandat utilisent « Mandat en cours » tant que les dates exactes ne sont pas fournies.
 
-L'identifiant (`id`) de chaque fiche sert à la fois d'ancre sur la page et d'adresse de sa page dédiée : `/gouvernement/gouverneur/`, `/gouvernement/vice-gouverneur/`, `/gouvernement/ali-kyamasa-willy/`, `/gouvernement/kingombe-tchomba-alexis/`, `/gouvernement/damien-bin-djuma/`, `/gouvernement/asani-somwe-bin-chom/`, `/gouvernement/kimbayu-mulangwa-mandiandi-james/`, `/gouvernement/mutoro-tambwe-josue/`, `/gouvernement/oleko-lungundu-selemani/` et `/gouvernement/cabinet/`. Les cartes de la page `/gouvernement/` pointent vers ces pages ; le menu renvoie vers les sections principales. L'ancienne adresse `/gouvernement/ministre/` redirige vers la fiche du Professeur Ali Kyamasa Willy.
+L'identifiant (`id`) de chaque fiche sert à la fois d'ancre sur la page et d'adresse de sa page dédiée : `/gouvernement/gouverneur/`, `/gouvernement/vice-gouverneur/`, `/gouvernement/ali-kyamasa-willy/`, `/gouvernement/lawamo-selemani-taylor/`, `/gouvernement/damien-bin-djuma/`, `/gouvernement/asani-mateso-kabalex/`, `/gouvernement/marungu-useni-kadjol/`, `/gouvernement/kingombe-tchomba-alexis/`, `/gouvernement/oleko-lungundu-selemani/`, `/gouvernement/kimbayu-mulangwa-mandiandi-james/`, `/gouvernement/mutoro-tambwe-josue/`, `/gouvernement/asani-somwe-bin-chom/` et `/gouvernement/cabinet/`. Les cartes de la page `/gouvernement/` pointent vers ces pages ; le menu renvoie vers les sections principales. L'ancienne adresse `/gouvernement/ministre/` redirige vers la fiche du Professeur Ali Kyamasa Willy.
 
 Le portrait du Cabinet utilise actuellement un visuel de remplacement (`cabinet-placeholder.svg`) tant qu'aucune photo officielle n'est fournie. Les portraits du Gouverneur, du Vice-Gouverneur et des ministres sont les photos fournies dans `public/images/gouvernement/`.
 

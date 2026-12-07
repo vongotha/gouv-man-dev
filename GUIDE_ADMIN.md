@@ -43,6 +43,7 @@ Les textes sont saisis en **paragraphes simples** sur les pages. Les articles et
    - **Image** et **texte alternatif** ;
    - **Temps de lecture** ;
    - **Mettre à la une** : place l'article en première position du carrousel de l'accueil ;
+   - **Galerie photos** (optionnelle) : images supplémentaires affichées sous le contenu ;
    - **Contenu de l'article** dans l'éditeur.
 4. Enregistrer.
 
@@ -52,17 +53,19 @@ Le nom du fichier est généré automatiquement à partir du titre. L'article ap
 
 1. Ouvrir **Communiqués**.
 2. Cliquer sur **Add**.
-3. Renseigner le titre, la date, le type, le résumé, l'image, le texte alternatif et le contenu.
-4. Enregistrer.
+3. Renseigner le titre, la date, le type (**Communiqué**, **Déclaration**, **Avis** ou **Arrêté**), le résumé, l'image, le texte alternatif, la galerie photos optionnelle et le contenu.
+4. Renseigner la **Date officielle du document** si elle est connue. Ce champ est optionnel : le laisser vide pour un acte dont la date officielle n'est pas encore disponible.
+5. Enregistrer.
 
-Le communiqué apparaît sur `/communiques/` et dans la section « Communiqués » de l'accueil.
+Le communiqué apparaît sur `/communiques/` et dans la section « Communiqués » de l'accueil. L'arrêté de composition du Gouvernement y est publié et reprend l'ordre de préséance avec les liens vers les fiches des membres.
 
 ## 5. Modifier une autorité provinciale
 
 1. Ouvrir **Le Gouvernement**.
 2. Descendre jusqu'à la section **Les autorités provinciales**.
 3. Pour chaque fiche, modifier :
-   - l'**identifiant** (il sert d'ancre et d'adresse de la page dédiée : `/gouvernement/gouverneur/`, `/gouvernement/vice-gouverneur/`, `/gouvernement/ali-kyamasa-willy/`, `/gouvernement/kingombe-tchomba-alexis/`, `/gouvernement/damien-bin-djuma/`, `/gouvernement/asani-somwe-bin-chom/`, `/gouvernement/kimbayu-mulangwa-mandiandi-james/`, `/gouvernement/mutoro-tambwe-josue/`, `/gouvernement/oleko-lungundu-selemani/`, `/gouvernement/cabinet/`) ;
+   - l'**identifiant** (il sert d'ancre et d'adresse de la page dédiée : `/gouvernement/gouverneur/`, `/gouvernement/vice-gouverneur/`, `/gouvernement/ali-kyamasa-willy/`, `/gouvernement/lawamo-selemani-taylor/`, `/gouvernement/damien-bin-djuma/`, `/gouvernement/asani-mateso-kabalex/`, `/gouvernement/marungu-useni-kadjol/`, `/gouvernement/kingombe-tchomba-alexis/`, `/gouvernement/oleko-lungundu-selemani/`, `/gouvernement/kimbayu-mulangwa-mandiandi-james/`, `/gouvernement/mutoro-tambwe-josue/`, `/gouvernement/asani-somwe-bin-chom/`, `/gouvernement/cabinet/`) ;
+   - l'**ordre de préséance** : 1 pour le Gouverneur, 2 pour le Vice-Gouverneur, 3 à 12 pour les ministres, 99 pour le Cabinet ;
    - la **fonction** ;
    - le **nom complet** ;
    - la **présentation courte** ;
@@ -77,7 +80,7 @@ Le communiqué apparaît sur `/communiques/` et dans la section « Communiqués 
 
 Chaque fiche dispose d'une page dédiée générée automatiquement à partir de son identifiant. Les fiches existantes sont accessibles depuis les cartes de la page Gouvernement. Ne pas modifier l'identifiant d'une fiche existante sans prévenir l'équipe technique, car l'adresse de sa page change.
 
-Le portrait du Cabinet est un visuel de remplacement en attendant une photo officielle. Il suffit de le remplacer dans la fiche correspondante. Les portraits des membres du Gouvernement sont disponibles dans `public/images/gouvernement/`.
+Le Gouvernement compte douze membres : le Gouverneur, le Vice-Gouverneur et dix ministres. Le Cabinet n'est pas compté dans ces douze membres. Le portrait du Cabinet est un visuel de remplacement en attendant une photo officielle. Il suffit de le remplacer dans la fiche correspondante. Les portraits des membres du Gouvernement sont disponibles dans `public/images/gouvernement/`.
 
 Le discours officiel du Gouverneur est affiché sur sa fiche et sur l'accueil, sous sa photo. Il se modifie dans le champ **Discours officiel** de sa fiche. La page Contact affiche aussi le nom et la fonction du responsable de la fiche **Cabinet** : mettez-les à jour dans la section Gouvernement. Les périodes de mandat restent sur « Mandat en cours » jusqu'à réception des dates exactes.
 

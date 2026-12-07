@@ -24,10 +24,11 @@
   "authorities": {
     "eyebrow": "Les autorités provinciales",
     "title": "La composition du Gouvernement",
-    "text": "Le Gouverneur, le Vice-Gouverneur, les sept ministres provinciaux et le Cabinet conduisent l'action du Gouvernement de la province du Maniema au service du Maniema.",
+    "text": "Le Gouverneur, le Vice-Gouverneur et les dix ministres provinciaux — soit douze membres — conduisent l'action du Gouvernement de la province du Maniema. Le Cabinet du Gouverneur accompagne l'exécutif provincial.",
     "items": [
       {
         "id": "gouverneur",
+        "precedence": 1,
         "role": "Gouverneur de la province du Maniema",
         "name": "Mussa Kabwankubi Moïse",
         "bio": "Porte la vision du Gouvernement de la province du Maniema et coordonne l'action de l'exécutif au service des communautés.",
@@ -55,6 +56,7 @@
       },
       {
         "id": "vice-gouverneur",
+        "precedence": 2,
         "role": "Vice-Gouverneur de la province du Maniema",
         "name": "Katisamba Makubuli Corneille",
         "bio": "Accompagne le Gouverneur dans la coordination de l'action gouvernementale et les missions confiées par l'exécutif provincial.",
@@ -77,6 +79,7 @@
       },
       {
         "id": "ali-kyamasa-willy",
+        "precedence": 3,
         "role": "Ministre provincial des Finances, Hydrocarbures, Numérique, Coopération décentralisée, Relations avec l'Assemblée provinciale, Communication, Médias et Porte-parole du Gouvernement",
         "name": "Professeur Ali Kyamasa Willy",
         "bio": "Porte-parole du Gouvernement de la province du Maniema, il coordonne les finances, le numérique, la coopération décentralisée et la communication. Il assure les relations avec l'Assemblée provinciale.",
@@ -98,7 +101,31 @@
         "hours": ""
       },
       {
+        "id": "lawamo-selemani-taylor",
+        "precedence": 4,
+        "role": "Ministre provincial de l'Intérieur, Sécurité, Décentralisation et Affaires coutumières",
+        "name": "Lawamo Selemani Taylor",
+        "bio": "Conduit les politiques de sécurité intérieure, de décentralisation et de gestion des affaires coutumières. Il veille à la coordination des autorités territoriales et à la préservation de la paix sociale.",
+        "biography": [
+          "Lawamo Selemani Taylor est ministre provincial de l'Intérieur, de la Sécurité, de la Décentralisation et des Affaires coutumières.",
+          "Il coordonne l'action des administrations territoriales, la prévention et la gestion des tensions, ainsi que les relations entre les institutions provinciales et les autorités coutumières."
+        ],
+        "mandate": {
+          "period": "Mandat en cours",
+          "description": "Le ministre conduit les politiques publiques de son portefeuille et en assure le suivi."
+        },
+        "responsibilities": [
+          "Piloter la politique provinciale de sécurité intérieure et de protection des personnes et des biens.",
+          "Coordonner la décentralisation et l'action des administrations territoriales.",
+          "Organiser le dialogue avec les autorités coutumières et veiller à la paix sociale."
+        ],
+        "image": "/images/gouvernement/lawamo-selemani-taylor.jpg",
+        "imageAlt": "Portrait de Lawamo Selemani Taylor, ministre provincial de l'Intérieur et de la Sécurité du Maniema.",
+        "hours": ""
+      },
+      {
         "id": "kingombe-tchomba-alexis",
+        "precedence": 8,
         "role": "Ministre provincial de la Santé publique, Affaires sociales et Actions humanitaires, Jeunesse, Sports, Loisirs, Culture et Arts, Genre et Famille",
         "name": "Dr. Kingombe Tchomba Alexis",
         "bio": "Conduit les politiques de santé publique, d'action sociale et d'épanouissement de la jeunesse. Il veille à l'inclusion, à la protection sociale et à la promotion du genre et de la famille.",
@@ -121,6 +148,7 @@
       },
       {
         "id": "damien-bin-djuma",
+        "precedence": 5,
         "role": "Ministre provincial des Mines, Énergie et Industrie",
         "name": "Damien Bin Djuma",
         "bio": "Supervise l'exploitation responsable des ressources minières et énergétiques et accompagne le développement industriel de la province.",
@@ -142,7 +170,54 @@
         "hours": ""
       },
       {
+        "id": "asani-mateso-kabalex",
+        "precedence": 6,
+        "role": "Ministre provincial de la Justice, Droits humains, Économie et Commerce",
+        "name": "Asani Mateso Kabalex",
+        "bio": "Veille à l'accès à la justice, à la protection des droits humains et au développement des activités économiques et commerciales dans la province.",
+        "biography": [
+          "Asani Mateso Kabalex est ministre provincial de la Justice, des Droits humains, de l'Économie et du Commerce.",
+          "Il travaille à renforcer l'accès à la justice, à protéger les droits fondamentaux et à soutenir l'activité économique et commerciale sur l'ensemble du territoire provincial."
+        ],
+        "mandate": {
+          "period": "Mandat en cours",
+          "description": "Le ministre conduit les politiques publiques de son portefeuille et en assure le suivi."
+        },
+        "responsibilities": [
+          "Piloter la politique provinciale de justice et de protection des droits humains.",
+          "Soutenir le développement économique et commercial de la province.",
+          "Coordonner les services et programmes relevant de son portefeuille."
+        ],
+        "image": "/images/gouvernement/asani-mateso-kabalex.jpg",
+        "imageAlt": "Portrait d'Asani Mateso Kabalex, ministre provincial de la Justice, Droits humains, Économie et Commerce du Maniema.",
+        "hours": ""
+      },
+      {
+        "id": "marungu-useni-kadjol",
+        "precedence": 7,
+        "role": "Ministre provincial de l'Éducation, Fonction publique et Emploi",
+        "name": "Marungu Useni Kadjol",
+        "bio": "Conduit les politiques éducatives, la modernisation de la fonction publique et la promotion de l'emploi dans la province.",
+        "biography": [
+          "Marungu Useni Kadjol est ministre provincial de l'Éducation, de la Fonction publique et de l'Emploi.",
+          "Il coordonne les politiques éducatives, l'organisation de la fonction publique provinciale et les initiatives en faveur de l'emploi et de l'insertion professionnelle."
+        ],
+        "mandate": {
+          "period": "Mandat en cours",
+          "description": "Le ministre conduit les politiques publiques de son portefeuille et en assure le suivi."
+        },
+        "responsibilities": [
+          "Piloter la politique provinciale de l'éducation et de la formation.",
+          "Moderniser la fonction publique et améliorer la qualité du service public.",
+          "Promouvoir l'emploi et l'insertion professionnelle dans la province."
+        ],
+        "image": "/images/gouvernement/marungu-useni-kadjol.jpg",
+        "imageAlt": "Portrait de Marungu Useni Kadjol, ministre provincial de l'Éducation, Fonction publique et Emploi du Maniema.",
+        "hours": ""
+      },
+      {
         "id": "asani-somwe-bin-chom",
+        "precedence": 12,
         "role": "Ministre provincial de l'Agriculture, Développement rural, Pêche, Élevage et Entrepreneuriat",
         "name": "Asani Somwe Bin Chom",
         "bio": "Soutient la production agricole, la sécurité alimentaire et l'entrepreneuriat rural. Il coordonne les programmes de développement des filières agricoles et halieutiques.",
@@ -165,6 +240,7 @@
       },
       {
         "id": "kimbayu-mulangwa-mandiandi-james",
+        "precedence": 10,
         "role": "Ministre provincial des Travaux publics, Infrastructures, du Territoire, Urbanisme et Habitat",
         "name": "Kimbayu Mulangwa Mandiandi James",
         "bio": "Conduit les politiques d'infrastructures, d'aménagement du territoire et d'habitat. Il veille à la qualité des ouvrages publics et à l'organisation de l'espace provincial.",
@@ -187,6 +263,7 @@
       },
       {
         "id": "mutoro-tambwe-josue",
+        "precedence": 11,
         "role": "Ministre provincial des Affaires foncières, Environnement et Tourisme",
         "name": "Mutoro Tambwe Josué",
         "bio": "Est chargé de la gestion foncière, de la protection de l'environnement et de la valorisation touristique. Il concilie développement, préservation des ressources et attractivité du territoire.",
@@ -209,6 +286,7 @@
       },
       {
         "id": "oleko-lungundu-selemani",
+        "precedence": 9,
         "role": "Ministre provincial du Budget, Transports et Voies de communication, Plan et Portefeuille",
         "name": "Oleko Lungundu Selemani (Kamanyola)",
         "bio": "Coordonne la programmation budgétaire, la planification et les transports. Il veille à la cohérence des investissements et à la mobilité dans la province.",
@@ -231,6 +309,7 @@
       },
       {
         "id": "cabinet",
+        "precedence": 99,
         "role": "Cabinet du Gouverneur",
         "name": "AMISI MUTUMOKO Stanilas",
         "bio": "Assure la coordination du Cabinet et l'organisation du service auprès du Gouverneur.",

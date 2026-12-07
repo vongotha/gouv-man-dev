@@ -7,7 +7,9 @@ import PageIntro from '../components/PageIntro.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { government } from '../lib/content';
 
-const authorityItems = government.authorities.items;
+const authorityItems = [...government.authorities.items].sort(
+  (a, b) => (a.precedence ?? 99) - (b.precedence ?? 99),
+);
 const executive = authorityItems.filter(
   (authority) => authority.id === 'gouverneur' || authority.id === 'vice-gouverneur',
 );
@@ -21,6 +23,7 @@ const otherAuthorities = authorityItems.filter(
     !ministers.includes(authority) &&
     !cabinet.includes(authority),
 );
+const membersCount = executive.length + ministers.length;
 ---
 
 <BaseLayout
@@ -116,6 +119,16 @@ const otherAuthorities = authorityItems.filter(
         {government.authorities.title}
       </h2>
       <p class="mt-4 max-w-2xl text-base leading-7 text-muted">{government.authorities.text}</p>
+
+      <div class="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
+        <span class="inline-flex items-center rounded-full bg-forest-800 px-3.5 py-1.5 text-xs font-semibold text-white">
+          {membersCount} membres
+        </span>
+        <a href="/communiques/arrete-composition-gouvernement-provincial-2026/" class="link-arrow">
+          Lire l'arrêté de composition
+          <Icon name="arrow-right" size={16} />
+        </a>
+      </div>
 
       <div class="mt-10 space-y-12">
         {executive.length > 0 && (

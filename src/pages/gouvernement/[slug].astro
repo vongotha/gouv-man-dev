@@ -23,7 +23,8 @@ const { authority } = Astro.props;
 const name = authority.name || authority.role;
 const isGovernor = authority.id === 'gouverneur';
 const biography = authority.biography.length > 0 ? authority.biography : [authority.bio];
-const otherAuthorities = government.authorities.items
+const otherAuthorities = [...government.authorities.items]
+  .sort((a, b) => (a.precedence ?? 99) - (b.precedence ?? 99))
   .filter((item) => item.id && item.id !== authority.id)
   .slice(0, 3);
 const siteUrl = Astro.site ?? Astro.url;

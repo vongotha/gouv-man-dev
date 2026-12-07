@@ -183,6 +183,7 @@ const governmentSchema = z.object({
     items: z.array(
       z.object({
         id: z.string().optional(),
+        precedence: z.number().int().optional(),
         role: z.string().min(1),
         name: z.string().default(''),
         bio: z.string(),

@@ -5,12 +5,21 @@ import { z } from 'astro/zod';
 const publicationSchema = z.object({
   title: z.string().min(1),
   date: z.coerce.date(),
+  officialDate: z.string().optional().default(''),
   category: z.string().min(1),
   description: z.string().min(1),
   image: z.string().min(1),
   imageAlt: z.string().min(1),
   readingTime: z.string().min(1),
   featured: z.boolean().default(false),
+  gallery: z
+    .array(
+      z.object({
+        image: z.string().min(1),
+        imageAlt: z.string().min(1),
+      }),
+    )
+    .default([]),
   seoTitle: z.string().optional(),
   seoDescription: z.string().optional(),
 });

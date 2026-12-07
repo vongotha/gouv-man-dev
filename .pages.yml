@@ -354,6 +354,10 @@ content:
                 type: string
                 required: true
                 description: "Identifiant utilisé dans l'URL de la fiche et les liens internes (ex. gouverneur, vice-gouverneur, ali-kyamasa-willy, cabinet)."
+              - name: precedence
+                label: Ordre de préséance
+                type: number
+                description: "Ordre protocolaire : 1 Gouverneur, 2 Vice-Gouverneur, 3 à 12 ministres, 99 Cabinet."
               - name: role
                 label: Fonction
                 type: string
@@ -764,6 +768,21 @@ content:
       - name: featured
         label: Mettre à la une
         type: boolean
+      - name: gallery
+        label: Galerie photos
+        type: object
+        list: true
+        fields:
+          - name: image
+            label: Image
+            type: image
+            required: true
+            options:
+              media: images
+          - name: imageAlt
+            label: Texte alternatif de l'image
+            type: string
+            required: true
       - name: seoTitle
         label: Titre SEO
         type: string
@@ -796,6 +815,10 @@ content:
         label: Date
         type: date
         required: true
+      - name: officialDate
+        label: Date officielle du document
+        type: string
+        description: "Optionnel — date officielle de l'acte. Laisser vide si elle n'est pas encore connue."
       - name: category
         label: Type
         type: select
@@ -805,6 +828,7 @@ content:
             - Communiqué
             - Déclaration
             - Avis
+            - Arrêté
       - name: description
         label: Résumé
         type: text
@@ -826,6 +850,21 @@ content:
       - name: featured
         label: Mettre en avant
         type: boolean
+      - name: gallery
+        label: Galerie photos
+        type: object
+        list: true
+        fields:
+          - name: image
+            label: Image
+            type: image
+            required: true
+            options:
+              media: images
+          - name: imageAlt
+            label: Texte alternatif de l'image
+            type: string
+            required: true
       - name: seoTitle
         label: Titre SEO
         type: string

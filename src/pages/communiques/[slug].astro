@@ -28,7 +28,7 @@ const description = release.data.seoDescription ?? release.data.description;
   image={release.data.image}
   type="article"
   publishedTime={release.data.date.toISOString()}
-  section="Communiqué"
+  section={release.data.category}
   author={site.officialName}
 >
   <ArticleView
@@ -36,6 +36,6 @@ const description = release.data.seoDescription ?? release.data.description;
     section="Gouvernement du Maniema"
     backHref="/communiques/"
     backLabel="Tous les communiqués"
-    label="Communiqué officiel"
+    label={`${release.data.category} officiel`}
   />
 </BaseLayout>
