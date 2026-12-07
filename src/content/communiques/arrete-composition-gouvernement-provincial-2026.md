@@ -43,7 +43,7 @@ L'ordre de préséance des membres du Gouvernement est fixé comme suit :
 11. [Mutoro Tambwe Josué](/gouvernement/mutoro-tambwe-josue/) — Ministre provincial des Affaires foncières, Environnement et Tourisme.
 12. [Asani Somwe Bin Chom](/gouvernement/asani-somwe-bin-chom/) — Ministre provincial de l'Agriculture, Développement rural, Pêche, Élevage et Entrepreneuriat.
 
-Le Cabinet du Gouverneur, conduit par AMISI MUTUMOKO Stanilas, accompagne l'exécutif provincial. Il ne fait pas partie des douze membres du Gouvernement.
+Le Cabinet du Gouverneur, conduit par AMISI MUTUMOKO Stanislas, accompagne l'exécutif provincial. Il ne fait pas partie des douze membres du Gouvernement.
 
 ## Article 3 — Publication et exécution
 

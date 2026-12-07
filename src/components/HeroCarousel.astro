@@ -19,17 +19,8 @@ const {
 } = Astro.props;
 ---
 
-<section class="relative overflow-hidden bg-white" aria-label="À la une">
-  <div class="pointer-events-none absolute inset-0" aria-hidden="true">
-    <img
-      src="/images/banner.jpg"
-      alt=""
-      class="h-full w-full object-cover object-center opacity-[0.05]"
-      loading="eager"
-      decoding="async"
-    />
-  </div>
-  <h1 class="sr-only">Gouvernement de la province du Maniema — Site officiel</h1>
+<section id="actualites" class="relative overflow-hidden bg-white" aria-label="À la une">
+  <h2 class="sr-only">Actualités à la une</h2>
   <div class="relative container-page py-10 lg:py-16">
     <div class="mb-8 flex flex-wrap items-center justify-between gap-4 border-b border-line pb-5">
       <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted">

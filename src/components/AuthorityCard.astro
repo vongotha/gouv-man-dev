@@ -9,6 +9,8 @@ interface Authority {
   image: string;
   imageAlt: string;
   hours?: string;
+  email?: string;
+  phone?: string;
 }
 
 interface Props {
@@ -22,41 +24,63 @@ const label = authority.name || authority.role;
 
 <article
   id={authority.id}
-  class="group h-full scroll-mt-28 overflow-hidden rounded-xl border border-line bg-white transition-colors hover:border-forest-200"
+  class="group flex h-full scroll-mt-28 flex-col overflow-hidden rounded-xl border border-line bg-white transition-colors hover:border-forest-200"
 >
   <a
     href={href}
-    class="flex h-full flex-col focus-visible:ring-2"
+    class="block overflow-hidden bg-sage-100 focus-visible:ring-2"
     aria-label={`Voir la fiche de ${label}`}
   >
-    <div class="relative overflow-hidden bg-sage-100">
-      <img
-        src={authority.image}
-        alt={authority.imageAlt}
-        width="800"
-        height="1000"
-        loading="lazy"
-        decoding="async"
-        class="aspect-[4/5] w-full object-cover object-[center_30%] transition-transform duration-500 group-hover:scale-[1.02]"
-      />
-    </div>
+    <img
+      src={authority.image}
+      alt={authority.imageAlt}
+      width="800"
+      height="1000"
+      loading="lazy"
+      decoding="async"
+      class="aspect-[4/5] w-full object-cover object-[center_30%] transition-transform duration-500 group-hover:scale-[1.02]"
+    />
+  </a>
 
-    <div class="flex flex-1 flex-col p-6">
+  <div class="flex flex-1 flex-col p-6">
+    <a href={href} class="block focus-visible:ring-2" aria-label={`Voir la fiche de ${label}`}>
       <p class="text-[10px] font-semibold uppercase leading-5 tracking-[0.16em] text-forest-600">
         {authority.role}
       </p>
       {authority.name && <h3 class="mt-2 text-2xl leading-snug">{authority.name}</h3>}
-      <p class="mt-3 text-sm leading-6 text-muted">{authority.bio}</p>
-      {authority.hours && (
-        <p class="mt-4 flex items-start gap-2 border-t border-line pt-4 text-xs font-medium leading-5 text-forest-700">
-          <Icon name="clock" size={15} class="mt-0.5 shrink-0 text-forest-500" />
-          <span>{authority.hours}</span>
-        </p>
-      )}
-      <span class="link-arrow mt-auto pt-5">
-        Voir la fiche
-        <Icon name="arrow-right" size={16} />
-      </span>
-    </div>
-  </a>
+    </a>
+    <p class="mt-3 text-sm leading-6 text-muted">{authority.bio}</p>
+    {authority.hours && (
+      <p class="mt-4 flex items-start gap-2 border-t border-line pt-4 text-xs font-medium leading-5 text-forest-700">
+        <Icon name="clock" size={15} class="mt-0.5 shrink-0 text-forest-500" />
+        <span>{authority.hours}</span>
+      </p>
+    )}
+    {(authority.email || authority.phone) && (
+      <div class:list={['space-y-1.5 text-xs leading-5', authority.hours ? 'mt-2' : 'mt-4 border-t border-line pt-4']}>
+        {authority.email && (
+          <a
+            href={`mailto:${authority.email}`}
+            class="flex items-start gap-2 break-all font-medium text-forest-700 transition-colors hover:text-forest-900"
+          >
+            <Icon name="mail" size={15} class="mt-0.5 shrink-0 text-forest-500" />
+            <span>{authority.email}</span>
+          </a>
+        )}
+        {authority.phone && (
+          <a
+            href={`tel:${authority.phone.replace(/\s/g, '')}`}
+            class="flex items-center gap-2 font-medium text-forest-700 transition-colors hover:text-forest-900"
+          >
+            <Icon name="phone" size={15} class="shrink-0 text-forest-500" />
+            <span>{authority.phone}</span>
+          </a>
+        )}
+      </div>
+    )}
+    <a href={href} class="link-arrow mt-auto pt-5">
+      Voir la fiche
+      <Icon name="arrow-right" size={16} />
+    </a>
+  </div>
 </article>

@@ -12,7 +12,7 @@ Ce site utilise **Pages CMS** comme console d'administration. Vous modifiez les 
 L'écran d'accueil de Pages CMS affiche :
 
 - **Réglages du site** : nom, logo, email, téléphone, adresse, horaires, réseaux sociaux.
-- **Accueil** : bandeau principal (carrousel « À la une »), bandeau d'actualités défilantes, section Gouverneur, sections Communiqués et Actualités, missions, bandeau de contact.
+- **Accueil** : page de bienvenue, bandeau principal (carrousel « À la une »), bandeau d'actualités défilantes, section Gouverneur, sections Communiqués et Actualités, missions, bandeau de contact.
 - **Le Gouvernement** : mission, valeurs, institutions, autorités provinciales, biographies, mandats, citation, territoires.
 - **Nos missions** : missions et domaines d'intervention.
 - **Page Actualités**, **Page Communiqués** et **Page Rapports** : titres, introductions et état vide des rapports.
@@ -64,8 +64,8 @@ Le communiqué apparaît sur `/communiques/` et dans la section « Communiqués 
 1. Ouvrir **Le Gouvernement**.
 2. Descendre jusqu'à la section **Les autorités provinciales**.
 3. Pour chaque fiche, modifier :
-   - l'**identifiant** (il sert d'ancre et d'adresse de la page dédiée : `/gouvernement/gouverneur/`, `/gouvernement/vice-gouverneur/`, `/gouvernement/ali-kyamasa-willy/`, `/gouvernement/lawamo-selemani-taylor/`, `/gouvernement/damien-bin-djuma/`, `/gouvernement/asani-mateso-kabalex/`, `/gouvernement/marungu-useni-kadjol/`, `/gouvernement/kingombe-tchomba-alexis/`, `/gouvernement/oleko-lungundu-selemani/`, `/gouvernement/kimbayu-mulangwa-mandiandi-james/`, `/gouvernement/mutoro-tambwe-josue/`, `/gouvernement/asani-somwe-bin-chom/`, `/gouvernement/cabinet/`) ;
-   - l'**ordre de préséance** : 1 pour le Gouverneur, 2 pour le Vice-Gouverneur, 3 à 12 pour les ministres, 99 pour le Cabinet ;
+   - l'**identifiant** (il sert d'ancre et d'adresse de la page dédiée : `/gouvernement/gouverneur/`, `/gouvernement/vice-gouverneur/`, `/gouvernement/ali-kyamasa-willy/`, `/gouvernement/lawamo-selemani-taylor/`, `/gouvernement/damien-bin-djuma/`, `/gouvernement/asani-mateso-kabalex/`, `/gouvernement/marungu-useni-kadjol/`, `/gouvernement/kingombe-tchomba-alexis/`, `/gouvernement/oleko-lungundu-selemani/`, `/gouvernement/kimbayu-mulangwa-mandiandi-james/`, `/gouvernement/mutoro-tambwe-josue/`, `/gouvernement/asani-somwe-bin-chom/`, `/gouvernement/secretaire-executive-provinciale/`, `/gouvernement/cabinet/`) ;
+   - l'**ordre de préséance** : 1 pour le Gouverneur, 2 pour le Vice-Gouverneur, 3 à 12 pour les ministres, 98 pour le Secrétariat exécutif, 99 pour le Cabinet ;
    - la **fonction** ;
    - le **nom complet** ;
    - la **présentation courte** ;
@@ -74,13 +74,14 @@ Le communiqué apparaît sur `/communiques/` et dans la section « Communiqués 
    - le **discours officiel** et son contexte pour le Gouverneur uniquement ;
    - les **missions et attributions** (une ligne par mission) ;
    - le **portrait** et son texte alternatif ;
-   - les **heures de service** si nécessaire.
+   - les **heures de service** si nécessaire ;
+   - l'**email** et le **téléphone** de contact si nécessaire.
 4. Utiliser **Add** pour ajouter un autre ministre ou un membre du Cabinet.
 5. Enregistrer.
 
 Chaque fiche dispose d'une page dédiée générée automatiquement à partir de son identifiant. Les fiches existantes sont accessibles depuis les cartes de la page Gouvernement. Ne pas modifier l'identifiant d'une fiche existante sans prévenir l'équipe technique, car l'adresse de sa page change.
 
-Le Gouvernement compte douze membres : le Gouverneur, le Vice-Gouverneur et dix ministres. Le Cabinet n'est pas compté dans ces douze membres. Le portrait du Cabinet est un visuel de remplacement en attendant une photo officielle. Il suffit de le remplacer dans la fiche correspondante. Les portraits des membres du Gouvernement sont disponibles dans `public/images/gouvernement/`.
+Le Gouvernement compte douze membres : le Gouverneur, le Vice-Gouverneur et dix ministres. Le Secrétariat exécutif et le Cabinet accompagnent l'exécutif sans être comptés dans ces douze membres. Les portraits officiels sont disponibles dans `public/images/gouvernement/`, y compris ceux de la Secrétaire exécutive provinciale et du Directeur de cabinet. Les coordonnées de la Secrétaire exécutive (email et téléphone) sont affichées sur sa fiche et peuvent être modifiées dans Pages CMS.
 
 Le discours officiel du Gouverneur est affiché sur sa fiche et sur l'accueil, sous sa photo. Il se modifie dans le champ **Discours officiel** de sa fiche. La page Contact affiche aussi le nom et la fonction du responsable de la fiche **Cabinet** : mettez-les à jour dans la section Gouvernement. Les périodes de mandat restent sur « Mandat en cours » jusqu'à réception des dates exactes.
 

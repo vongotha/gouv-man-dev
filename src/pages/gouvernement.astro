@@ -16,11 +16,15 @@ const executive = authorityItems.filter(
 const ministers = authorityItems.filter((authority) =>
   authority.role.toLowerCase().startsWith('ministre'),
 );
+const secretariat = authorityItems.filter(
+  (authority) => authority.id === 'secretaire-executive-provinciale',
+);
 const cabinet = authorityItems.filter((authority) => authority.id === 'cabinet');
 const otherAuthorities = authorityItems.filter(
   (authority) =>
     !executive.includes(authority) &&
     !ministers.includes(authority) &&
+    !secretariat.includes(authority) &&
     !cabinet.includes(authority),
 );
 const membersCount = executive.length + ministers.length;
@@ -147,6 +151,17 @@ const membersCount = executive.length + ministers.length;
             <h3 class="text-2xl leading-snug text-ink">Les ministres provinciaux</h3>
             <div class="mt-5 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {ministers.map((authority) => (
+                <AuthorityCard authority={authority} />
+              ))}
+            </div>
+          </div>
+        )}
+
+        {secretariat.length > 0 && (
+          <div>
+            <h3 class="text-2xl leading-snug text-ink">Le Secrétariat exécutif provincial</h3>
+            <div class="mt-5 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {secretariat.map((authority) => (
                 <AuthorityCard authority={authority} />
               ))}
             </div>

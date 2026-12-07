@@ -24,7 +24,7 @@
   "authorities": {
     "eyebrow": "Les autorités provinciales",
     "title": "La composition du Gouvernement",
-    "text": "Le Gouverneur, le Vice-Gouverneur et les dix ministres provinciaux — soit douze membres — conduisent l'action du Gouvernement de la province du Maniema. Le Cabinet du Gouverneur accompagne l'exécutif provincial.",
+    "text": "Le Gouverneur, le Vice-Gouverneur et les dix ministres provinciaux — soit douze membres — conduisent l'action du Gouvernement de la province du Maniema. Le Secrétariat exécutif provincial et le Cabinet du Gouverneur accompagnent l'exécutif provincial.",
     "items": [
       {
         "id": "gouverneur",
@@ -308,13 +308,38 @@
         "hours": ""
       },
       {
+        "id": "secretaire-executive-provinciale",
+        "precedence": 98,
+        "role": "Secrétaire exécutive provinciale",
+        "name": "ONGAMBO LONGE Antoinette",
+        "bio": "Assure la coordination du Secrétariat exécutif provincial et l'interface administrative avec les services du Gouvernement.",
+        "biography": [
+          "ONGAMBO LONGE Antoinette assure la fonction de Secrétaire exécutive provinciale du Maniema. Elle coordonne le Secrétariat exécutif et veille au bon fonctionnement administratif des services provinciaux.",
+          "Elle facilite la circulation de l'information entre le Gouvernorat, les ministères et les administrations territoriales, et accompagne la préparation et le suivi des dossiers du Gouvernement."
+        ],
+        "mandate": {
+          "period": "Mandat en cours",
+          "description": "La Secrétaire exécutive provinciale coordonne le Secrétariat exécutif et appuie l'action administrative du Gouvernement."
+        },
+        "responsibilities": [
+          "Coordonner le Secrétariat exécutif provincial et l'organisation de ses services.",
+          "Assurer le suivi administratif des dossiers et la circulation de l'information entre les services.",
+          "Appuyer le Gouvernorat dans la préparation et l'exécution des décisions provinciales."
+        ],
+        "image": "/images/gouvernement/ongambo-longe-antoinette.jpg",
+        "imageAlt": "Portrait d'ONGAMBO LONGE Antoinette, Secrétaire exécutive provinciale du Maniema.",
+        "hours": "Lundi au vendredi, de 8h00 à 17h00",
+        "email": "ongamboantoinette@gmail.com",
+        "phone": "+243998886710"
+      },
+      {
         "id": "cabinet",
         "precedence": 99,
-        "role": "Cabinet du Gouverneur",
-        "name": "AMISI MUTUMOKO Stanilas",
+        "role": "Directeur de cabinet du Gouverneur",
+        "name": "AMISI MUTUMOKO Stanislas",
         "bio": "Assure la coordination du Cabinet et l'organisation du service auprès du Gouverneur.",
         "biography": [
-          "AMISI MUTUMOKO Stanilas assure la coordination du Cabinet du Gouverneur et l'organisation du service.",
+          "AMISI MUTUMOKO Stanislas assure la coordination du Cabinet du Gouverneur et l'organisation du service.",
           "Le Cabinet prépare et suit les dossiers du Gouvernement, en appui aux autorités provinciales et aux services rattachés."
         ],
         "mandate": {
@@ -326,8 +351,8 @@
           "Préparer et suivre les dossiers soumis au Gouverneur.",
           "Organiser le service et faciliter le travail des conseillers et des services rattachés."
         ],
-        "image": "/images/cabinet-placeholder.svg",
-        "imageAlt": "Portrait à venir du responsable du Cabinet du Gouverneur.",
+        "image": "/images/gouvernement/amisi-mutumoko-stanislas.jpg",
+        "imageAlt": "Portrait d'AMISI MUTUMOKO Stanislas, Directeur de cabinet du Gouverneur du Maniema.",
         "hours": "Lundi au vendredi, de 8h00 à 17h00"
       }
     ]

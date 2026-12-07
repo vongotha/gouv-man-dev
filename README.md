@@ -183,7 +183,7 @@ Un guide pas à pas destiné au client est disponible dans [`GUIDE_ADMIN.md`](./
 4. Ouvrir le dépôt dans Pages CMS : la configuration `.pages.yml` est lue automatiquement.
 5. Le client peut modifier :
    - **Réglages du site** : nom, logo, email, téléphone, adresse, horaires, réseaux sociaux.
-   - **Accueil** : bandeau principal (carrousel), actualités défilantes, section Gouverneur, sections Communiqués et Actualités, missions, bandeau de contact.
+   - **Accueil** : page de bienvenue, bandeau principal (carrousel), actualités défilantes, section Gouverneur, sections Communiqués et Actualités, missions, bandeau de contact.
    - **Le Gouvernement** : mission, valeurs, institutions, autorités provinciales, biographies, mandats, discours officiel, territoires et arrêté de composition.
    - **Nos missions** : missions, domaines d'intervention.
    - **Page Actualités / Page Communiqués / Page Rapports** : titres, introductions et état vide des rapports.
@@ -278,22 +278,25 @@ curl -X POST http://localhost:8787/api/contact \
 
 ## Autorités provinciales
 
+La page d'accueil commence par une **page de bienvenue** plein écran utilisant `public/images/banner.jpg` en arrière-plan, avec un bouton qui mène directement au carrousel d'actualités. Le carrousel qui suit est sur fond blanc, sans bannière en arrière-plan.
+
 La page `/gouvernement/` contient une section **La composition du Gouvernement** (`#autorites`) qui présente :
 
 - le Gouverneur de la province du Maniema ;
 - le Vice-Gouverneur de la province du Maniema ;
 - les dix ministres provinciaux ;
-- le Cabinet du Gouvernement.
+- la Secrétaire exécutive provinciale ;
+- le Directeur de cabinet du Gouverneur.
 
-Le Gouvernement compte ainsi **douze membres** (le Gouverneur, le Vice-Gouverneur et dix ministres). Le Cabinet accompagne l'exécutif mais n'est pas compté parmi ces douze membres. L'ordre de préséance est défini par le champ `precedence` de chaque fiche et repris dans l'arrêté de composition publié dans les communiqués.
+Le Gouvernement compte **douze membres** (le Gouverneur, le Vice-Gouverneur et dix ministres). Le Secrétariat exécutif et le Cabinet accompagnent l'exécutif mais ne sont pas comptés parmi ces douze membres. L'ordre de préséance est défini par le champ `precedence` de chaque fiche et repris dans l'arrêté de composition publié dans les communiqués.
 
-Chaque fiche comprend une fonction, un nom, une courte présentation, une biographie, un mandat, un portrait, des missions et attributions, et éventuellement des heures de service. La liste est éditable dans Pages CMS et peut être étendue pour ajouter d'autres ministres ou membres du Cabinet.
+Chaque fiche comprend une fonction, un nom, une courte présentation, une biographie, un mandat, un portrait, des missions et attributions, et éventuellement des heures de service, un email et un téléphone. La liste est éditable dans Pages CMS et peut être étendue pour ajouter d'autres ministres ou membres du Cabinet.
 
 Le Gouverneur dispose en plus d'une section **Discours officiel** sur sa fiche et d'une section dédiée sur l'accueil, avec sa photo et son discours. Le texte se modifie dans Pages CMS. Les périodes de mandat utilisent « Mandat en cours » tant que les dates exactes ne sont pas fournies.
 
-L'identifiant (`id`) de chaque fiche sert à la fois d'ancre sur la page et d'adresse de sa page dédiée : `/gouvernement/gouverneur/`, `/gouvernement/vice-gouverneur/`, `/gouvernement/ali-kyamasa-willy/`, `/gouvernement/lawamo-selemani-taylor/`, `/gouvernement/damien-bin-djuma/`, `/gouvernement/asani-mateso-kabalex/`, `/gouvernement/marungu-useni-kadjol/`, `/gouvernement/kingombe-tchomba-alexis/`, `/gouvernement/oleko-lungundu-selemani/`, `/gouvernement/kimbayu-mulangwa-mandiandi-james/`, `/gouvernement/mutoro-tambwe-josue/`, `/gouvernement/asani-somwe-bin-chom/` et `/gouvernement/cabinet/`. Les cartes de la page `/gouvernement/` pointent vers ces pages ; le menu renvoie vers les sections principales. L'ancienne adresse `/gouvernement/ministre/` redirige vers la fiche du Professeur Ali Kyamasa Willy.
+L'identifiant (`id`) de chaque fiche sert à la fois d'ancre sur la page et d'adresse de sa page dédiée : `/gouvernement/gouverneur/`, `/gouvernement/vice-gouverneur/`, `/gouvernement/ali-kyamasa-willy/`, `/gouvernement/lawamo-selemani-taylor/`, `/gouvernement/damien-bin-djuma/`, `/gouvernement/asani-mateso-kabalex/`, `/gouvernement/marungu-useni-kadjol/`, `/gouvernement/kingombe-tchomba-alexis/`, `/gouvernement/oleko-lungundu-selemani/`, `/gouvernement/kimbayu-mulangwa-mandiandi-james/`, `/gouvernement/mutoro-tambwe-josue/`, `/gouvernement/asani-somwe-bin-chom/`, `/gouvernement/secretaire-executive-provinciale/` et `/gouvernement/cabinet/`. Les cartes de la page `/gouvernement/` pointent vers ces pages ; le menu renvoie vers les sections principales. L'ancienne adresse `/gouvernement/ministre/` redirige vers la fiche du Professeur Ali Kyamasa Willy.
 
-Le portrait du Cabinet utilise actuellement un visuel de remplacement (`cabinet-placeholder.svg`) tant qu'aucune photo officielle n'est fournie. Les portraits du Gouverneur, du Vice-Gouverneur et des ministres sont les photos fournies dans `public/images/gouvernement/`.
+Les portraits officiels sont disponibles dans `public/images/gouvernement/`. La Secrétaire exécutive provinciale dispose de ses coordonnées (email et téléphone) sur sa fiche. Le Directeur de cabinet dispose également de son portrait officiel.
 
 ## Identité visuelle et carte
 
@@ -345,7 +348,7 @@ Les contenus de démonstration sont fonctionnels, mais ces valeurs doivent être
 - coordonnées du Cabinet du Gouverneur (email, téléphone, adresse, horaires) à vérifier avant publication ;
 - logo officiel (via Pages CMS ou `public/Logo.jpg`) ;
 - textes, actualités, communiqués, rapports, chiffres et discours officiels ;
-- photos officielles, notamment les portraits des autorités (le Cabinet utilise un visuel de remplacement en attendant sa photo) ;
+- photos officielles, notamment les portraits des autorités ;
 - dates exactes des mandats et validation du discours officiel du Gouverneur ;
 - PDF et métadonnées des rapports officiels.
 - domaine `SITE_URL` et domaine d'envoi Resend.

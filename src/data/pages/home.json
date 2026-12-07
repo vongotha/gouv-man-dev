@@ -4,6 +4,16 @@
     "description": "Site officiel du Gouvernement de la province du Maniema : actualités, communiqués, missions et contacts du Cabinet du Gouverneur.",
     "ogImage": "/images/og-default.png"
   },
+  "welcome": {
+    "eyebrow": "Bienvenue sur le site officiel",
+    "title": "Ensemble, bâtissons l'avenir du Maniema.",
+    "text": "Le Gouvernement de la province du Maniema vous accueille sur son portail officiel. Découvrez son action, ses institutions et les actualités de la province.",
+    "primaryLabel": "Découvrir les actualités",
+    "primaryHref": "#actualites",
+    "secondaryLabel": "Nous contacter",
+    "secondaryHref": "/contact/",
+    "caption": "Hôtel du Gouvernement provincial, Kindu"
+  },
   "hero": {
     "eyebrow": "À la une",
     "officialLabel": "Site officiel du Gouvernement de la province du Maniema",

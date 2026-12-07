@@ -178,6 +178,39 @@ content:
     fields:
       - name: seo
         component: seo
+      - name: welcome
+        label: Page de bienvenue
+        type: object
+        fields:
+          - name: eyebrow
+            label: Surtitre
+            type: string
+          - name: title
+            label: Titre
+            type: string
+            required: true
+          - name: text
+            label: Texte
+            type: text
+          - name: primaryLabel
+            label: Libellé du bouton principal
+            type: string
+            required: true
+          - name: primaryHref
+            label: Lien du bouton principal
+            type: string
+            required: true
+          - name: secondaryLabel
+            label: Libellé du bouton secondaire
+            type: string
+            required: true
+          - name: secondaryHref
+            label: Lien du bouton secondaire
+            type: string
+            required: true
+          - name: caption
+            label: Légende de la bannière
+            type: string
       - name: hero
         label: Bandeau principal
         type: object
@@ -357,7 +390,7 @@ content:
               - name: precedence
                 label: Ordre de préséance
                 type: number
-                description: "Ordre protocolaire : 1 Gouverneur, 2 Vice-Gouverneur, 3 à 12 ministres, 99 Cabinet."
+                description: "Ordre protocolaire : 1 Gouverneur, 2 Vice-Gouverneur, 3 à 12 ministres, 98 Secrétariat exécutif, 99 Cabinet."
               - name: role
                 label: Fonction
                 type: string
@@ -415,6 +448,12 @@ content:
                 label: Heures de service
                 type: string
                 description: "Laisser vide si non applicable. Ex. Lundi au vendredi, de 8h00 à 17h00."
+              - name: email
+                label: Email de contact
+                type: string
+              - name: phone
+                label: Téléphone
+                type: string
       - name: values
         label: Valeurs
         type: object

@@ -3,7 +3,7 @@ import Icon from './Icon.astro';
 
 interface Props {
   href: string;
-  variant?: 'primary' | 'outline' | 'ghost' | 'white';
+  variant?: 'primary' | 'outline' | 'ghost' | 'white' | 'glass';
   size?: 'sm' | 'md' | 'lg';
   arrow?: boolean;
   icon?: string;
@@ -27,6 +27,8 @@ const variants = {
   outline: 'border border-forest-100 text-ink hover:bg-white hover:border-forest-200',
   ghost: 'text-forest-600 hover:bg-forest-50 hover:text-forest-800',
   white: 'bg-white text-forest-800 hover:bg-sage-200',
+  glass:
+    'border border-white/30 bg-white/10 text-white backdrop-blur-sm hover:border-white/50 hover:bg-white/20',
 };
 const sizes = {
   sm: 'min-h-10 px-4 py-2 text-sm',

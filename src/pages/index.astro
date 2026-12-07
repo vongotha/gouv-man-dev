@@ -29,6 +29,54 @@ const governor = government.authorities.items.find((item) => item.id === 'gouver
 ---
 
 <BaseLayout title={home.seo.title} description={home.seo.description} image={home.seo.ogImage}>
+  <section class="relative isolate flex min-h-[calc(100svh-7.5rem)] items-center overflow-hidden bg-forest-950 text-white">
+    <img
+      src="/images/banner.jpg"
+      alt=""
+      class="absolute inset-0 -z-10 h-full w-full object-cover object-center"
+      loading="eager"
+      decoding="async"
+      fetchpriority="high"
+    />
+    <div
+      class="absolute inset-0 -z-10 bg-gradient-to-r from-forest-950/95 via-forest-950/80 to-forest-950/40"
+      aria-hidden="true"
+    >
+    </div>
+
+    <div class="container-page relative py-16 lg:py-24">
+      <div class="max-w-3xl animate-rise">
+        <p class="eyebrow text-forest-100">{home.welcome.eyebrow}</p>
+        <h1 class="mt-5 text-balance text-4xl leading-[1.04] text-white sm:text-5xl lg:text-6xl">
+          {home.welcome.title}
+        </h1>
+        <p class="mt-6 max-w-2xl text-base leading-7 text-forest-100 sm:text-lg">
+          {home.welcome.text}
+        </p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <Button href={home.welcome.primaryHref} variant="white">
+            {home.welcome.primaryLabel}
+          </Button>
+          <Button href={home.welcome.secondaryHref} variant="glass">
+            {home.welcome.secondaryLabel}
+          </Button>
+        </div>
+        <p class="mt-10 flex items-center gap-3 text-xs font-medium text-forest-100/80">
+          <span class="h-px w-8 bg-white/40" aria-hidden="true"></span>
+          {home.welcome.caption}
+        </p>
+      </div>
+    </div>
+
+    <a
+      href="#actualites"
+      class="absolute bottom-6 right-6 hidden h-11 w-11 items-center justify-center rounded-full border border-white/30 bg-white/10 text-white backdrop-blur-sm transition-colors hover:bg-white/20 sm:inline-flex"
+      aria-label="Faire défiler vers les actualités"
+    >
+      <Icon name="chevron-down" size={19} />
+    </a>
+  </section>
+
   {slides.length > 0 ? (
     <HeroCarousel
       posts={slides}

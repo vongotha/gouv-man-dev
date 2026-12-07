@@ -40,6 +40,8 @@ const personJsonLd = {
     name: site.officialName,
     url: siteUrl.href,
   },
+  ...(authority.email ? { email: authority.email } : {}),
+  ...(authority.phone ? { telephone: authority.phone } : {}),
 };
 ---
 
@@ -180,6 +182,26 @@ const personJsonLd = {
             <dt class="text-xs text-muted">Institution</dt>
             <dd class="mt-1 text-sm font-semibold text-ink">{site.officialName}</dd>
           </div>
+          {authority.email && (
+            <div class="py-3">
+              <dt class="text-xs text-muted">Email</dt>
+              <dd class="mt-1 text-sm font-semibold text-forest-700">
+                <a class="break-all transition-colors hover:text-forest-900" href={`mailto:${authority.email}`}>
+                  {authority.email}
+                </a>
+              </dd>
+            </div>
+          )}
+          {authority.phone && (
+            <div class="py-3">
+              <dt class="text-xs text-muted">Téléphone</dt>
+              <dd class="mt-1 text-sm font-semibold text-forest-700">
+                <a class="transition-colors hover:text-forest-900" href={`tel:${authority.phone.replace(/\s/g, '')}`}>
+                  {authority.phone}
+                </a>
+              </dd>
+            </div>
+          )}
           <div class="py-3">
             <dt class="text-xs text-muted">Siège</dt>
             <dd class="mt-1 text-sm font-semibold text-ink">Cabinet du Gouverneur, Kindu</dd>

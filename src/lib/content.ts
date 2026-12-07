@@ -36,6 +36,7 @@ const hrefSchema = z
   .refine(
     (value) =>
       value.startsWith('/') ||
+      value.startsWith('#') ||
       value.startsWith('mailto:') ||
       value.startsWith('tel:') ||
       value.startsWith('https://') ||
@@ -93,6 +94,16 @@ const siteSchema = z.object({
 
 const homeSchema = z.object({
   seo: seoSchema,
+  welcome: z.object({
+    eyebrow: z.string(),
+    title: z.string().min(1),
+    text: z.string(),
+    primaryLabel: z.string().min(1),
+    primaryHref: hrefSchema,
+    secondaryLabel: z.string().min(1),
+    secondaryHref: hrefSchema,
+    caption: z.string(),
+  }),
   hero: z.object({
     eyebrow: z.string(),
     officialLabel: z.string().min(1),
@@ -205,6 +216,8 @@ const governmentSchema = z.object({
         image: z.string().min(1),
         imageAlt: z.string().min(1),
         hours: z.string().default(''),
+        email: z.string().default(''),
+        phone: z.string().default(''),
       }),
     ),
   }),
