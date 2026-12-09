@@ -54,16 +54,17 @@ compatibility_date = "2026-11-01"
 directory = "./dist"
 binding = "ASSETS"
 not_found_handling = "404-page"
-run_worker_first = ["/api/*"]
+run_worker_first = true
 ```
 
 `src/worker.js` :
 
+- redirige `www.gouv-mma.cd` en 301 vers `gouv-mma.cd` (une seule URL canonique) ;
 - sert tous les fichiers statiques de `dist/` via `env.ASSETS.fetch(request)` ;
 - délègue `/api/contact` à `functions/api/contact.js`, afin de garder une seule logique Resend ;
 - laisse Cloudflare gérer les assets, `_headers`, `_redirects` et la page 404.
 
-Le Worker est accessible par défaut sur `https://gouv-man-dev.<votre-sous-domaine>.workers.dev`, puis sur le domaine personnalisé configuré dans **Workers & Pages → votre Worker → Settings → Domains & Routes**. En production, le site répond sur `https://gouv-mma.cd` (et `https://www.gouv-mma.cd`).
+Le Worker est accessible par défaut sur `https://gouv-man-dev.<votre-sous-domaine>.workers.dev`, puis sur le domaine personnalisé configuré dans **Workers & Pages → votre Worker → Settings → Domains & Routes**. En production, le site répond sur `https://gouv-mma.cd` ; `https://www.gouv-mma.cd` redirige en 301 vers le domaine principal.
 
 ## Variables d'environnement
 
