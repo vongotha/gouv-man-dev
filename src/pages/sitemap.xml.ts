@@ -22,7 +22,7 @@ const isRasterImage = (src: string) => /\.(jpe?g|png|webp|gif)$/i.test(src);
 const toDate = (date: Date) => date.toISOString().slice(0, 10);
 
 export const GET: APIRoute = async ({ site }) => {
-  const base = site ?? new URL('https://gouvernement-du-maniema.pages.dev');
+  const base = site ?? new URL('https://gouv-mma.cd');
   const absolute = (path: string) => new URL(path, base).toString();
 
   const actualites = (await getCollection('actualites')).sort(

@@ -1,7 +1,7 @@
 import type { APIRoute } from 'astro';
 
 export const GET: APIRoute = ({ site }) => {
-  const base = site ?? new URL('https://gouvernement-du-maniema.pages.dev');
+  const base = site ?? new URL('https://gouv-mma.cd');
   const sitemap = new URL('sitemap.xml', base).toString();
 
   return new Response(
