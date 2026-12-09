@@ -28,7 +28,12 @@ const latestCommuniques = communiques.slice(0, 3);
 const governor = government.authorities.items.find((item) => item.id === 'gouverneur');
 ---
 
-<BaseLayout title={home.seo.title} description={home.seo.description} image={home.seo.ogImage}>
+<BaseLayout
+  title={home.seo.title}
+  description={home.seo.description}
+  image={home.seo.ogImage}
+  imageAlt="Logo et emblème du Gouvernement de la province du Maniema"
+>
   <section class="relative isolate flex min-h-[calc(100svh-7.5rem)] items-center overflow-hidden bg-forest-950 text-white">
     <img
       src="/images/banner.jpg"

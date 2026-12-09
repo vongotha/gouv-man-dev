@@ -225,7 +225,8 @@ Les images uploadées sont enregistrées dans `public/images/` et utilisées ave
 │   ├── data/                   # Contenus des pages éditables
 │   ├── layouts/BaseLayout.astro
 │   ├── lib/content.ts          # Schémas Zod et chargement des pages
-│   ├── pages/                  # Routes du site
+│   ├── lib/image-meta.ts       # Dimensions des images pour Open Graph
+│   ├── pages/                  # Routes du site (dont sitemap.xml et robots.txt)
 │   ├── styles/global.css       # Design system Tailwind
 │   └── worker.js               # Worker Cloudflare (assets + API)
 ├── astro.config.mjs
@@ -300,7 +301,7 @@ Les portraits officiels sont disponibles dans `public/images/gouvernement/`. La 
 
 ## Identité visuelle et carte
 
-Le logo officiel est `public/Logo.jpg`. Il alimente la navbar (`Brand.astro`), les métadonnées et favicons (`BaseLayout.astro`, `Seo.astro`, `site.webmanifest`) ainsi que l'image de partage par défaut (`og-default.svg`). Pour changer le logo, remplacer le fichier puis régénérer les favicons et `public/images/og-default.png`.
+Le logo officiel est `public/Logo.jpg`. Il alimente la navbar (`Brand.astro`), les métadonnées et favicons (`BaseLayout.astro`, `Seo.astro`, `site.webmanifest`) ainsi que l'image de partage par défaut (`public/images/og-default.png`, 1200 × 630). Pour changer le logo, remplacer le fichier puis régénérer les favicons et l'image de partage par défaut.
 
 La carte `src/assets/maniema-carte.svg`, inlinée par `src/components/ManiemaMap.astro` dans la section `#territoires` de la page Gouvernement, représente les sept territoires et le chef-lieu Kindu. Les territoires sont survolables et sélectionnables au clic ou au clavier ; Kindu reste le repère du chef-lieu. La carte est générée à partir des limites administratives de geoBoundaries (licence CC BY 4.0) ; le crédit affiché sous la carte doit être conservé.
 
@@ -326,6 +327,22 @@ La page **Actualités** propose :
 - la prise en charge du paramètre `?q=...` utilisé par la recherche du header.
 
 Tout fonctionne sans backend et sans JavaScript lourd. Les articles restent visibles sans JS (les filtres sont une amélioration progressive).
+
+## SEO, sitemap et partage des liens
+
+Le référencement et les aperçus de partage sont générés au build :
+
+- **Canonical** et URL absolues basées sur `SITE_URL` (obligatoire en production).
+- **Open Graph** et **Twitter Card** sur chaque page, avec titre, description, image et texte alternatif.
+- **Image de partage des articles** : le champ `image` de l'article ou du communiqué sert d'aperçu (`og:image`). Les images JPG/PNG sont préférées ; un SVG est automatiquement remplacé par `public/images/og-default.png`, car les plateformes sociales n'affichent pas les SVG.
+- **Dimensions** : `src/lib/image-meta.ts` lit la taille des images locales et ajoute `og:image:width` / `og:image:height` (utile pour WhatsApp, Facebook, LinkedIn et X).
+- **Données structurées** : `GovernmentOrganization`, `WebSite` (avec recherche interne), `NewsArticle` pour les publications et `BreadcrumbList` sur les pages de détail.
+- **Sitemap** : `/sitemap.xml` est généré par `src/pages/sitemap.xml.ts` avec les dates `lastmod` et les images des actualités/communiqués.
+- **robots.txt** : `src/pages/robots.txt.ts` autorise l'indexation, bloque `/api/` et référence `/sitemap.xml`.
+
+Pour tester un aperçu après déploiement : Facebook Sharing Debugger, LinkedIn Post Inspector, X Card Validator, ou envoyer le lien dans WhatsApp. Si l'aperçu ne se met pas à jour, forcer un nouveau scrape de l'URL.
+
+> Le domaine `pages.dev` est marqué `noindex` dans `public/_headers` pour éviter le contenu dupliqué. Le site public doit donc être servi sur le domaine défini dans `SITE_URL`.
 
 ## Newsletter
 

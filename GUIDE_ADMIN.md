@@ -49,6 +49,8 @@ Les textes sont saisis en **paragraphes simples** sur les pages. Les articles et
 
 Le nom du fichier est généré automatiquement à partir du titre. L'article apparaît sur `/actualites/` et dans le carrousel de l'accueil : les 3 actualités les plus récentes sont affichées, avec l'article à la une en premier.
 
+L'image choisie sert aussi d'aperçu lorsque le lien de l'article est partagé sur WhatsApp, Facebook, LinkedIn ou X. Utiliser de préférence une photo **JPG ou PNG** : les SVG ne s'affichent pas dans les aperçus des réseaux sociaux.
+
 ## 4. Ajouter un communiqué
 
 1. Ouvrir **Communiqués**.
@@ -110,7 +112,7 @@ Ne publier que des documents validés par le Gouvernorat. Tant qu'aucun rapport 
 4. Renseigner le **texte alternatif** : une courte description de l'image pour les personnes utilisant un lecteur d'écran.
 5. Enregistrer.
 
-Les images sont stockées dans `public/images/` et affichées avec le chemin `/images/...`. Pour de meilleurs résultats, utiliser des images de largeur comprise entre 1 200 et 2 000 pixels. Les PDF des rapports sont stockés dans `public/rapports/` via le champ **Fichier PDF** de la collection Rapports.
+Les images sont stockées dans `public/images/` et affichées avec le chemin `/images/...`. Pour de meilleurs résultats, utiliser des images de largeur comprise entre 1 200 et 2 000 pixels. Pour une actualité ou un communiqué, cette image est aussi utilisée dans l'aperçu de partage du lien : privilégier le **JPG** ou le **PNG**. Les PDF des rapports sont stockés dans `public/rapports/` via le champ **Fichier PDF** de la collection Rapports.
 
 ## 8. Ajouter ou retirer un élément
 
@@ -132,6 +134,7 @@ En cas de doute, demander à l'équipe technique avant de modifier un réglage t
 - Les liens du menu fonctionnent.
 - Les actualités, communiqués et rapports apparaissent dans les bonnes listes.
 - Le PDF d'un rapport s'ouvre, se télécharge et son lien se partage correctement.
+- L'aperçu d'un lien d'actualité partagé sur WhatsApp ou Facebook affiche bien la photo de l'article.
 - Le formulaire de contact envoie bien un email.
 - Les textes ne contiennent pas de faute visible.
 

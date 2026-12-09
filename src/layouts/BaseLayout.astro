@@ -7,26 +7,35 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Seo from '../components/Seo.astro';
 
+interface Breadcrumb {
+  name: string;
+  href: string;
+}
+
 interface Props {
   title: string;
   description: string;
   image?: string;
+  imageAlt?: string;
   noindex?: boolean;
   type?: 'website' | 'article';
   publishedTime?: string;
   section?: string;
   author?: string;
+  breadcrumbs?: Breadcrumb[];
 }
 
 const {
   title,
   description,
   image,
+  imageAlt,
   noindex = false,
   type = 'website',
   publishedTime,
   section,
   author,
+  breadcrumbs,
 } = Astro.props;
 ---
 
@@ -47,11 +56,13 @@ const {
       title={title}
       description={description}
       image={image}
+      imageAlt={imageAlt}
       noindex={noindex}
       type={type}
       publishedTime={publishedTime}
       section={section}
       author={author}
+      breadcrumbs={breadcrumbs}
     />
   </head>
   <body class="flex min-h-screen flex-col bg-white text-ink">

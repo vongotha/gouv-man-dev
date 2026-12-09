@@ -30,6 +30,11 @@ const meta = ['PDF', fileInfo?.size, formatPages(report.data.pages)]
   type="article"
   publishedTime={report.data.date.toISOString()}
   section="Rapports"
+  breadcrumbs={[
+    { name: 'Accueil', href: '/' },
+    { name: 'Rapports', href: '/rapports/' },
+    { name: report.data.title, href: `/rapports/${report.id}/` },
+  ]}
 >
   <section class="border-b border-line bg-white">
     <div class="container-page py-10 lg:py-16">

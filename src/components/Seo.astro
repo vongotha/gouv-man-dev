@@ -1,39 +1,70 @@
 ---
 import { site } from '../lib/content';
+import { getImageMeta } from '../lib/image-meta';
+
+interface Breadcrumb {
+  name: string;
+  href: string;
+}
 
 interface Props {
   title: string;
   description: string;
   image?: string;
+  imageAlt?: string;
   type?: 'website' | 'article';
   noindex?: boolean;
   publishedTime?: string;
   section?: string;
   author?: string;
+  breadcrumbs?: Breadcrumb[];
 }
 
 const {
   title,
   description,
   image = '/images/og-default.png',
+  imageAlt,
   type = 'website',
   noindex = false,
   publishedTime,
   section,
   author = site.officialName,
+  breadcrumbs,
 } = Astro.props;
 const base = Astro.site ?? new URL(Astro.url.origin);
 const canonical = new URL(Astro.url.pathname, base).toString();
-const imageUrl = new URL(image, base).toString();
+const shareImage = image.endsWith('.svg') ? '/images/og-default.png' : image;
+const imageUrl = new URL(shareImage, base).toString();
+const resolvedImageAlt =
+  imageAlt ||
+  (shareImage === '/images/og-default.png'
+    ? 'Logo et emblème du Gouvernement de la province du Maniema'
+    : `${title} — ${site.name}`);
+const imageMeta = getImageMeta(shareImage);
+const imageType =
+  imageMeta?.type ??
+  (shareImage.endsWith('.png')
+    ? 'image/png'
+    : shareImage.endsWith('.jpg') || shareImage.endsWith('.jpeg')
+      ? 'image/jpeg'
+      : shareImage.endsWith('.webp')
+        ? 'image/webp'
+        : shareImage.endsWith('.gif')
+          ? 'image/gif'
+          : undefined);
+
+const logoUrl = new URL(site.logo || '/Logo.jpg', base).toString();
 
 const structuredData = {
   '@context': 'https://schema.org',
   '@type': 'GovernmentOrganization',
+  '@id': `${base.origin}/#organization`,
   name: site.name,
   alternateName: site.shortName,
   description: site.description,
   url: base.origin,
-  logo: new URL(site.logo || '/Logo.jpg', base).toString(),
+  logo: logoUrl,
   areaServed: 'Maniema, République démocratique du Congo',
   address: {
     '@type': 'PostalAddress',
@@ -51,6 +82,21 @@ const structuredData = {
   sameAs: site.socials.map((social) => social.url),
 };
 
+const websiteData = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  '@id': `${base.origin}/#website`,
+  name: site.name,
+  url: base.origin,
+  inLanguage: 'fr-CD',
+  publisher: { '@id': `${base.origin}/#organization` },
+  potentialAction: {
+    '@type': 'SearchAction',
+    target: `${base.origin}/actualites/?q={search_term_string}`,
+    'query-input': 'required name=search_term_string',
+  },
+};
+
 const articleData =
   type === 'article'
     ? {
@@ -58,10 +104,20 @@ const articleData =
         '@type': 'NewsArticle',
         headline: title,
         description,
-        image: [imageUrl],
+        image: imageMeta
+          ? [
+              {
+                '@type': 'ImageObject',
+                url: imageUrl,
+                width: imageMeta.width,
+                height: imageMeta.height,
+              },
+            ]
+          : [imageUrl],
         datePublished: publishedTime,
         dateModified: publishedTime,
         articleSection: section,
+        inLanguage: 'fr-CD',
         author: {
           '@type': 'Organization',
           name: author,
@@ -71,13 +127,27 @@ const articleData =
           name: site.officialName,
           logo: {
             '@type': 'ImageObject',
-            url: new URL(site.logo || '/Logo.jpg', base).toString(),
+            url: logoUrl,
           },
         },
         mainEntityOfPage: {
           '@type': 'WebPage',
           '@id': canonical,
         },
+      }
+    : null;
+
+const breadcrumbData =
+  breadcrumbs && breadcrumbs.length > 0
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: breadcrumbs.map((breadcrumb, index) => ({
+          '@type': 'ListItem',
+          position: index + 1,
+          name: breadcrumb.name,
+          item: new URL(breadcrumb.href, base).toString(),
+        })),
       }
     : null;
 ---
@@ -94,8 +164,13 @@ const articleData =
 <meta property="og:description" content={description} />
 <meta property="og:url" content={canonical} />
 <meta property="og:image" content={imageUrl} />
-<meta property="og:image:alt" content={`${site.name} — ${site.tagline}`} />
+<meta property="og:image:secure_url" content={imageUrl} />
+{imageType && <meta property="og:image:type" content={imageType} />}
+{imageMeta && <meta property="og:image:width" content={String(imageMeta.width)} />}
+{imageMeta && <meta property="og:image:height" content={String(imageMeta.height)} />}
+<meta property="og:image:alt" content={resolvedImageAlt} />
 {publishedTime && <meta property="article:published_time" content={publishedTime} />}
+{publishedTime && <meta property="article:modified_time" content={publishedTime} />}
 {section && <meta property="article:section" content={section} />}
 {type === 'article' && <meta property="article:author" content={author} />}
 
@@ -103,14 +178,25 @@ const articleData =
 <meta name="twitter:title" content={title} />
 <meta name="twitter:description" content={description} />
 <meta name="twitter:image" content={imageUrl} />
+<meta name="twitter:image:alt" content={resolvedImageAlt} />
 
 <script
   type="application/ld+json"
   set:html={JSON.stringify(structuredData).replace(/</g, '\\u003c')}
 />
+<script
+  type="application/ld+json"
+  set:html={JSON.stringify(websiteData).replace(/</g, '\\u003c')}
+/>
 {articleData && (
   <script
     type="application/ld+json"
     set:html={JSON.stringify(articleData).replace(/</g, '\\u003c')}
+  />
+)}
+{breadcrumbData && (
+  <script
+    type="application/ld+json"
+    set:html={JSON.stringify(breadcrumbData).replace(/</g, '\\u003c')}
   />
 )}

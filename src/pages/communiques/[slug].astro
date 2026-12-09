@@ -26,10 +26,16 @@ const description = release.data.seoDescription ?? release.data.description;
   title={title}
   description={description}
   image={release.data.image}
+  imageAlt={release.data.imageAlt}
   type="article"
   publishedTime={release.data.date.toISOString()}
   section={release.data.category}
   author={site.officialName}
+  breadcrumbs={[
+    { name: 'Accueil', href: '/' },
+    { name: 'Communiqués', href: '/communiques/' },
+    { name: release.data.title, href: `/communiques/${release.id}/` },
+  ]}
 >
   <ArticleView
     entry={release}

@@ -26,10 +26,16 @@ const description = post.data.seoDescription ?? post.data.description;
   title={title}
   description={description}
   image={post.data.image}
+  imageAlt={post.data.imageAlt}
   type="article"
   publishedTime={post.data.date.toISOString()}
   section={post.data.category}
   author={site.officialName}
+  breadcrumbs={[
+    { name: 'Accueil', href: '/' },
+    { name: 'Actualités', href: '/actualites/' },
+    { name: post.data.title, href: `/actualites/${post.id}/` },
+  ]}
 >
   <ArticleView
     entry={post}

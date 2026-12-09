@@ -34,6 +34,7 @@ const personJsonLd = {
   name,
   jobTitle: authority.role,
   description: authority.bio,
+  url: new URL(Astro.url.pathname, siteUrl).href,
   image: new URL(authority.image, siteUrl).href,
   worksFor: {
     '@type': 'GovernmentOrganization',
@@ -49,6 +50,12 @@ const personJsonLd = {
   title={`${name} — ${authority.role} | ${site.name}`}
   description={authority.bio}
   image={authority.image}
+  imageAlt={authority.imageAlt}
+  breadcrumbs={[
+    { name: 'Accueil', href: '/' },
+    { name: 'Le Gouvernement', href: '/gouvernement/' },
+    { name, href: `/gouvernement/${authority.id}/` },
+  ]}
 >
   <section class="border-b border-line bg-white">
     <div class="container-page py-10 lg:py-16">

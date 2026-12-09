@@ -4,7 +4,7 @@ date: 2026-12-07
 officialDate: ""
 category: "Arrêté"
 description: "Arrêté du Gouverneur du Maniema portant composition du Gouvernement provincial et fixant l'ordre de préséance de ses membres."
-image: "/images/communique.svg"
+image: "/images/communique.png"
 imageAlt: "Document officiel et emblème de la province du Maniema."
 readingTime: "4 min de lecture"
 featured: false
