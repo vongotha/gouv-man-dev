@@ -46,7 +46,7 @@ npm run preview
 ## Architecture Worker
 
 ```toml
-name = "gouvernement-du-maniema"
+name = "gouv-man-dev"
 main = "./src/worker.js"
 compatibility_date = "2026-11-01"
 
@@ -63,7 +63,7 @@ run_worker_first = ["/api/*"]
 - délègue `/api/contact` à `functions/api/contact.js`, afin de garder une seule logique Resend ;
 - laisse Cloudflare gérer les assets, `_headers`, `_redirects` et la page 404.
 
-Le Worker est accessible par défaut sur `https://gouvernement-du-maniema.<votre-sous-domaine>.workers.dev`, puis sur le domaine personnalisé configuré dans **Workers & Pages → votre Worker → Settings → Domains & Routes**.
+Le Worker est accessible par défaut sur `https://gouv-man-dev.<votre-sous-domaine>.workers.dev`, puis sur le domaine personnalisé configuré dans **Workers & Pages → votre Worker → Settings → Domains & Routes**. En production, le site répond sur `https://gouv-mma.cd` (et `https://www.gouv-mma.cd`).
 
 ## Variables d'environnement
 
@@ -96,10 +96,10 @@ Ou dans le dashboard Cloudflare : **Workers & Pages → Worker → Settings → 
 | `RESEND_API_KEY` | Oui | `re_...` | Clé API Resend (secrète) |
 | `CONTACT_EMAIL` | Oui | `contact@domaine.cd` | Destinataire(s), séparés par des virgules |
 | `CONTACT_FROM` | Oui | `Gouvernement du Maniema <contact@domaine.cd>` | Expéditeur, sur un domaine vérifié dans Resend |
-| `SITE_URL` | Oui au build | `https://gouvernement-du-maniema.cd` | Canonical, sitemap, Open Graph |
+| `SITE_URL` | Oui au build | `https://gouv-mma.cd` | Canonical, sitemap, Open Graph |
 | `ALLOWED_ORIGINS` | Non | `https://preview...workers.dev` | Origines autorisées pour les appels cross-origin |
 
-`SITE_URL` est une variable de build Astro : elle doit être disponible au moment de `npm run build` (`SITE_URL=... npm run build`) ou configurée dans l'environnement de build CI.
+`SITE_URL` est une variable de build Astro. Sa valeur par défaut est `https://gouv-mma.cd` ; elle peut être surchargée au moment du build (`SITE_URL=... npm run build`) ou dans l'environnement de build CI. **Toutes les URLs du sitemap doivent utiliser le même domaine que celui où le sitemap est servi**, sinon Google Search Console le rejette (« URL non autorisée »).
 
 > `CONTACT_FROM` doit utiliser un domaine vérifié dans Resend. En mode test, `onboarding@resend.dev` ne peut envoyer qu'à l'adresse du compte Resend.
 
@@ -116,15 +116,15 @@ npx wrangler login
 3. Construire et déployer :
 
 ```bash
-SITE_URL=https://votre-domaine.cd npm run deploy
+SITE_URL=https://gouv-mma.cd npm run deploy
 ```
 
-`npm run deploy` exécute `npm run build` puis `wrangler deploy`. La variable `SITE_URL` est transmise au build.
+`npm run deploy` exécute `npm run build` puis `wrangler deploy`. La variable `SITE_URL` est transmise au build ; sans elle, le domaine de production `https://gouv-mma.cd` est utilisé.
 
 Ou séparément :
 
 ```bash
-SITE_URL=https://votre-domaine.cd npm run build
+SITE_URL=https://gouv-mma.cd npm run build
 npx wrangler deploy
 ```
 
@@ -133,8 +133,8 @@ npx wrangler deploy
 5. Tester :
 
 ```bash
-curl -I https://votre-domaine.cd/
-curl -X POST https://votre-domaine.cd/api/contact \
+curl -I https://gouv-mma.cd/
+curl -X POST https://gouv-mma.cd/api/contact \
   -H 'Content-Type: application/json' \
   -d '{"name":"Test","email":"test@example.com","message":"Message de test valide."}'
 ```
@@ -332,7 +332,7 @@ Tout fonctionne sans backend et sans JavaScript lourd. Les articles restent visi
 
 Le référencement et les aperçus de partage sont générés au build :
 
-- **Canonical** et URL absolues basées sur `SITE_URL` (obligatoire en production).
+- **Canonical** et URL absolues basées sur `SITE_URL` (par défaut `https://gouv-mma.cd`).
 - **Open Graph** et **Twitter Card** sur chaque page, avec titre, description, image et texte alternatif.
 - **Image de partage des articles** : le champ `image` de l'article ou du communiqué sert d'aperçu (`og:image`). Les images JPG/PNG sont préférées ; un SVG est automatiquement remplacé par `public/images/og-default.png`, car les plateformes sociales n'affichent pas les SVG.
 - **Dimensions** : `src/lib/image-meta.ts` lit la taille des images locales et ajoute `og:image:width` / `og:image:height` (utile pour WhatsApp, Facebook, LinkedIn et X).
@@ -342,7 +342,7 @@ Le référencement et les aperçus de partage sont générés au build :
 
 Pour tester un aperçu après déploiement : Facebook Sharing Debugger, LinkedIn Post Inspector, X Card Validator, ou envoyer le lien dans WhatsApp. Si l'aperçu ne se met pas à jour, forcer un nouveau scrape de l'URL.
 
-> Le domaine `pages.dev` est marqué `noindex` dans `public/_headers` pour éviter le contenu dupliqué. Le site public doit donc être servi sur le domaine défini dans `SITE_URL`.
+> Le site public est servi sur `https://gouv-mma.cd`. Les anciens domaines `pages.dev` restent marqués `noindex` dans `public/_headers`. Après un changement de domaine, reconstruire avec `SITE_URL` puis resoumettre `https://gouv-mma.cd/sitemap.xml` dans Google Search Console.
 
 ## Newsletter
 
