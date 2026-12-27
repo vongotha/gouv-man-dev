@@ -13,7 +13,10 @@ imageAlt: >-
   Son excellence Mr le gouverneur avec le porte-parole du gouvernement
   provincial 
 readingTime: 1 minute
-featured: false
+featured: true
+gallery:
+  - image: /images/1695015.jpg
+    imageAlt: Son excellence MUSSA KABWANKUBI gouverneur de province
 ---
 Cette rencontre avec les professionnels des médias sera consacrée aux principaux enjeux de l’actualité, tant au niveau provincial que national.
 
